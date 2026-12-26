@@ -1,6 +1,6 @@
-# Kenshi: Kathun Frontier · Frontier Client 0.7.0-rc.9
+# Kenshi: Kathun Frontier · Frontier Client 0.7.0-rc.10
 
-[Сборка и клиент от Dantos50](https://www.youtube.com/@dantos50) · 26 декабря 2026 г.
+[Сборка и клиент от Dantos50](https://www.youtube.com/@dantos50) · 27 декабря 2026 г.
 
 **Неофициальная фанатская сборка.** Dantos50 разрешил включить свою работу над русской локализацией Frontier RU2 в этот комплект. Разрешение или одобрение со стороны создателей оригинальных произведений и модов не заявляется. Их права сохраняются. По вопросам об авторстве, разрешениях, исправлении или удалении материала [создайте обращение в Issues](https://github.com/danlee017/Kenshi-Kathun-Frontier/issues). Укажите компонент и ссылку на первоисточник. Не прикладывайте к открытому обращению личные данные и закрытые документы.
 
@@ -21,12 +21,14 @@ ZIP не содержит дистрибутива игры, готовых мо
 
 **Для записи.** [Lo-Fi Games разрешает монетизацию роликов по Kenshi](https://lofigames.com/contact-us/). Права на стороннюю музыку и звуки модов нужно установить отдельно. До этого исключите их из дорожки ролика.
 
-## Код и изменения от 26 декабря 2026 г.
+## Код и изменения
+
+В RC10 доступен только Meitou. Classic в разработке. Упоминания его компонентов сохранены для справки и указания авторства.
 
 - Публичные исходники [MeitouClient 0.47.1](https://github.com/VlcekM/MeitouClient/tree/8b7f38c2a76755ebafa74a0a595fff2e6a778463) создали VlcekM и участники проекта. Условия исходного кода и доработок этих модулей — [GPL‑3.0‑or‑later](Sources/MeitouSource/LICENSE) с [дополнительным разрешением §7](Sources/MeitouSource/LICENSE-EXCEPTION.md) для перечисленных библиотек NVIDIA. Сохранены [сторонние уведомления](Sources/MeitouSource/THIRD_PARTY_NOTICES.md). Гарантии отсутствуют в пределах применимого права.
 - В `Launcher/KenshiViewer.dll` входят изменённые Core и Simulation. В RC9 команда Frontier сохранила изоляцию каталогов и порядок пяти модов, подключила RU2, изменила вывод сообщений и имён. [Исходники и инструкции повторной сборки](Sources/MeitouSource/README.md) содержат сведения о прежних доработках, настройках и проверке результата.
 - Для установки нужен [официальный ZIP 0.47.1 для Windows x64](https://github.com/VlcekM/MeitouClient/releases/expanded_assets/v0.47.1) с закреплённым SHA‑256. Помощник RU2Tool применяет к профильной копии `MeitouClient.dll` исправления интерфейса и вывода кириллицы. Сам клиент, его библиотеки Harmony и Mono.Cecil и встроенные ресурсы интерфейса берутся из этого ZIP. [Логотип Kenshi в Meitou](https://github.com/VlcekM/MeitouClient/blob/v0.47.1/THIRD_PARTY_NOTICES.md#kenshi-logo) исключён из GPL.
-- Classic требует подготовленную Steam 1.0.65, [RE_Kenshi 0.3.5](https://github.com/BFrizzleFoShizzle/RE_Kenshi/releases/tag/v0.3.5), [KenshiLib 0.5.0](https://github.com/BFrizzleFoShizzle/KenshiLib/releases/tag/v0.5.0), KEP и отдельную профильную DLL RE07 с указанным в манифесте SHA‑256. Стандартная RE_Kenshi.dll не подходит. Эти файлы предоставляются пользователем. Распространение специальной RE07 отдельно требует уточнения уведомления MIT для MD5 из KenshiLib. Этот модуль в комплект не входит.
+- Для Classic в RC9 требовались подготовленная Steam 1.0.65, [RE_Kenshi 0.3.5](https://github.com/BFrizzleFoShizzle/RE_Kenshi/releases/tag/v0.3.5), [KenshiLib 0.5.0](https://github.com/BFrizzleFoShizzle/KenshiLib/releases/tag/v0.5.0), KEP и отдельная профильная DLL RE07 с указанным в манифесте SHA‑256. Стандартная RE_Kenshi.dll не подходит. Эти файлы предоставляются пользователем. Распространение специальной RE07 отдельно требует уточнения уведомления MIT для MD5 из KenshiLib. Этот модуль в комплект не входит.
 - Для исходного кода Frontier Client в этом выпуске применяется [GNU GPL версии 3 или более поздней](LICENSE). Изменения кода Meitou сохраняют его лицензию и дополнительные разрешения. Исходники и сценарии сборки включены в папку Sources. Условия лицензии на код не предоставляют самостоятельных прав на тексты Kenshi и модов, графику, логотипы или товарные знаки.
 
 ## Запуск и оформление

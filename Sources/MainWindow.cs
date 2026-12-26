@@ -48,7 +48,6 @@ internal sealed partial class MainWindow : Window
         offline.Click+=(_,_)=>Refresh();
         MakeInputs();
         meitou.Click+=(_,_)=>Switch(false);
-        classic.Click+=(_,_)=>Switch(true);
         files.Click+=(_,_)=>OpenSheet(paths,files);
         manage.Click+=(_,_)=>OpenSheet(maintenance,manage);
         about.Click+=(_,_)=>OpenSheet(credits,about);
@@ -97,6 +96,8 @@ internal sealed partial class MainWindow : Window
         Log("Папка клиента  —  "+app);
         libraries=Sources.Roots();
         Switch(false,true);
+        if(Directory.Exists(Path.Combine(app,@"Viewer05\Workspace\Classic\ClassicRE07")))
+            Set("Classic пока недоступен. Выбран Meitou. Профиль и сохранения Classic остаются на месте. "+status.Text);
     }
 
     void Fit(double width,double height)
@@ -131,7 +132,6 @@ internal sealed partial class MainWindow : Window
         pathLine.Height=low?36:43;
         recommended.Visibility=ShowIf(width>=990);
         meitouHint.Text=slim?"Перевод RU2. Без Steam.":"Перевод RU2. Запуск без Steam.";
-        classicHint.Text=slim?"Steam 1.0.65 и RE07.":"Нужны Steam 1.0.65, RE07 и KEP.";
         events.Height=Math.Clamp((ActualHeight>0?ActualHeight:Height)-258,126,460);
         foreach(var b in new[]{meitou,classic}) b.Padding=low?new(10,6,9,7):new(14,11,13,12);
     }
@@ -378,7 +378,7 @@ internal sealed partial class MainWindow : Window
     {
         if(loading) return;
         Identity(meitou,meitouRing,meitouDot,!isClassic,"Meitou, рекомендуется");
-        Identity(classic,classicRing,classicDot,isClassic,"Classic, требуется Steam и RE07");
+        Identity(classic,classicRing,classicDot,isClassic,"Classic, в разработке, пока недоступен");
         offline.Visibility=clientRow.Visibility=ShowIf(!isClassic);
         moduleRow.Visibility=extra.Visibility=ShowIf(isClassic);
         modRows[Sources.Packages[^1].Folder].Visibility=ShowIf(isClassic);

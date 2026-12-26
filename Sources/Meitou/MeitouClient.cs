@@ -73,7 +73,7 @@ internal static partial class MeitouClient
             File.WriteAllText(Path.Combine(home, "mods.cfg"), Mods);
             File.WriteAllText(Path.Combine(home, "meitou.user.json"), Preferences);
             File.WriteAllText(Path.Combine(play, "LOCAL.txt"),
-                "Frontier Client RC9, modified MeitouClient v0.47.1, GPL-3.0-or-later.\r\n" +
+                "Frontier Client RC10, modified MeitouClient v0.47.1, GPL-3.0-or-later.\r\n" +
                 "Core and Simulation with RU2. Local display strings and Cyrillic loading screen.\r\n" +
                 "Source, notices and build instructions in Sources/MeitouSource/README.md.\r\n");
             Verify(stage, token, beforeTranslation: true);
