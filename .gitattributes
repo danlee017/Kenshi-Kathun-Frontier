@@ -1,0 +1,5 @@
+# Preserve original bytes for the embedded source and translation hashes.
+* -text
+*.png binary
+*.ico binary
+*.translation binary

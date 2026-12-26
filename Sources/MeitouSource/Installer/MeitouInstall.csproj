@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <UseAppHost>false</UseAppHost>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs;../../Meitou/*.cs" />
+    <EmbeddedResource Include="../Locale07/Core/bin/Release/net11.0/Meitou.Core.dll" LogicalName="CorePatch" />
+    <EmbeddedResource Include="../Animal07/bin/Release/net11.0/Meitou.Simulation.dll" LogicalName="SimulationPatch" />
+    <EmbeddedResource Include="../RU2Tool/bin/Release/net11.0/win-x64/FrontierRU2.exe" LogicalName="RU2Host" />
+    <EmbeddedResource Include="../RU2Tool/bin/Release/net11.0/win-x64/FrontierRU2.dll" LogicalName="RU2Tool" />
+    <EmbeddedResource Include="../RU2/Kathun.ru_RU.translation" LogicalName="RU2Dictionary" WithCulture="false" />
+    <EmbeddedResource Include="../RU2/Interface/meitou.po" LogicalName="RU2Interface" />
+  </ItemGroup>
+</Project>

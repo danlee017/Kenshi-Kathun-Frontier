@@ -1,0 +1,392 @@
+using System.Numerics;
+using Meitou.Data.Fcs;
+using Meitou.Data.Save;
+using Meitou.Simulation.Bodies;
+using Meitou.Simulation.Factions;
+
+namespace Meitou.Simulation.Population;
+
+/// <summary>
+/// The population's squad splits: an imprisoned or carried-off member's own squad, its way back, and the platoons that must be kept.
+/// </summary>
+public sealed partial class PopulationSystem
+{
+    /// <summary>
+    /// The AI package an imprisoned member's own squad runs (<c>FUN_14079c1c0</c>, <b>Verified</b>): "captured NPC".
+    /// </summary>
+    internal const string CapturedPackage = "CAPTURED_NPC";
+
+    /// <summary>
+    /// The AI package that squad runs when the member is a slave (slave state 1): "Slave only squad".
+    /// </summary>
+    const string SlaveOnlyPackage = "5344-gamedata.base";
+
+    /// <summary>
+    /// What a split-off squad takes from the one it leaves: the platoon's origin town, template, faction, key and persistence.
+    /// </summary>
+    readonly record struct SplitFrom(int Origin, string TemplateId, int Faction, ulong Key, bool Persistent);
+
+    /// <summary>
+    /// The split at unload of a platoon (<c>FUN_14079c1c0</c>, <b>Verified</b>; one with 2 or more members): see
+    /// <see cref="SplitCaptives(World, Squad, SplitFrom)"/>, with the platoon's origin, template, faction, key and persistence.
+    /// </summary>
+    void SplitCaptives(World world, Platoon p, Squad squad, bool unloading = true) =>
+        SplitCaptives(world, squad, new SplitFrom(p.Origin, p.TemplateId, p.Faction, p.Key, PersistentPlatoon(p)), unloading);
+
+    /// <summary>
+    /// Whether a member is a captive the split takes out of its squad (<c>FUN_14079c1c0</c>): imprisoned or carried away (<see cref="CarriedAway"/>).
+    /// </summary>
+    bool IsCaptive(World world, CharacterCold cold) => cold.IsImprisoned || CarriedAway(world, cold);
+
+    /// <summary>
+    /// Whether the squad has a captive (<see cref="IsCaptive"/>), the look <c>FUN_14079c600</c> takes before it runs the split.
+    /// </summary>
+    bool HoldsCaptive(World world, Squad squad)
+    {
+        var table = world.Characters;
+        foreach (var m in squad.Members)
+        {
+            if (table.TryResolveNext(m, out int slot) && table.Cold(slot) is { } cold && IsCaptive(world, cold)) return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Entering a cage also runs the captive split (<c>FUN_140330600</c> → <c>FUN_14079c1c0</c>) so the squad can carry on immediately.
+    /// Player squads keep their membership, and a lone captive has no squad mates to separate from.
+    /// </summary>
+    internal void SplitOnImprisonment(World world, CharacterCold captive)
+    {
+        if (captive.IsPlayer || world.Squads.Find(captive.SquadId) is not { Members.Count: > 1 } squad) return;
+        if (squad.Faction >= 0 && _data.IsPlayerFaction(world, squad.Faction)) return;
+
+        SplitCaptives(world, squad, FromOf(world, squad), unloading: false);
+    }
+
+    /// <summary>
+    /// A replaced shop vendor (the server's vendor respawn, <see cref="ShopVendorRespawn"/>) still in its shop squad, carried off or lying away,
+    /// leaves it as a captive leaves (<see cref="SplitOff"/>): a squad and platoon of its own where it is, with the captured NPC package. Serial.
+    /// </summary>
+    internal void SplitOffMember(World world, Squad squad, CharacterId id)
+    {
+        var table = world.Characters;
+        if (!table.TryResolveNext(id, out int slot) || table.Cold(slot) is not { } cold || !squad.Members.Contains(id)) return;
+
+        SplitOff(world, squad, FromOf(world, squad), id, cold, table.Next[slot].Position);
+    }
+
+    /// <summary>
+    /// What a split off a squad in the world takes from it: its platoon's origin, template, faction, key and persistence, or without a platoon its
+    /// town, template, faction and pin.
+    /// </summary>
+    SplitFrom FromOf(World world, Squad squad) =>
+        world.Platoons.Find(squad.PlatoonId) is { } p
+            ? new SplitFrom(p.Origin, p.TemplateId, p.Faction, p.Key, PersistentPlatoon(p))
+            : new SplitFrom(squad.Town, squad.TemplateId, squad.Faction, 0, squad.Pinned);
+
+    /// <summary>
+    /// The split at unload (<c>FUN_14079c1c0</c>, <b>Verified</b>; a squad with 2 or more members): each imprisoned member, and each one carried
+    /// away (<see cref="CarriedAway"/>) or, under <see cref="KeepDowned"/>, left knocked out in the loaded zones (<see cref="LeftDown"/>), goes into a squad and platoon of its own, same faction and template, at its place, loaded (it then keeps or
+    /// loses its zone by its own test), with the captured NPC package (the slave-only one for a slave); persistent when the old platoon is or the
+    /// member is unique. A persistent platoon left with just that member keeps it (reused). With <paramref name="unloading"/> false (at caging, and
+    /// before a platoon out of the zones is thinned or kept in view), read the current positions, skip slaves with a loaded master and leave downed
+    /// members alone unless they are also captives. Serial.
+    /// </summary>
+    void SplitCaptives(World world, Squad squad, SplitFrom from, bool unloading = true)
+    {
+        var table = world.Characters;
+        foreach (var id in squad.Members.ToArray())
+        {
+            if (!table.TryResolveNext(id, out int slot) || table.Cold(slot) is not { } cold) continue;
+            if (!unloading && cold.SlaveState == 1 && Kidnap.ObedientSlave.OwnerOf(world, cold) is not null) continue;
+
+            var at = unloading ? table.Previous[slot].Position : table.Next[slot].Position;
+            if (!IsCaptive(world, cold) && !(unloading && LeftDown(cold, at))) continue;
+            if (squad.Members.Count == 1 && from.Persistent) break;
+
+            SplitOff(world, squad, from, id, cold, at);
+        }
+    }
+
+    /// <summary>
+    /// The bodies of a wiped town squad leaving the world that only the server's vendor or boss respawn keeps to be made afresh: each one in the
+    /// loaded zones or in view goes into a squad of its own, a last one too (engine choice). They stay in the world by their own places, as the
+    /// original leaves those of a platoon it declared dead (<see cref="ThinOutOfZone"/>), and the emptied home can leave, which the respawn waits
+    /// for (<see cref="BossRespawn"/>): a body held in a cage never decays. Serial.
+    /// </summary>
+    void SplitBodies(World world, Squad squad)
+    {
+        var table = world.Characters;
+        var from = FromOf(world, squad);
+        foreach (var id in squad.Members.ToArray())
+        {
+            if (!table.TryResolveNext(id, out int slot) || table.Cold(slot) is not { } cold) continue;
+
+            var at = table.Next[slot].Position;
+            if (!OutOfZone(at) || InView(world, slot)) SplitOff(world, squad, from, id, cold, at);
+        }
+    }
+
+    /// <summary>
+    /// The Meitou <see cref="KeepDowned"/> clause of the split: a living member lying knocked out inside the loaded zones (<see cref="OutOfZone"/>),
+    /// such as a guard carried off and put down, is split off as a carried one is instead of leaving with his squad (#1085; the original keeps
+    /// him only while he is on screen, <see cref="MemberInView"/>).
+    /// </summary>
+    bool LeftDown(CharacterCold cold, Vector3 at) =>
+        KeepDowned && cold.DiedTick < 0 && cold.Medical is { Incapacitated: true, Dead: false } && !OutOfZone(at);
+
+    /// <summary>
+    /// The carried clause of the split (<c>FUN_14079c1c0</c>, <b>Verified</b>): a member carried by a character it does not regard as friendly (vfunc
+    /// <c>0x3f0</c>; here the same faction or an allied one), or by one of the player's faction, whatever the relation. A squad mate carrying a
+    /// wounded mate home is not split.
+    /// </summary>
+    internal bool CarriedAway(World world, CharacterCold c)
+    {
+        var table = world.Characters;
+        if (c.CarriedBy.IsNone || !table.TryResolveNext(c.CarriedBy, out int slot) || table.Cold(slot) is not { } carrier) return false;
+
+        if (carrier.IsPlayer || carrier.Faction >= 0 && _data.IsPlayerFaction(world, carrier.Faction)) return true;
+
+        var relations = _data.Relations;
+        bool friend = carrier.Faction == c.Faction
+            || relations.Knows(carrier.Faction) && relations.Knows(c.Faction) && relations.IsAlly(c.Faction, carrier.Faction);
+        return !friend;
+    }
+
+    /// <summary>
+    /// Moves member <paramref name="id"/> out of <paramref name="squad"/> into a new loaded squad and platoon at <paramref name="at"/> running the
+    /// captured NPC package (the slave-only one for a slave).
+    /// </summary>
+    void SplitOff(World world, Squad squad, SplitFrom from, CharacterId id, CharacterCold cold, Vector3 at)
+    {
+        var np = new Platoon
+        {
+            Id = world.Platoons.NextId(),
+            Origin = from.Origin,
+            TemplateId = from.TemplateId,
+            Faction = from.Faction,
+            Key = from.Key ^ (ulong)(squad.Members.Count + 1) * 0x9E3779B97F4A7C15UL,
+            Size = 1,
+            Position = new Vector2(at.X, at.Z),
+            State = PlatoonState.Loaded,
+            DwellLeft = 5,
+            Persistent = from.Persistent || UniqueCharacters.IsUnique(_data.Db.Find(cold.RecordId)),
+        };
+        NoteSeparated(np, squad, world.Platoons.Find(squad.PlatoonId));
+        string package = cold.SlaveState == 1 ? SlaveOnlyPackage : CapturedPackage;
+        var made = new Squad
+        {
+            Id = world.Squads.NextId(),
+            TemplateId = squad.TemplateId,
+            Name = squad.Name,
+            Faction = squad.Faction,
+            Town = squad.Town,
+            PlatoonId = np.Id,
+            Position = at,
+            HomeCentre = new Vector2(at.X, at.Z),
+            HomeRadius = squad.HomeRadius,
+            SpawnSize = 1,
+            SavedAi = PackageNamed(package) is { } found ? new Saving.AiSave(null, 0, found) : null,
+        };
+
+        squad.Members.Remove(id);
+        if (squad.Leader == id) squad.Leader = SquadRegistry.Successor(squad.Members, world.Characters);
+        world.Saved?.Leave(cold);
+
+        cold.SquadId = made.Id;
+        cold.Role = (int)SquadRole.Leader;
+        cold.Ai = null;
+        made.Members.Add(id);
+        made.Leader = id;
+        np.SquadId = made.Id;
+        np.Package = package;
+        world.Squads.Add(made);
+        world.Platoons.Add(np);
+    }
+
+    /// <summary>
+    /// The squared distance within which a separated squad's members go back to the squad they were split from (<c>DAT_1416e3210</c>,
+    /// <b>Verified</b>; about 3226).
+    /// </summary>
+    public const float RejoinDistanceSquared = 1.0404496e7f;
+
+    /// <summary>
+    /// The merge of the separated squads (<c>ActivePlatoon::periodicUpdate</c> <c>FUN_1404ff060</c>, <b>Verified</b>): a loaded platoon split from
+    /// another squad that is in the world within <see cref="RejoinDistanceSquared"/> gives it back each member that is free (see
+    /// <see cref="Rejoins"/>), clearing its escaped-prisoner and kidnap victim flags; a platoon left empty is removed. Not modelled: what the
+    /// original queues when the parent is gone or a unique member moved (<b>Unknown</b>). Serial.
+    /// </summary>
+    void RejoinSeparated(World world)
+    {
+        foreach (var p in world.Platoons.All.ToArray())
+        {
+            if (p.State != PlatoonState.Loaded || world.Squads.Find(p.SquadId) is not { } squad) continue;
+            if (SeparatedParent(world, p) is not { } parent || parent.Id == squad.Id) continue;
+            if (PlaceOf(world, squad) is not { } here || PlaceOf(world, parent) is not { } there) continue;
+            if (Vector3.DistanceSquared(here, there) >= RejoinDistanceSquared) continue;
+
+            foreach (var id in squad.Members.ToArray())
+            {
+                if (!world.Characters.TryResolveNext(id, out int slot) || world.Characters.Cold(slot) is not { } cold || !Rejoins(cold)) continue;
+
+                Rejoin(world, squad, parent, id, cold);
+            }
+
+            if (squad.Members.Count == 0) Despawn(world, p, release: false, why: PlatoonGone.NoMembers);
+        }
+    }
+
+    /// <summary>
+    /// Notes on a split-off platoon what it was split from: the old squad's platoon (or its squad when it has none), or what that one was itself
+    /// split from (<c>FUN_14079c1c0</c> copies the old platoon's separated hand when it has one).
+    /// </summary>
+    static void NoteSeparated(Platoon made, Squad squad, Platoon? old)
+    {
+        if (old is { SeparatedFrom: >= 0 } or { SeparatedFromSquad: >= 0 })
+        {
+            (made.SeparatedFrom, made.SeparatedFromSquad) = (old.SeparatedFrom, old.SeparatedFromSquad);
+            return;
+        }
+
+        if (old is not null) made.SeparatedFrom = old.Id;
+        else made.SeparatedFromSquad = squad.Id;
+    }
+
+    /// <summary>
+    /// A town's first unload gives its squads platoons. Keep their new ids even for members split during this unload or still in a cage elsewhere.
+    /// </summary>
+    static void BindSeparatedParents(World world, Dictionary<int, int> parents)
+    {
+        if (parents.Count == 0) return;
+
+        foreach (var child in world.Platoons.All)
+        {
+            if (child.SeparatedFromSquad < 0 || !parents.TryGetValue(child.SeparatedFromSquad, out int parent)) continue;
+
+            child.SeparatedFrom = parent;
+            child.SeparatedFromSquad = -1;
+        }
+    }
+
+    /// <summary>
+    /// The platoon a platoon was split from: the one noted at the split, or the one a save's <c>separated</c> hand names; -1 for none.
+    /// </summary>
+    internal static int SeparatedPlatoon(World world, Platoon p)
+    {
+        if (p.SeparatedFrom >= 0) return p.SeparatedFrom;
+        if (p.Saved is not { } saved || world.Saved is not { } population) return -1;
+
+        var hand = Hand.Read(saved.Source.Record, "separated");
+        return population.PlatoonOf(world, hand, wild: false)?.Id ?? -1;
+    }
+
+    /// <summary>
+    /// The squad a platoon was split from, when it is in the world.
+    /// </summary>
+    static Squad? SeparatedParent(World world, Platoon p)
+    {
+        if (p.SeparatedFromSquad >= 0) return world.Squads.Find(p.SeparatedFromSquad);
+
+        return world.Platoons.Find(SeparatedPlatoon(world, p)) is { State: PlatoonState.Loaded } parent ? world.Squads.Find(parent.SquadId) : null;
+    }
+
+    /// <summary>
+    /// Where a squad is: its leader, else its first member in the world (engine reading of the platoon's position).
+    /// </summary>
+    static Vector3? PlaceOf(World world, Squad squad)
+    {
+        var table = world.Characters;
+        if (table.TryResolveNext(squad.Leader, out int leader)) return table.Next[leader].Position;
+
+        foreach (var id in squad.Members)
+            if (table.TryResolveNext(id, out int slot)) return table.Next[slot].Position;
+
+        return null;
+    }
+
+    /// <summary>
+    /// Whether a separated squad's member goes back (<c>FUN_1404ff060</c>, <b>Verified</b>): not carried, in nothing (<c>+0x2f8</c> = 0), not down
+    /// (<see cref="CharacterFacts.Down"/>) and no slave (state 1); nor (Meitou) a vendor the server's vendor respawn replaced, whose shop has a new one
+    /// (<see cref="CharacterCold.FormerVendor"/>), or a unique's old body the server's boss respawn replaced
+    /// (<see cref="CharacterCold.FormerUnique"/>).
+    /// </summary>
+    static bool Rejoins(CharacterCold cold) => Free(cold) && !Replaced(cold);
+
+    /// <summary>
+    /// Whether a separated squad's member is free to go: not carried, in nothing, not down and no slave (see <see cref="Rejoins"/>).
+    /// </summary>
+    static bool Free(CharacterCold cold) =>
+        cold.CarriedBy.IsNone && cold.InSomething == Locks.HeldState.None && !CharacterFacts.Down(cold) && cold.SlaveState != 1;
+
+    /// <summary>
+    /// Whether the server's vendor or boss respawn put another character in this one's place (Meitou).
+    /// </summary>
+    static bool Replaced(CharacterCold cold) => cold.FormerVendor || cold.FormerUnique;
+
+    /// <summary>
+    /// Takes the replaced vendors and uniques that got free out of the world for good, once nobody sees them (Meitou): with no squad to go back to
+    /// (<see cref="Rejoins"/>) and only the captive package, they stood where they were freed for ever, and the save kept them. One still held,
+    /// carried or down stays, and so does one in a fight. Serial.
+    /// </summary>
+    void RemoveReplaced(World world)
+    {
+        if (world.Settings.Server is null) return;
+
+        foreach (var p in world.Platoons.All.ToArray())
+        {
+            if (p.State != PlatoonState.Loaded || world.Squads.Find(p.SquadId) is not { Members.Count: > 0 } squad) continue;
+            if (!squad.Members.TrueForAll(id => LeavesForGood(world, id))) continue;
+
+            Log($"{squad.Name}: {world.Characters.Cold(squad.Members[0].Slot)?.Name}, replaced and free, leaves the world");
+            Despawn(world, p, release: false);
+        }
+    }
+
+    /// <summary>
+    /// Whether <see cref="RemoveReplaced"/> may take the character away: a living replaced NPC, free, not fighting and out of every player's view.
+    /// </summary>
+    static bool LeavesForGood(World world, CharacterId id)
+    {
+        var table = world.Characters;
+        if (!table.TryResolveNext(id, out int slot) || !table.Next[slot].Alive) return false;
+        if (table.Cold(slot) is not { IsPlayer: false, InCombat: false, DiedTick: < 0 } cold) return false;
+
+        return Replaced(cold) && Free(cold) && Bodies.MedicalClock.CameraSees(world, table.Next[slot].Position, gigantic: false) != true;
+    }
+
+    /// <summary>
+    /// Moves a separated squad's member back into the squad it was split from, without its escaped-prisoner and kidnap victim flags; its AI mind
+    /// is made again for that squad.
+    /// </summary>
+    void Rejoin(World world, Squad squad, Squad parent, CharacterId id, CharacterCold cold)
+    {
+        cold.Escaped = false;
+        cold.KidnapVictim = false;
+
+        squad.Members.Remove(id);
+        if (squad.Leader == id) squad.Leader = SquadRegistry.Successor(squad.Members, world.Characters);
+        world.Saved?.Leave(cold);
+
+        // A saved squad otherwise writes only its original members on the next save or unload.
+        AdoptSaved(world, parent);
+        cold.SquadId = parent.Id;
+        cold.Role = (int)SquadRole.Squad1;
+        cold.Ai = null;
+        parent.Members.Add(id);
+        if (parent.Leader.IsNone) parent.Leader = id;
+    }
+
+    /// <summary>
+    /// Whether a platoon is persistent: set by the engine or its saved record, unless cleared since.
+    /// </summary>
+    bool PersistentPlatoon(Platoon p) => !p.PersistentCleared && Saving.PackageSave.OwnPersistent(p);
+
+    /// <summary>
+    /// The id of the AI_PACKAGE the original looks up by name (<c>FUN_1406bfe60</c>); null when the data has none.
+    /// </summary>
+    string? PackageNamed(string name) =>
+        _data.Db.Find(name) is { Type: FcsRecordType.AiPackage } r
+            ? r.StringId
+            : _data.Db.OfType(FcsRecordType.AiPackage).FirstOrDefault(x => x.BaseName == name)?.StringId;
+}

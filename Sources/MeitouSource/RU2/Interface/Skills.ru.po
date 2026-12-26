@@ -1,0 +1,234 @@
+msgid "Katanas"
+msgstr "Световые мечи"
+
+msgid "Katana class"
+msgstr "Световые мечи"
+
+msgid "KATANAS"
+msgstr "СВЕТОВЫЕ МЕЧИ"
+
+msgid "Katana:"
+msgstr "Световые мечи:"
+
+msgid "Sabres"
+msgstr "Мечи и ножи"
+
+msgid "Sabre class"
+msgstr "Мечи и ножи"
+
+msgid "SABRES"
+msgstr "МЕЧИ И НОЖИ"
+
+msgid "Sabre:"
+msgstr "Мечи и ножи:"
+
+msgid "Hackers"
+msgstr "Посохи и пики"
+
+msgid "Hacker class"
+msgstr "Посохи и пики"
+
+msgid "HACKERS"
+msgstr "ПОСОХИ И ПИКИ"
+
+msgid "Hacker:"
+msgstr "Посохи и пики:"
+
+msgid "Heavy weapons"
+msgstr "Тяжёлое оружие"
+
+msgid "Heavy weapons class"
+msgstr "Тяжёлое оружие"
+
+msgid "Heavy:"
+msgstr "Тяжёлое оружие:"
+
+msgid "Blunt"
+msgstr "Ударное оружие"
+
+msgid "Blunt weapon class"
+msgstr "Ударное оружие"
+
+msgid "BLUNT"
+msgstr "УДАРНОЕ ОРУЖИЕ"
+
+msgid "Polearms"
+msgstr "Световые посохи"
+
+msgid "Polearm class"
+msgstr "Световые посохи"
+
+msgid "POLEARMS"
+msgstr "СВЕТОВЫЕ ПОСОХИ"
+
+msgid "Polearm:"
+msgstr "Световые посохи:"
+
+msgid "Crossbows"
+msgstr "Стрелковое оружие"
+
+msgid "Crossbow class"
+msgstr "Стрелковое оружие"
+
+msgid "CROSSBOWS"
+msgstr "СТРЕЛКОВОЕ ОРУЖИЕ"
+
+msgid "Precision shooting"
+msgstr "Контроль огня"
+
+msgid "Precision Shooting"
+msgstr "Контроль огня"
+
+msgid "Careful Shooting"
+msgstr "Контроль огня"
+
+msgid "Precision:"
+msgstr "Контроль огня:"
+
+msgid "Crossbows:"
+msgstr "Стрельба:"
+
+msgid "Crossbows effect"
+msgstr "Стрелковое оружие"
+
+msgid "New Crossbows:"
+msgstr "Новое стрелковое оружие:"
+
+msgid "Equipping crossbow"
+msgstr "Взять стрелковое оружие"
+
+msgid "Friendly Fire Risk"
+msgstr "Риск задеть своих"
+
+msgid "Turret Rate of fire"
+msgstr "Темп огня турели"
+
+msgid "Weapon smith"
+msgstr "Оружейник"
+
+msgid "Weapon Smithing"
+msgstr "Оружейник"
+
+msgid "Armour smith"
+msgstr "Бронник"
+
+msgid "Armour Smithing"
+msgstr "Бронник"
+
+msgid "Crossbow smith"
+msgstr "Сборка бластеров"
+
+msgid "Crossbow Smithing"
+msgstr "Сборка бластеров"
+
+msgid "Bow smith"
+msgstr "Сборка бластеров"
+
+msgid "-Current Smith:"
+msgstr "-Мастер:"
+
+msgid "Robotics"
+msgstr "Робототехника"
+
+msgid "Robotics:"
+msgstr "Протезы:"
+
+msgid "Affects damage. Katanas are a common weapon, and their quality varies greatly. Most are scavenged goods with a history of owners and barely good for scrap. Masterworks are around however, and their speed and cutting power is un-rivalled by any other blade."
+msgstr "Чем выше навык, тем больше урона наносят одноручные и двуручные световые мечи. Сюда же относятся тренировочные мечи и катаны. У двухклинковых мечей свой навык — «Световые посохи»."
+
+msgid "Affects damage. A sabre is a heavy blade designed for heavy slashing damage. The heavier blade makes them slower and more cumbersome but stronger for blocking with and cutting through armour."
+msgstr "Повышает урон обычных мечей, сабель, кинжалов и виброклинков. Даже изогнутый меч, с которым начинает падаван, относится к этой группе."
+
+msgid "Affects damage. The Holy Nation prefer them for their advantage when fighting against mechanical enemies. Often considered a thug's weapon in most other cultures, hackers are heavy axe-bladed weapons that do as much blunt damage as chopping damage, relying mainly on brute strength rather than skill. The crude blades don't cause as much bloodloss, so victims tend to get maimed to death instead."
+msgstr "Влияет на урон боевых посохов, пик и электрокопий. Сюда же относятся длинный вибротопор и некоторые тесаки. Обычный вибротопор требует навыка «Тяжёлое оружие»."
+
+msgid "Affects damage. Most normal people struggle to even lift a full-weight heavy blade, and they require incredible strength and endurance to wield effectively. Beginners struggle with this weapon style and face a hard path ahead. As a result living practitioners are few and many men carry them only for bluff and posturing. The real masters of this weapon however, are men to be feared."
+msgstr "Влияет на урон силовых молотов, тяжёлых мечей и двуручных топоров. Чтобы уверенно орудовать тяжёлым клинком, нужна и сила."
+
+msgid "Affects damage. Blunt weapon damage breaks bones, disables limbs, and temporarily stuns organs. They don't cause much in the way of blood loss so are not usually lethal. Armour is usually designed for protection from blades, so you can often beat through it. A good weapon for the pacifist, or those who like to be different."
+msgstr "Повышает урон булав и дубинок, в том числе электрошоковой дубинки. Тяжёлый силовой молот относится к другому классу."
+
+msgid "Affects damage. An unconventional weapon, polearms have incredible reach and give an advantage when fighting against animals."
+msgstr "Влияет на урон двухклинковых световых мечей, их тренировочных вариантов и светового посоха Экзара Куна. Этот же навык используют глефы и нагинаты."
+
+msgid "Skill at shooting with defensive weapon turrets. Affects accuracy, reload speed, and target acquisition."
+msgstr "Помогает точнее вести огонь со стационарной турели, быстрее наводиться на цель и перезаряжать орудие."
+
+msgid "Skill at shooting with crossbows. Affects accuracy, reload speed, and target acquisition."
+msgstr "Отвечает за точность стрельбы, наведение и перезарядку ручного оружия. Сюда входят бластеры, ионные и пулевые винтовки, а также арбалеты вуки. Для турелей действует отдельный навык."
+
+msgid "When using ranged weapons, this is your ability to avoid accidentally shooting your allies. Nothing worse than acidentally getting shot in the back by your own friends. It's adversely affected when you have injuries, however."
+msgstr "Снижает риск задеть союзника на линии огня. Ранения мешают контролировать выстрел. Чтобы набраться опыта, не обязательно попадать по своим."
+
+msgid "Your perception affects your general accuracy with all ranged weapons, including your ability to hit far away or moving targets."
+msgstr "Вместе с навыком стрельбы определяет меткость. Особенно важно при стрельбе по далёким и движущимся целям из ручного оружия или турели."
+
+msgid "The ability to craft higher quality weapons, in a shorter space of time."
+msgstr "Опытный оружейник быстрее изготавливает оружие ближнего боя и может создавать более качественные образцы. Для стрелкового оружия нужен навык «Сборка бластеров»."
+
+msgid "The ability to craft higher quality gear and armour, in a shorter space of time."
+msgstr "Чем искуснее бронник, тем быстрее он изготавливает броню и снаряжение и тем выше качество готовых изделий."
+
+msgid "The ability to craft higher quality crossbows and bolts, in a shorter space of time."
+msgstr "Помогает быстрее собирать бластеры и другое стрелковое оружие, а также выпускать боеприпасы. С ростом навыка повышается качество оружия."
+
+msgid "The equivalent of a medical skill for anything or anyone robotic. Used for repairs."
+msgstr "Позволяет быстрее чинить дроидов и кибернетические протезы, расходуя меньше запчастей. Для ремонта нужен ремкомплект. Его качество ограничивает скорость работы."
+
+msgid "Amount of damage dealt"
+msgstr "Урон оружием этого класса"
+
+msgid "Attacking with this specific weapon"
+msgstr "Атаковать оружием этого класса"
+
+msgid "Using harpoon and crossbow turrets"
+msgstr "Вести огонь из турели"
+
+msgid "Using crossbows and ranged weapons"
+msgstr "Стрелять из бластеров, винтовок и другого ручного оружия"
+
+msgid "Using turrets and ranged weapons"
+msgstr "Целиться из ручного оружия или турели"
+
+msgid "Friendly fire avoidance:"
+msgstr "Шанс не задеть своих:"
+
+msgid "Accidentally shooting your friends"
+msgstr "Стрелять по врагам, когда рядом с линией огня есть союзники"
+
+msgid "First aid skills:"
+msgstr "Скорость оказания помощи:"
+
+msgid "Healing people"
+msgstr "Медицина — лечить раненых и делать аптечки"
+
+msgid "Crafting medkits"
+msgstr "Робототехника — чинить дроидов и протезы"
+
+msgid "Crafting weapons (speed):"
+msgstr "Скорость изготовления оружия:"
+
+msgid "Crafting weapons"
+msgstr "Изготавливать оружие ближнего боя"
+
+msgid "Crafting armour (speed):"
+msgstr "Скорость изготовления брони:"
+
+msgid "Armour quality:"
+msgstr "Качество брони:"
+
+msgid "Crafting armour and parts"
+msgstr "Изготавливать броню и её детали"
+
+msgid "Crafting crossbows (speed):"
+msgstr "Скорость сборки оружия:"
+
+msgid "Crafting crossbow bolts (speed):"
+msgstr "Скорость выпуска боеприпасов:"
+
+msgid "Crossbow quality:"
+msgstr "Качество стрелкового оружия:"
+
+msgid "Crafting crossbows and bolts"
+msgstr "Собирать стрелковое оружие и делать боеприпасы"
+

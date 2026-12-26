@@ -1,0 +1,432 @@
+[
+  {
+    "path": "Directory.Build.props",
+    "sha": "2ed9d73f013d99a3d9d4f51e9eb57e4fa5bf07c7",
+    "size": 2688
+  },
+  {
+    "path": "Directory.Build.targets",
+    "sha": "fc6d9130b21644727b2e4a62efb0d5278773fb89",
+    "size": 6437
+  },
+  {
+    "path": "LICENSE",
+    "sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+    "size": 35149
+  },
+  {
+    "path": "LICENSE-EXCEPTION.md",
+    "sha": "8377f4e9390ab9657bf6659fae8fe1ebb5ebd000",
+    "size": 1282
+  },
+  {
+    "path": "THIRD_PARTY_NOTICES.md",
+    "sha": "f4ae5da7d485f87fb903b7d149c0479a1c2adbba",
+    "size": 28306
+  },
+  {
+    "path": "global.json",
+    "sha": "dbe749206eb805e6bf4f84001b72284462f5af9f",
+    "size": 81
+  },
+  {
+    "path": "src/Meitou.Core/Audio/OpenAlBackend.cs",
+    "sha": "6b51ce474be08c7e8498298444c7769750f70042",
+    "size": 1069
+  },
+  {
+    "path": "src/Meitou.Core/CompatibilitySuppressions.xml",
+    "sha": "e765a4e5ce05785d8d0992bac0e010bb746a2e13",
+    "size": 245
+  },
+  {
+    "path": "src/Meitou.Core/Content/AtomicFile.cs",
+    "sha": "00d2c07ee28ffe6629f838ecc15be05cc49d8df5",
+    "size": 2333
+  },
+  {
+    "path": "src/Meitou.Core/Content/CodeModCharacterSurface.cs",
+    "sha": "533588305c47a672ed97be50cc02294064f9092b",
+    "size": 1425
+  },
+  {
+    "path": "src/Meitou.Core/Content/CodeModChecks.cs",
+    "sha": "9dd745a981b57c3476cc3fa77a0c7a4d2bf6b33f",
+    "size": 11943
+  },
+  {
+    "path": "src/Meitou.Core/Content/CodeModDependencies.cs",
+    "sha": "1784bdddce3168d4f5b8f547364ea5375ca1f865",
+    "size": 8473
+  },
+  {
+    "path": "src/Meitou.Core/Content/CodeModEnvironment.cs",
+    "sha": "c298bfbca1456af871f311567f41bd1daed6deb0",
+    "size": 7185
+  },
+  {
+    "path": "src/Meitou.Core/Content/CodeModFaults.cs",
+    "sha": "bef0914e26205323df5a77ebb045e04b9e8a0838",
+    "size": 4880
+  },
+  {
+    "path": "src/Meitou.Core/Content/CodeModLighting.cs",
+    "sha": "07ec6203359ffceac6b7bc93aa0b53e2ba6121a5",
+    "size": 6481
+  },
+  {
+    "path": "src/Meitou.Core/Content/CodeModManifest.Ordering.cs",
+    "sha": "4ed95bec5e229a32d1f6f2bb67adf78aa6ebf399",
+    "size": 6975
+  },
+  {
+    "path": "src/Meitou.Core/Content/CodeModManifest.cs",
+    "sha": "c0908c3c382548bfe12f540b8ebff24efaa8e8c0",
+    "size": 12916
+  },
+  {
+    "path": "src/Meitou.Core/Content/CodeModVersion.cs",
+    "sha": "bebd6fee1fdb945caf611243a3ecc7f53b9911a8",
+    "size": 10288
+  },
+  {
+    "path": "src/Meitou.Core/Content/CoveredMods.cs",
+    "sha": "500bcc1c80a0f45483474b95f1a3747b51452f3f",
+    "size": 33630
+  },
+  {
+    "path": "src/Meitou.Core/Content/DataFolder.cs",
+    "sha": "121b57e599b8e33167cd77218ad3d8dcf41e2c7d",
+    "size": 2511
+  },
+  {
+    "path": "src/Meitou.Core/Content/GameFiles.cs",
+    "sha": "d380e1b95024f0945990e62f1b31672ad8b7488d",
+    "size": 4850
+  },
+  {
+    "path": "src/Meitou.Core/Content/GameInstall.cs",
+    "sha": "217f5a25b09fd0e86c40e3e3fb276879dc4649e8",
+    "size": 16852
+  },
+  {
+    "path": "src/Meitou.Core/Content/GameInstallSources.cs",
+    "sha": "4a09bebfe42896f52809234f08f8d2d409823b13",
+    "size": 26984
+  },
+  {
+    "path": "src/Meitou.Core/Content/GameNameEncoding.cs",
+    "sha": "c48666405b448a636220c8ced6a6473037fdd3b5",
+    "size": 4001
+  },
+  {
+    "path": "src/Meitou.Core/Content/ItemTags.cs",
+    "sha": "77cc32b983bb7683d421c77da1bac423e185168d",
+    "size": 5158
+  },
+  {
+    "path": "src/Meitou.Core/Content/ModBlanking.cs",
+    "sha": "7a7d9e68c4c6b7c2cd088f4f480152f56da6cf4d",
+    "size": 5561
+  },
+  {
+    "path": "src/Meitou.Core/Content/ModList.cs",
+    "sha": "d9a0c0b15b757c1d697c4801652cf1c173a49164",
+    "size": 23496
+  },
+  {
+    "path": "src/Meitou.Core/Content/ModRecordScan.cs",
+    "sha": "6e138e4153f361f6c9819cc47ca154f375e369b1",
+    "size": 9565
+  },
+  {
+    "path": "src/Meitou.Core/Content/ProcessExec.cs",
+    "sha": "a86d98da238e24f40cb7da2b195467d977f4bd2f",
+    "size": 2638
+  },
+  {
+    "path": "src/Meitou.Core/Content/ReKenshiFile.cs",
+    "sha": "0921a10e14bd9d859d7f86e399e3180faddc0cff",
+    "size": 7694
+  },
+  {
+    "path": "src/Meitou.Core/Content/ReKenshiRebinds.cs",
+    "sha": "c7bb2bb044f603b8bff0a2a5721ff16b27ea3068",
+    "size": 6052
+  },
+  {
+    "path": "src/Meitou.Core/Content/SaveModList.cs",
+    "sha": "19cc058eb510df51dedcad1f921726d09aa322dc",
+    "size": 7840
+  },
+  {
+    "path": "src/Meitou.Core/Content/WorkshopItem.cs",
+    "sha": "f800111265f26b2cf54c1cc27d0ec11be91c4ee9",
+    "size": 1561
+  },
+  {
+    "path": "src/Meitou.Core/Content/WorkshopUpdates.cs",
+    "sha": "371795acacbe1ee3bc954858528187d64dab2823",
+    "size": 4225
+  },
+  {
+    "path": "src/Meitou.Core/Desktop/XdgDesktopEntry.cs",
+    "sha": "956d112316275b8d75bb64db8511d2a1541bfd56",
+    "size": 2528
+  },
+  {
+    "path": "src/Meitou.Core/Join/InviteFile.cs",
+    "sha": "c6702c1bcc9dae73727cb3d0168e930c16d10ce7",
+    "size": 2025
+  },
+  {
+    "path": "src/Meitou.Core/Join/JoinParser.cs",
+    "sha": "9c59ef59fb6d2aebb9c0450aa81c4541ccdcd20b",
+    "size": 7080
+  },
+  {
+    "path": "src/Meitou.Core/Join/JoinTarget.cs",
+    "sha": "3a0f34b2f82d699bbdc0f89f79231b2638182c41",
+    "size": 5379
+  },
+  {
+    "path": "src/Meitou.Core/Localisation/DialogueTokens.cs",
+    "sha": "7d57c5c80bd17a5f33cc44ec45a0509714b0d6eb",
+    "size": 5216
+  },
+  {
+    "path": "src/Meitou.Core/Localisation/GameLanguage.cs",
+    "sha": "13d46703a33a8721b5ce17dc02c8a7fb2fd62d2b",
+    "size": 13194
+  },
+  {
+    "path": "src/Meitou.Core/Localisation/GettextCatalog.cs",
+    "sha": "0aca5fd6a4812a98bcd3743e127a211e7d7c5de6",
+    "size": 16822
+  },
+  {
+    "path": "src/Meitou.Core/Localisation/KenshiSettingsFile.cs",
+    "sha": "e2e924283a70f556c7544130b8037db021a5179e",
+    "size": 5394
+  },
+  {
+    "path": "src/Meitou.Core/Localisation/Loc.cs",
+    "sha": "5836643bc7441233b6da207f12ea7371b5818bd1",
+    "size": 12205
+  },
+  {
+    "path": "src/Meitou.Core/Localisation/MeitouTranslations.cs",
+    "sha": "27dda531cac0ca1771a67ba74222256bb825bc41",
+    "size": 4721
+  },
+  {
+    "path": "src/Meitou.Core/Localisation/ModTranslations.cs",
+    "sha": "362600e366c1dc3f0c2bb4330b0ec6637fc07923",
+    "size": 7221
+  },
+  {
+    "path": "src/Meitou.Core/Localisation/PluralRule.cs",
+    "sha": "0b2c0b3118804962c7cc22a18f2fa6e743452d2d",
+    "size": 9889
+  },
+  {
+    "path": "src/Meitou.Core/Localisation/ShownText.cs",
+    "sha": "9c83b197a549316312b07b3a755144bba8bf6ae0",
+    "size": 21737
+  },
+  {
+    "path": "src/Meitou.Core/Localisation/locale/de_DE.po",
+    "sha": "590450b0748a7d920cdf7ed16502972e6fc47c7f",
+    "size": 459283
+  },
+  {
+    "path": "src/Meitou.Core/Localisation/locale/es_ES.po",
+    "sha": "34187aeaa772ff5d32c94e97249d1fff89b4d71b",
+    "size": 460643
+  },
+  {
+    "path": "src/Meitou.Core/Localisation/locale/fr_FR.po",
+    "sha": "a19dcf282c5186f0c8059f743d2ee880eab8d6e2",
+    "size": 468923
+  },
+  {
+    "path": "src/Meitou.Core/Localisation/locale/it_IT.po",
+    "sha": "e0a0a8d0c1a2b4272ec1f2d00e62c4857731d5f1",
+    "size": 459624
+  },
+  {
+    "path": "src/Meitou.Core/Localisation/locale/ja_JP.po",
+    "sha": "5e38d4a87fc9ce0701041e4a196cd651c4895251",
+    "size": 496147
+  },
+  {
+    "path": "src/Meitou.Core/Localisation/locale/ko_KR.po",
+    "sha": "d3854babc0918bf119f019f2c5d8e5c0df14bb40",
+    "size": 473739
+  },
+  {
+    "path": "src/Meitou.Core/Localisation/locale/meitou.built",
+    "sha": "a5b09c92d60d6c21f7feb3c94d561c6c2fc22360",
+    "size": 14661
+  },
+  {
+    "path": "src/Meitou.Core/Localisation/locale/meitou.ignore",
+    "sha": "303c228fb466273e4149e2c12c130ae638d9e2b4",
+    "size": 34340
+  },
+  {
+    "path": "src/Meitou.Core/Localisation/locale/pt_BR.po",
+    "sha": "ea11302d8d95eee71be54da3472ba4625e54f41f",
+    "size": 469093
+  },
+  {
+    "path": "src/Meitou.Core/Localisation/locale/ru_RU.po",
+    "sha": "4e0f3938e630c8945c06d57a65701f97f78b8b97",
+    "size": 585058
+  },
+  {
+    "path": "src/Meitou.Core/Localisation/locale/zh_CN.po",
+    "sha": "cb036f6fcc685cd402a3c3831fa2070d94bc6118",
+    "size": 448786
+  },
+  {
+    "path": "src/Meitou.Core/Meitou.Core.csproj",
+    "sha": "6029d6d3870acc3e424296f65bcc556236f27b05",
+    "size": 672
+  },
+  {
+    "path": "src/Meitou.Core/Online/MeitouService.cs",
+    "sha": "91a739ce62e46a54c5b8e745c9abb82cdc2e2fba",
+    "size": 423
+  },
+  {
+    "path": "src/Meitou.Core/Online/ServerAge.cs",
+    "sha": "ce47f6043888a1e8639fca335aff3581e4ad614c",
+    "size": 1239
+  },
+  {
+    "path": "src/Meitou.Core/Online/ServerInfo.cs",
+    "sha": "7e8ed16e646652f88c6854202d9847ff3e717425",
+    "size": 1551
+  },
+  {
+    "path": "src/Meitou.Core/Online/ServerList.cs",
+    "sha": "c8ea7652459f7ae102efa7d205475e42cbac0c1f",
+    "size": 7476
+  },
+  {
+    "path": "src/Meitou.Core/Online/ServerPing.cs",
+    "sha": "2a7518093754e390543776653f4f09a5b4523449",
+    "size": 3459
+  },
+  {
+    "path": "src/Meitou.Core/Online/ServerQuery.cs",
+    "sha": "17eb5d15176eb78329811d0fcc4ad3e319e69f64",
+    "size": 7906
+  },
+  {
+    "path": "src/Meitou.Core/Online/ServerScan.cs",
+    "sha": "3ccef7d53e5622a9e0dc32490663b6a60ff3cf62",
+    "size": 13806
+  },
+  {
+    "path": "src/Meitou.Core/Online/ServerText.cs",
+    "sha": "da5b2b1a3f35a066876b1311a8b8a00232a0c6c0",
+    "size": 2287
+  },
+  {
+    "path": "src/Meitou.Core/Platform/LinuxAffinity.cs",
+    "sha": "b461d32a908fedd81b5f2dc8723cfe7907dd10d0",
+    "size": 14968
+  },
+  {
+    "path": "src/Meitou.Core/Platform/LinuxHugePages.cs",
+    "sha": "7f05b1856a58a968a0ebf272579df8f11a3c4472",
+    "size": 7941
+  },
+  {
+    "path": "src/Meitou.Core/Settings/LookPresetFile.cs",
+    "sha": "27df7496fa89b6703df74523a990660bd0a92f7b",
+    "size": 10533
+  },
+  {
+    "path": "src/Meitou.Core/Settings/SettingsSchema.cs",
+    "sha": "10668f6a6664bd8fa7ecf11207577cfc2ab6134f",
+    "size": 22954
+  },
+  {
+    "path": "src/Meitou.Core/Steam/Libc.cs",
+    "sha": "0d137091513d88c7876d91b4110656b418416645",
+    "size": 913
+  },
+  {
+    "path": "src/Meitou.Core/Steam/MacSteam.cs",
+    "sha": "6d6bb8aefc4aeb51c14e83637a076c09aa5e86e9",
+    "size": 2321
+  },
+  {
+    "path": "src/Meitou.Core/Steam/SteamAppId.cs",
+    "sha": "6142b3ac00d2b9c81acac1aea2085c02cb41044b",
+    "size": 2466
+  },
+  {
+    "path": "src/Meitou.Core/Steam/SteamClientFile.cs",
+    "sha": "4b592e87589e1add8dff2c3dccfd5b1ba0980657",
+    "size": 3048
+  },
+  {
+    "path": "src/Meitou.Core/Steam/SteamLibrary.cs",
+    "sha": "44baeb3df9ee1c77586846d41f3f6fdfcd8aaa38",
+    "size": 2845
+  },
+  {
+    "path": "src/Meitou.Core/Steam/SteamOverlay.cs",
+    "sha": "fa60629fc4d217519e768a5c5e18ce8c8a4acb3b",
+    "size": 1465
+  },
+  {
+    "path": "src/Meitou.Core/Steam/SteamUgc.cs",
+    "sha": "4764d281d143763a3201e95297ad4f9077f89ce6",
+    "size": 16063
+  },
+  {
+    "path": "src/Meitou.Core/Steam/WorkshopItemState.cs",
+    "sha": "855d6dafdd9a489501d890b1f4b66cc8fb034e06",
+    "size": 1008
+  },
+  {
+    "path": "src/Meitou.Core/Steam/WorkshopSubscribe.cs",
+    "sha": "d18684a54d1caef9b9ced3b33b86952b8384a7e9",
+    "size": 5808
+  },
+  {
+    "path": "src/Meitou.Core/Steam/WorkshopSubscribeProcess.cs",
+    "sha": "d44bcca5c3a02799178bf8fc634da46f2dc96b7c",
+    "size": 8247
+  },
+  {
+    "path": "src/Meitou.Core/Steam/WorkshopSubscribeResult.cs",
+    "sha": "3b1be94fb5d2e56e814c690b078f63cc5776f93f",
+    "size": 827
+  },
+  {
+    "path": "src/Meitou.Core/Steam/WorkshopSync.cs",
+    "sha": "1cedfdd1cacfbd98a5ee962d27b3b433367df9f5",
+    "size": 3531
+  },
+  {
+    "path": "src/Meitou.Core/Steam/WorkshopSyncResult.cs",
+    "sha": "20e7fb278f21ee242b918e8e1ed685d4aca59f91",
+    "size": 1433
+  },
+  {
+    "path": "src/Meitou.Core/Steam/WorkshopSyncWatch.cs",
+    "sha": "cc6ebfacc88a4f716f17ca745899d40cb3a425cb",
+    "size": 5740
+  },
+  {
+    "path": "src/Meitou.Core/Threading/SafePoint.cs",
+    "sha": "0f655f79e2eabc389a9fb02d5fa37b2baa08b454",
+    "size": 1010
+  }
+]

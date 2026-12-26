@@ -1,0 +1,1652 @@
+[
+  {
+    "path": "src/Meitou.Data/Audio/VorbisBits.cs",
+    "sha": "a429ba7d9393bd9a5c48cb320a83ec67b49a4cf9",
+    "size": 3615
+  },
+  {
+    "path": "src/Meitou.Data/Audio/WwiseBank.cs",
+    "sha": "af0093506a59327295540755233bf394756de782",
+    "size": 11035
+  },
+  {
+    "path": "src/Meitou.Data/Audio/WwiseCodebookLibrary.cs",
+    "sha": "ce07bed90aac0b0ec3adaee5394d55a31e06f611",
+    "size": 11876
+  },
+  {
+    "path": "src/Meitou.Data/Audio/WwiseHash.cs",
+    "sha": "d0e7daabf074d68287d08d761f33933c195f8e89",
+    "size": 716
+  },
+  {
+    "path": "src/Meitou.Data/Audio/WwiseHierarchyReader.cs",
+    "sha": "3b508cff76f64b9ea92bc45392722899fa9813c1",
+    "size": 28405
+  },
+  {
+    "path": "src/Meitou.Data/Audio/WwiseObjects.cs",
+    "sha": "b84f04c6a36098774a005d1c1e617d76423cad9a",
+    "size": 26435
+  },
+  {
+    "path": "src/Meitou.Data/Audio/WwisePcm.cs",
+    "sha": "e48ab29c5fa08ccc0933de6a9e3f5ee69a95f61e",
+    "size": 3510
+  },
+  {
+    "path": "src/Meitou.Data/Audio/WwiseVorbis.cs",
+    "sha": "250bc33953162ca0d418047b266d8aa81f3387f9",
+    "size": 23894
+  },
+  {
+    "path": "src/Meitou.Data/BoostHashOrder.cs",
+    "sha": "b20e507f3fc173bce2f58a40a729bd8619b60abe",
+    "size": 4222
+  },
+  {
+    "path": "src/Meitou.Data/BoundedBytePool.cs",
+    "sha": "d228c388dc740fb239627b1bd270b9878760f892",
+    "size": 3858
+  },
+  {
+    "path": "src/Meitou.Data/Characters/AnimationFiles.cs",
+    "sha": "128a176f1bfe368e1911bc6b5fe082a47b9caf28",
+    "size": 3839
+  },
+  {
+    "path": "src/Meitou.Data/Characters/AnimationMask.cs",
+    "sha": "ebbf8e7704e9e21e399629a556a8c2bc3a405876",
+    "size": 11016
+  },
+  {
+    "path": "src/Meitou.Data/Characters/AppearanceFile.cs",
+    "sha": "64d18018404c256e66be1a15318a630e6849d791",
+    "size": 5063
+  },
+  {
+    "path": "src/Meitou.Data/Characters/BoneLanes.cs",
+    "sha": "1c920ae69ca5e763367163300185fb3e2c6b1b94",
+    "size": 9066
+  },
+  {
+    "path": "src/Meitou.Data/Characters/CarriedLights.cs",
+    "sha": "c337cd899bbf6a4f805b6b217a2a591f7d00a34c",
+    "size": 6537
+  },
+  {
+    "path": "src/Meitou.Data/Characters/CharacterAppearance.cs",
+    "sha": "ba71ef8bb8ca3bbb32f0b571c13936ae83d5028a",
+    "size": 78995
+  },
+  {
+    "path": "src/Meitou.Data/Characters/CharacterDraft.cs",
+    "sha": "c98dec497a31b3cfa43910e475dedb5a390d46b7",
+    "size": 50022
+  },
+  {
+    "path": "src/Meitou.Data/Characters/CharacterGenerator.cs",
+    "sha": "c4e44b87c7cf121d160b3437c2645c001d40dc31",
+    "size": 50586
+  },
+  {
+    "path": "src/Meitou.Data/Characters/CharacterGeneratorLimits.cs",
+    "sha": "e7fd12836b3979cbe2c70ab189cc9312b493a862",
+    "size": 6700
+  },
+  {
+    "path": "src/Meitou.Data/Characters/CharacterLod.cs",
+    "sha": "a43856bd7df3e7e1d3d85c838083db6c22d43743",
+    "size": 826
+  },
+  {
+    "path": "src/Meitou.Data/Characters/CharacterRigs.cs",
+    "sha": "855e822bb50e3b593e14b76366c0fbbcf06c7bfb",
+    "size": 11250
+  },
+  {
+    "path": "src/Meitou.Data/Characters/CharacterShape.cs",
+    "sha": "7a94889023273e53d346e1d867a8a6d6311d0346",
+    "size": 28797
+  },
+  {
+    "path": "src/Meitou.Data/Characters/ClipKeys.cs",
+    "sha": "da0d238cbb80581097daf0fa8c8be6be01c7fc1d",
+    "size": 4596
+  },
+  {
+    "path": "src/Meitou.Data/Characters/ClothingRolls.cs",
+    "sha": "8aa4a957965215522cbbee7f121ea15c32f7ecf0",
+    "size": 1317
+  },
+  {
+    "path": "src/Meitou.Data/Characters/Loadout.cs",
+    "sha": "c733e3731c74c7ef2076dfd8971dd040ccb0b5dc",
+    "size": 7235
+  },
+  {
+    "path": "src/Meitou.Data/Characters/LookBulge.cs",
+    "sha": "d501292c43d8887a7f09b9add9d50064557adedc",
+    "size": 1974
+  },
+  {
+    "path": "src/Meitou.Data/Characters/LookMetalShine.cs",
+    "sha": "13abd34481880de78d45f1094d74b7be88f0420b",
+    "size": 2458
+  },
+  {
+    "path": "src/Meitou.Data/Characters/ModLooks.cs",
+    "sha": "5ef009dcb92e587a6ff873ce1b42838c8da2d45c",
+    "size": 37003
+  },
+  {
+    "path": "src/Meitou.Data/Characters/MsvcRandom.cs",
+    "sha": "b7e838c02a2dff3cf82680b9c778704a4832ffb6",
+    "size": 1939
+  },
+  {
+    "path": "src/Meitou.Data/Characters/NamePool.cs",
+    "sha": "bf7643f0f06b69de3bfc2efbe76002fb3c64ad42",
+    "size": 3161
+  },
+  {
+    "path": "src/Meitou.Data/Characters/PhysicsAttachmentFile.cs",
+    "sha": "d88f456d8470a33df7c0d89db2bd050a02e41869",
+    "size": 7651
+  },
+  {
+    "path": "src/Meitou.Data/Characters/PlayableRaces.cs",
+    "sha": "b3bc987d4c9f57819f0637f28ccb14a14530b93e",
+    "size": 2381
+  },
+  {
+    "path": "src/Meitou.Data/Characters/SkeletonRig.cs",
+    "sha": "3bb0df7d5405927f8c9f95d3116edc93228d4794",
+    "size": 40783
+  },
+  {
+    "path": "src/Meitou.Data/Characters/SkeletonRigCache.cs",
+    "sha": "a3b09ae0f7ab25e8d3c7aba41328e8afafc37729",
+    "size": 4049
+  },
+  {
+    "path": "src/Meitou.Data/Characters/SurgeonDialogues.cs",
+    "sha": "fa639bb8e45aaf9d72187e67f3da6339b865b343",
+    "size": 4967
+  },
+  {
+    "path": "src/Meitou.Data/CompatibilitySuppressions.xml",
+    "sha": "331563af56eecfeb4f3c1f934745f232ef454740",
+    "size": 246
+  },
+  {
+    "path": "src/Meitou.Data/Fcs/FcsFile.cs",
+    "sha": "d92ff729ad9cfef187e700450de1654cc3e491a8",
+    "size": 4950
+  },
+  {
+    "path": "src/Meitou.Data/Fcs/FcsGameLoader.cs",
+    "sha": "01aa37a9701373f0ff2c0f1e517be947ac0e45db",
+    "size": 23886
+  },
+  {
+    "path": "src/Meitou.Data/Fcs/FcsLegacyReader.cs",
+    "sha": "669452f12596280ff4457070e198c211978eae6f",
+    "size": 5880
+  },
+  {
+    "path": "src/Meitou.Data/Fcs/FcsReader.cs",
+    "sha": "2ff907bff3e3c54142082642c41b99865dd2cdf2",
+    "size": 12189
+  },
+  {
+    "path": "src/Meitou.Data/Fcs/FcsRecord.cs",
+    "sha": "431f3c434d7c05f4c385683db44d6c3603277cfa",
+    "size": 15180
+  },
+  {
+    "path": "src/Meitou.Data/Fcs/FcsRecordType.cs",
+    "sha": "f3649f43c939eb48abad980a39b80c8301d39d47",
+    "size": 19605
+  },
+  {
+    "path": "src/Meitou.Data/Fcs/FcsSchema.cs",
+    "sha": "00fd5916520c92c6a2bdd91c86511089ad0e46c0",
+    "size": 11124
+  },
+  {
+    "path": "src/Meitou.Data/Fcs/FcsWriter.cs",
+    "sha": "a1e653a1bef147136ea52047f175c70569720cdf",
+    "size": 9873
+  },
+  {
+    "path": "src/Meitou.Data/Fcs/LoaderMemory.cs",
+    "sha": "2b7b2d983723852826febde7d60a8fa674fd7ddd",
+    "size": 6549
+  },
+  {
+    "path": "src/Meitou.Data/Fcs/LoaderStream.cs",
+    "sha": "5ba1bf28dfac08c5e24d597cbbe04166dd5b619e",
+    "size": 2765
+  },
+  {
+    "path": "src/Meitou.Data/Fcs/LoaderTables.cs",
+    "sha": "2312820c7f567aaaac6c923d46a1c98f83bb638a",
+    "size": 4715
+  },
+  {
+    "path": "src/Meitou.Data/Fcs/LosslessUtf8.cs",
+    "sha": "f256dc2ab9626e5e60413b76e0a6e2ead4307b12",
+    "size": 4500
+  },
+  {
+    "path": "src/Meitou.Data/GameDatabase.cs",
+    "sha": "46ece3e1a05916c005f801badddce4f75c1a869a",
+    "size": 31834
+  },
+  {
+    "path": "src/Meitou.Data/GameRecord.cs",
+    "sha": "6372b5ac0145ee364b9534f3e76bfb1aef96fea5",
+    "size": 20445
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/AccessTier.cs",
+    "sha": "619754c6de35cba9d0939aaa53ac0c143215e107",
+    "size": 716
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Ai/AiData.cs",
+    "sha": "fcec7031aa367cddc2583017549a7db974c08df6",
+    "size": 20614
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Ai/StateFailureLines.cs",
+    "sha": "216b4285d35aad8ab493201b115e47deafb660e5",
+    "size": 1941
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Ai/StateType.cs",
+    "sha": "2beb13995007b5ee17bf0ce370c096196a5e4be1",
+    "size": 20088
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Ai/TaskDataTable.cs",
+    "sha": "cbe967cd82f9c426a1d8ec8b2cfac840554cf178",
+    "size": 28745
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Ai/TaskDesires.cs",
+    "sha": "824bfd9c4e11c706974bace906eebffca0dc3e33",
+    "size": 16119
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Ai/TaskFinish.cs",
+    "sha": "fa26fff6ec8d56c03c2b5952ace1a01468db8c65",
+    "size": 3574
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Ai/TaskType.cs",
+    "sha": "2d9f6fb86f731e40b48165553f2faf6fc62f10a8",
+    "size": 51287
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/AnimationDefinition.cs",
+    "sha": "5772ee044d12004b7b7c1f565095751314582e75",
+    "size": 21947
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/AnimationLengths.cs",
+    "sha": "cd788c1fb03e39407b9ece0a402fa6d1b8843ab5",
+    "size": 18286
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/AnimationLibrary.cs",
+    "sha": "6debe55d601d2abac8adf1b91942354a4858aa4b",
+    "size": 33905
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/AnimationStance.cs",
+    "sha": "9a0fa921d04b830c1aa6e14390dd1988a91b650a",
+    "size": 3397
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/BiomeGroupData.cs",
+    "sha": "3a3cbb52d4b561e116a75abb46b58dab99402255",
+    "size": 8446
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/BirdFlockData.cs",
+    "sha": "738912a9ac1b7c5b13d984f6ce82cc3de66304a5",
+    "size": 4759
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Bodies/AnimalData.cs",
+    "sha": "e7b2bce1d765bafc0b80704d752649ba5174a879",
+    "size": 5807
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Bodies/BodyPartTemplate.cs",
+    "sha": "b2cf3d29b8d4e97b4c54d8c69d2bbe51d3390dab",
+    "size": 8710
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Bodies/LimbReplacement.cs",
+    "sha": "b64b543ee177732a791526828308f8a0a610dba3",
+    "size": 10855
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Bodies/RaceData.cs",
+    "sha": "413b6a72bef42a97907a1972d5da1aa4a6d684b1",
+    "size": 16563
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Bodies/RaceGroups.cs",
+    "sha": "d3847198e0f8fc0c4728d054a328aa24ffbd6361",
+    "size": 1915
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Bodies/SpecialFood.cs",
+    "sha": "017507319f49a9e022d2588f9e7466e098e0a537",
+    "size": 2817
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Bodies/StatsData.cs",
+    "sha": "18d930e46a8fa0683cc452bf37208e92af4f1c6a",
+    "size": 798
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Bodies/StatsEnumerated.cs",
+    "sha": "dd4c05333cbf6ba43216f4b07e28438db644b843",
+    "size": 9123
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/BuildingSwaps.cs",
+    "sha": "57427d91d81a2baa608b915673b16fd226fe5913",
+    "size": 4040
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/CampaignData.cs",
+    "sha": "05ceea05ed954002fced4f322ce772e821a4f653",
+    "size": 14300
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Combat/ArmourData.cs",
+    "sha": "50468f568bf916e94cbd2fa34d44cf8b705d6f5d",
+    "size": 11020
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Combat/CombatConstants.cs",
+    "sha": "f3deeb11926bd9bdde9ea358d996cb595404a65c",
+    "size": 5854
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Combat/CombatDatabase.cs",
+    "sha": "6fb3c5cbc91ebf44e7b0b2eca472f686a0a8d3f3",
+    "size": 5743
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Combat/CombatTechnique.cs",
+    "sha": "89b72db0df0a0a2cb441aca342c81d6d5502e986",
+    "size": 13519
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Combat/RangedData.cs",
+    "sha": "477f112a02b97c6c6e499bec679c02e4fb758e81",
+    "size": 22079
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Combat/TurretGun.cs",
+    "sha": "78e5378d1f7575ec4cf02894d1252945e7f1d078",
+    "size": 11926
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Combat/WeaponClassNames.cs",
+    "sha": "2d519a6b9feae570b68690c134f7c0e2ae5029df",
+    "size": 3543
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Combat/WeaponData.cs",
+    "sha": "328c5b61997916327c280a7d49002be6c63fcf30",
+    "size": 15946
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Construction/BuildingBuildData.cs",
+    "sha": "9ecc8254e9b7d7b60039448daec8102c8bfb0159",
+    "size": 12454
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Construction/BuildingIcons.cs",
+    "sha": "df3fa5b28237fceb00a7d1812c496962229e0c55",
+    "size": 5265
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Construction/BuiltInBuildings.cs",
+    "sha": "fa107c0740d7cdf1ae1bc38cfeca9b966d7aeeae",
+    "size": 2899
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Construction/CopperDrills.cs",
+    "sha": "0767565fccf2bb3534b967ac337fad4513ba848a",
+    "size": 6173
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Construction/CraftingData.cs",
+    "sha": "0df193948d5b308a690bcdec97882ee74c4107da",
+    "size": 22057
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Construction/FarmLayout.cs",
+    "sha": "8461674a371e26f0b082da95040a33e8558fd8bc",
+    "size": 10009
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Construction/MachineData.cs",
+    "sha": "81329d2c811ecd9c6415be847e0b380cdfbaf8b8",
+    "size": 47609
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Construction/PlacementRules.cs",
+    "sha": "3c64bc31bfe67fe99e9be22aeb5a3b4b2750379a",
+    "size": 19882
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Construction/ResearchData.cs",
+    "sha": "390140ad631b25ab06998d37a1a1a55351f511f9",
+    "size": 10273
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Construction/ResearchGate.cs",
+    "sha": "c5140ecac6572f2d622c230686128328cac83ebf",
+    "size": 3705
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Construction/ResourceNodes.cs",
+    "sha": "4628743950733e0b76d1e27c7105b2a21d0617ea",
+    "size": 16789
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Construction/StockBuildings.cs",
+    "sha": "67ffb577f970607889a85f43523c5f903dc14411",
+    "size": 29087
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/CustomStart.cs",
+    "sha": "29b1c74d899c5f48f5229513ca47c8eff2df9755",
+    "size": 8152
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Dialogue/DialogueDatabase.cs",
+    "sha": "f5e967cad03fdc4de98c009d403ec4aa3584aae6",
+    "size": 38521
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Dialogue/ExtraExtensions.cs",
+    "sha": "1f71f7fe8e9ecf2e196cd3767e3394f41f18b59d",
+    "size": 4324
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Economy/Artifacts.cs",
+    "sha": "4d655e0c1c906892ca0294f4fbc683426e16d024",
+    "size": 14904
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Economy/BoostRandom.cs",
+    "sha": "44b67dd03b0602f34444959343e8dc5d0e345a0f",
+    "size": 2162
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Economy/ItemPlacementGroup.cs",
+    "sha": "8b56225f4b4a5b7e1da5be4ed08840937107a4fb",
+    "size": 1736
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Economy/ItemValue.cs",
+    "sha": "1d6b12b56c992d153e43d7df0eb42ba7164be083",
+    "size": 6522
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Economy/PriceConstants.cs",
+    "sha": "c9c939d6130ea05a14915068ccd67cecb6184fa7",
+    "size": 5624
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Economy/TradeCulture.cs",
+    "sha": "77ff852cec4efc46ec5967da1142095ef567f84e",
+    "size": 2852
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Economy/VendorList.cs",
+    "sha": "40b00699dcc27b3b1f8e93d5c4165b29ad22178a",
+    "size": 6584
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/FactionData.cs",
+    "sha": "974bac748709516836abb153095f5819404e20b1",
+    "size": 11311
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/FactionRelations.cs",
+    "sha": "517575a8e63b4eea0a54dd88d96c9a2c9b603278",
+    "size": 37513
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/GameConstants.cs",
+    "sha": "e33fcef7f27dfb042ab9d44454c0fc46e30c48d1",
+    "size": 14379
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/ItemColours.cs",
+    "sha": "fac80d764a9b420e227ffb9dc4db6aab928192da",
+    "size": 8184
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/ItemIcons.cs",
+    "sha": "c58f05a07a1fa78904571b94da7efaf5ed8e9e8a",
+    "size": 17095
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/NewGameStart.cs",
+    "sha": "5f0ed6ab91bf61f7c33d26d3f3f68d330ee80dac",
+    "size": 5880
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/RaceLimiter.cs",
+    "sha": "580ef3f1c56671834d3e1ee3dbbadfa6238a8317",
+    "size": 3976
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/RecordReading.cs",
+    "sha": "7e278c0461694edfe115a2b3e8547285967793f7",
+    "size": 1876
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/SquadTemplate.cs",
+    "sha": "587b90ccb5cda47678b86b18499ac7efb79514e2",
+    "size": 15004
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/StartKit.cs",
+    "sha": "065873c79f29df445196c69fd38fd7e450d0605f",
+    "size": 4138
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/StartSupply.cs",
+    "sha": "97a763e6d362196f0edd729478bcf82533d82104",
+    "size": 488
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/TownData.cs",
+    "sha": "a0a2c15dd6a74af82047995916e92f98b8edf9d5",
+    "size": 10513
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/Variables.cs",
+    "sha": "673558c3d06706efa5d842df5b718d649cb7dafc",
+    "size": 4755
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/WearRules.cs",
+    "sha": "2764b9c5809d98f4772c00fdb60adac65fe952ac",
+    "size": 8594
+  },
+  {
+    "path": "src/Meitou.Data/Gameplay/WorldEventStateData.cs",
+    "sha": "77a2b9022d732c5957aa4ccbc50d6a47d7ecf977",
+    "size": 3629
+  },
+  {
+    "path": "src/Meitou.Data/Havok/HavokTagfile.cs",
+    "sha": "9c18cc0ab86e06d783abdcde97c2f1e378178b67",
+    "size": 17946
+  },
+  {
+    "path": "src/Meitou.Data/LoadOrder.cs",
+    "sha": "af5105d4a324372a69792791a3be452d4a426f44",
+    "size": 4120
+  },
+  {
+    "path": "src/Meitou.Data/Meitou.Data.csproj",
+    "sha": "422b3972e59628ac4306b8804dbdd49800e53b09",
+    "size": 1094
+  },
+  {
+    "path": "src/Meitou.Data/NativeBuffer.cs",
+    "sha": "c244ee3dcdde05fbf9e3d62db726f8ec53b3bbfe",
+    "size": 2463
+  },
+  {
+    "path": "src/Meitou.Data/Ogre/AssetLocator.cs",
+    "sha": "d3d13ff671567ec2d7b8fe57f8dc0ca05e1e6155",
+    "size": 7336
+  },
+  {
+    "path": "src/Meitou.Data/Ogre/GameResources.cs",
+    "sha": "9a1cd7bb37abbcbef10f8e105090ae411782c7fc",
+    "size": 3631
+  },
+  {
+    "path": "src/Meitou.Data/Ogre/MeshLod.cs",
+    "sha": "873a2a8de58feda435787a39a22371ccbeb58fdf",
+    "size": 7427
+  },
+  {
+    "path": "src/Meitou.Data/Ogre/OgreMaterial.cs",
+    "sha": "3b9810632d0f1c191b7a2148a81088f6310cf36a",
+    "size": 32714
+  },
+  {
+    "path": "src/Meitou.Data/Ogre/OgreMaterialAudit.cs",
+    "sha": "8673248818947afd66153f0b1c70d21e4df6dd4f",
+    "size": 5824
+  },
+  {
+    "path": "src/Meitou.Data/Ogre/OgreMaterialLibrary.cs",
+    "sha": "c5b9a58508c1a04f29ba1bdd82ef699d281fdc9f",
+    "size": 6241
+  },
+  {
+    "path": "src/Meitou.Data/Ogre/OgreMesh.cs",
+    "sha": "58b488bd4e859d4a162286b0cd08d3150d7f06b8",
+    "size": 20622
+  },
+  {
+    "path": "src/Meitou.Data/Ogre/OgreMeshArmourFit.cs",
+    "sha": "48f225d10d00019d445a0b150914dfd2307b56b5",
+    "size": 38541
+  },
+  {
+    "path": "src/Meitou.Data/Ogre/OgreMeshBulge.cs",
+    "sha": "50cc2c404ca456e4b50945f4e01be9c8fe168728",
+    "size": 10693
+  },
+  {
+    "path": "src/Meitou.Data/Ogre/OgreMeshReader.cs",
+    "sha": "3fc8f3df9f4a7c6e2248128ce5982e7fba9712af",
+    "size": 22808
+  },
+  {
+    "path": "src/Meitou.Data/Ogre/OgreMeshWeld.cs",
+    "sha": "b4fe61170d34546994124c341ebce6c5f88a668c",
+    "size": 19347
+  },
+  {
+    "path": "src/Meitou.Data/Ogre/OgreScriptCompiler.cs",
+    "sha": "8f9bca2f5a44da41e8c77c332f45541703d0b2a2",
+    "size": 29584
+  },
+  {
+    "path": "src/Meitou.Data/Ogre/OgreScriptLexer.cs",
+    "sha": "17ebd2cdfa7348d0efccae151d8f985deaef0466",
+    "size": 11435
+  },
+  {
+    "path": "src/Meitou.Data/Ogre/OgreScriptNodes.cs",
+    "sha": "c51ceec9b3431f23b5335029261522457fd1b6cf",
+    "size": 7327
+  },
+  {
+    "path": "src/Meitou.Data/Ogre/OgreScriptParser.cs",
+    "sha": "d765a42c1cbd9a621e34683257d92c53209aedcf",
+    "size": 14416
+  },
+  {
+    "path": "src/Meitou.Data/Ogre/OgreScriptResources.cs",
+    "sha": "026b949099e51623799cc7ab966f9667770b61f5",
+    "size": 15394
+  },
+  {
+    "path": "src/Meitou.Data/Ogre/OgreSkeleton.cs",
+    "sha": "158ad521d53e9826b89b9387866283a1b3162e11",
+    "size": 6670
+  },
+  {
+    "path": "src/Meitou.Data/Ogre/OgreSkeletonReader.cs",
+    "sha": "c949b9a2cc87bae1d7c9fe9f30c764b9ebf50fd4",
+    "size": 7139
+  },
+  {
+    "path": "src/Meitou.Data/Parity/ModFolderDigests.cs",
+    "sha": "c8444b83e747ecc6a3c1cf5adfec327df1be21a0",
+    "size": 6145
+  },
+  {
+    "path": "src/Meitou.Data/Parity/ModParity.cs",
+    "sha": "6dd3a862c9938849a0e3ee5ea78e134520341b99",
+    "size": 1794
+  },
+  {
+    "path": "src/Meitou.Data/Parity/ModParityBuilder.cs",
+    "sha": "eec074ade99e5a9ce3c02210ce413c8cd697d00d",
+    "size": 4243
+  },
+  {
+    "path": "src/Meitou.Data/Parity/ModParityCodec.cs",
+    "sha": "9e328f69915f226f1cd8afc97ac6b5716f891240",
+    "size": 7759
+  },
+  {
+    "path": "src/Meitou.Data/Parity/ModParityDiff.cs",
+    "sha": "00a61be182bb718f1334e94a9b5e07a04f1bc226",
+    "size": 4703
+  },
+  {
+    "path": "src/Meitou.Data/Parity/ModParityDifference.cs",
+    "sha": "684d0a6f4aa60929553cc2ad151df4aa7a960639",
+    "size": 2251
+  },
+  {
+    "path": "src/Meitou.Data/Parity/ModParityEntry.cs",
+    "sha": "443c48dc351ed34ac1ee4dbfc6b13d4a5d7185f0",
+    "size": 4876
+  },
+  {
+    "path": "src/Meitou.Data/Parity/ModParityManifest.cs",
+    "sha": "332d31f307774133c17f640a522587d8bf452bb3",
+    "size": 3645
+  },
+  {
+    "path": "src/Meitou.Data/Parity/ModSession.cs",
+    "sha": "5de647b6b63c555aae3c721736a0d23fd8ef9c19",
+    "size": 2776
+  },
+  {
+    "path": "src/Meitou.Data/Parity/ModSyncPlan.cs",
+    "sha": "3c724fffbee38d2eb72a2bfeec80c1b5d7d90967",
+    "size": 3948
+  },
+  {
+    "path": "src/Meitou.Data/Parity/ModSyncVerifier.cs",
+    "sha": "281fecaa571a41391bb5145fba6909ecc8703230",
+    "size": 2396
+  },
+  {
+    "path": "src/Meitou.Data/Particles/EffectAreas.cs",
+    "sha": "9ce733e509bfe8356290eff1c8c21c21f74c9784",
+    "size": 3009
+  },
+  {
+    "path": "src/Meitou.Data/Particles/EffectGroups.cs",
+    "sha": "21b84f3b5808cd85eccb8c4354f80c69170ba435",
+    "size": 36062
+  },
+  {
+    "path": "src/Meitou.Data/Particles/EffectSet.cs",
+    "sha": "91d9710754c0c9ad1fb057ec176b6a2bbd96ced8",
+    "size": 10071
+  },
+  {
+    "path": "src/Meitou.Data/Particles/EffectSimulator.cs",
+    "sha": "fd7872c3e3f90650f2056e3b279aa8cfd4c532b6",
+    "size": 5563
+  },
+  {
+    "path": "src/Meitou.Data/Particles/EffectUnit.cs",
+    "sha": "e4306367c93f276509f07ba2c8ec1759d91e631a",
+    "size": 11910
+  },
+  {
+    "path": "src/Meitou.Data/Particles/EffectWorld.cs",
+    "sha": "4a3ffd1bfdfefe3463caac3e704d36083f4d56cd",
+    "size": 4523
+  },
+  {
+    "path": "src/Meitou.Data/Particles/MapEffectPlacers.cs",
+    "sha": "053c0da2fa1aff9a287e17cb5ff601bb36ed7bca",
+    "size": 3090
+  },
+  {
+    "path": "src/Meitou.Data/Particles/ParticleLibrary.cs",
+    "sha": "8a88a7b15576652d04d96f374a847846e9e80fcb",
+    "size": 10866
+  },
+  {
+    "path": "src/Meitou.Data/Particles/ParticleSim.cs",
+    "sha": "8ccba003c0503dc240d653d9e020d971d9f57d26",
+    "size": 59887
+  },
+  {
+    "path": "src/Meitou.Data/Particles/ParticleSystemDef.cs",
+    "sha": "3f0190bb714e28a9632ddbb47d0c6115a5e510e8",
+    "size": 37107
+  },
+  {
+    "path": "src/Meitou.Data/Particles/PuDynamic.cs",
+    "sha": "b417513b7ee987d206a63f6e848f7084c5675b00",
+    "size": 7212
+  },
+  {
+    "path": "src/Meitou.Data/Particles/PuScript.cs",
+    "sha": "95b475f91f8b978a6939eabbd426b1b72a2ca435",
+    "size": 12354
+  },
+  {
+    "path": "src/Meitou.Data/Particles/WeatherEffects.cs",
+    "sha": "3d333dde26b8c14102effa4d0459839c1388288a",
+    "size": 14397
+  },
+  {
+    "path": "src/Meitou.Data/Particles/WeatherGroups.cs",
+    "sha": "9c60271d80f86c3a1970c8c751f71dfab1145674",
+    "size": 15139
+  },
+  {
+    "path": "src/Meitou.Data/Physics/CollisionFile.cs",
+    "sha": "448477d34cd9be7a92dbe164515a162608899d54",
+    "size": 16852
+  },
+  {
+    "path": "src/Meitou.Data/Physics/CollisionPaths.cs",
+    "sha": "b45bbeb9653e2961c1507b96740f861f33dd95dd",
+    "size": 9336
+  },
+  {
+    "path": "src/Meitou.Data/Physics/CollisionTriangulator.cs",
+    "sha": "7d486af21dd7d415f6c1951a215d4bcef0281ab4",
+    "size": 6264
+  },
+  {
+    "path": "src/Meitou.Data/Physics/ConvexHull.cs",
+    "sha": "fc34419e75838ed988db8849ee1163d93dee5f56",
+    "size": 6625
+  },
+  {
+    "path": "src/Meitou.Data/Physics/CookedMeshReader.cs",
+    "sha": "04e31bfd27b73bec838508afc98a7f8fc015cf5d",
+    "size": 5190
+  },
+  {
+    "path": "src/Meitou.Data/Physics/PhysicsFile.cs",
+    "sha": "55b47f54c2eb5e374af2d98981a8d0d21ba42b75",
+    "size": 13725
+  },
+  {
+    "path": "src/Meitou.Data/Physics/PhysicsRestPose.cs",
+    "sha": "0af9b2df2e956b37f04559e40a7b37fec0f25127",
+    "size": 5905
+  },
+  {
+    "path": "src/Meitou.Data/Save/Hand.cs",
+    "sha": "0af309ec70bdd525dda4fd9290a489ba3e3062c1",
+    "size": 5362
+  },
+  {
+    "path": "src/Meitou.Data/Save/HouseMarketFile.cs",
+    "sha": "9021b97e86420c6001607d1fd144cf7dc3c5a9de",
+    "size": 25100
+  },
+  {
+    "path": "src/Meitou.Data/Save/LegacyStats.cs",
+    "sha": "3c8146a283cf86e706307c413eefb6b9e076df48",
+    "size": 1041
+  },
+  {
+    "path": "src/Meitou.Data/Save/SaveBuilder.cs",
+    "sha": "99ffb1ebdf7ac89f4d0315c0c595e8671acb3d36",
+    "size": 28887
+  },
+  {
+    "path": "src/Meitou.Data/Save/SaveCamera.cs",
+    "sha": "6c531163092c75633779f2458e199e3e364f13f3",
+    "size": 9647
+  },
+  {
+    "path": "src/Meitou.Data/Save/SaveCatalog.cs",
+    "sha": "a27b69aa559c69b54746a97f02c0c1c6fc876c61",
+    "size": 12619
+  },
+  {
+    "path": "src/Meitou.Data/Save/SaveClanState.cs",
+    "sha": "4466ab8fb5b4c378a2d48149fe8337365ab4cf3c",
+    "size": 39582
+  },
+  {
+    "path": "src/Meitou.Data/Save/SaveClans.cs",
+    "sha": "79fa913fe763afc645ea32525e7d26e6aa6ed2cc",
+    "size": 23213
+  },
+  {
+    "path": "src/Meitou.Data/Save/SaveDecals.cs",
+    "sha": "ba00931aed542d035a02100e3ebde9642e2b522d",
+    "size": 3139
+  },
+  {
+    "path": "src/Meitou.Data/Save/SaveEntities.cs",
+    "sha": "88d056fea52f883def5ed36657ccc4b00fb90767",
+    "size": 18709
+  },
+  {
+    "path": "src/Meitou.Data/Save/SaveFile.cs",
+    "sha": "ba4bf2889e577508df9fe8fd918039a75799abec",
+    "size": 7297
+  },
+  {
+    "path": "src/Meitou.Data/Save/SaveFolder.cs",
+    "sha": "a0065df5f6936527714e3de11ab21e7c6a13640b",
+    "size": 11949
+  },
+  {
+    "path": "src/Meitou.Data/Save/SaveGame.cs",
+    "sha": "df653f5031fdc49b412882da7f82aead3094cb96",
+    "size": 32975
+  },
+  {
+    "path": "src/Meitou.Data/Save/SaveGroundItems.cs",
+    "sha": "cd7ca6858d8c235e9a6ca1502bea7c17ce8b327c",
+    "size": 9269
+  },
+  {
+    "path": "src/Meitou.Data/Save/SaveHandles.cs",
+    "sha": "e43b86e30ca23ffbc024ec9c54b6c91dff95b7ba",
+    "size": 3216
+  },
+  {
+    "path": "src/Meitou.Data/Save/SaveInventory.cs",
+    "sha": "8ac37df72b08fd2cce160db97d2a5ef9b4bc9c8d",
+    "size": 25326
+  },
+  {
+    "path": "src/Meitou.Data/Save/SaveLastingIds.cs",
+    "sha": "9f6036f3334bed949d11755047a0578f5b30d3e3",
+    "size": 7991
+  },
+  {
+    "path": "src/Meitou.Data/Save/SaveLimbs.cs",
+    "sha": "350b7a66f4a5bf179377d8f825c6b2e60131bc79",
+    "size": 3994
+  },
+  {
+    "path": "src/Meitou.Data/Save/SaveLootRecovery.cs",
+    "sha": "7349166b6cfe07a08b7f0e63450073142213430d",
+    "size": 7148
+  },
+  {
+    "path": "src/Meitou.Data/Save/SaveMapPatches.cs",
+    "sha": "9e0a5af0b409d426131e67cd609a81d7a60db62f",
+    "size": 6837
+  },
+  {
+    "path": "src/Meitou.Data/Save/SavePatchParts.cs",
+    "sha": "82bb636911ee67621142230db139d42b8dad5a36",
+    "size": 2352
+  },
+  {
+    "path": "src/Meitou.Data/Save/SavePortraits.cs",
+    "sha": "41301f3be9c27f4d3289142a5abd5e367fcfdb57",
+    "size": 3321
+  },
+  {
+    "path": "src/Meitou.Data/Save/SaveSurfaceDecals.cs",
+    "sha": "160e63fdc53c1304adb8e4414b67f6974e5d822e",
+    "size": 3312
+  },
+  {
+    "path": "src/Meitou.Data/Save/SaveTerrainPatches.cs",
+    "sha": "66694339253b8b39e223a2a9bf994cb9e6bd7f49",
+    "size": 4572
+  },
+  {
+    "path": "src/Meitou.Data/Save/SaveWeaponBlood.cs",
+    "sha": "b4296b3ab84de63598c925644ac9863ee57fa8e0",
+    "size": 6150
+  },
+  {
+    "path": "src/Meitou.Data/Save/SaveWeather.cs",
+    "sha": "7c3ffc0db7bf1bc5447ed12f2e2e6e1014916efb",
+    "size": 6496
+  },
+  {
+    "path": "src/Meitou.Data/Save/SaveWriter.cs",
+    "sha": "4dfc320be5dfea62b9558bc1c3e56f827b7f8c1b",
+    "size": 8411
+  },
+  {
+    "path": "src/Meitou.Data/Save/SaveZoneBuilder.cs",
+    "sha": "db9c49b38fca2ca5b984245f87dc200167cc74c2",
+    "size": 14659
+  },
+  {
+    "path": "src/Meitou.Data/SimRotation.cs",
+    "sha": "63e24786b49470f89336e71c56221e2a5a30f2e0",
+    "size": 2197
+  },
+  {
+    "path": "src/Meitou.Data/Textures/Bc7.cs",
+    "sha": "9704adcd5f65600d386de27c0962f2d85c72995b",
+    "size": 9468
+  },
+  {
+    "path": "src/Meitou.Data/Textures/BlockCompression.cs",
+    "sha": "d77ce837caaa178cb6dabc0acf3c5792ca16bd81",
+    "size": 9398
+  },
+  {
+    "path": "src/Meitou.Data/Textures/DdsDecoder.cs",
+    "sha": "f8a1a92e1384eb376f99846d5151d3c1de7202b8",
+    "size": 12924
+  },
+  {
+    "path": "src/Meitou.Data/Textures/DdsFile.cs",
+    "sha": "eff3c3add24767140682e0fb6e7403256592c4ac",
+    "size": 6433
+  },
+  {
+    "path": "src/Meitou.Data/Textures/DdsReader.cs",
+    "sha": "9e97a44507666a05c5d0df8630d737435841d1e7",
+    "size": 19147
+  },
+  {
+    "path": "src/Meitou.Data/Textures/PngWriter.cs",
+    "sha": "1457517a654b100d74c68455bd64f37a5579138a",
+    "size": 4729
+  },
+  {
+    "path": "src/Meitou.Data/Textures/RgbaImage.cs",
+    "sha": "8510e6a4db65ecd9c9a105d62e9c76284a9aed78",
+    "size": 1568
+  },
+  {
+    "path": "src/Meitou.Data/Textures/TextureLoader.cs",
+    "sha": "91c3ab7bb0588b68a5242a591afc24068048e357",
+    "size": 2566
+  },
+  {
+    "path": "src/Meitou.Data/Textures/TextureQuality.cs",
+    "sha": "ba2a4c54e13fad2fa99639a44266035150f0f25d",
+    "size": 6396
+  },
+  {
+    "path": "src/Meitou.Data/Textures/TgaReader.cs",
+    "sha": "377378690434aec38987ac0b0822bd4c9ad0ad88",
+    "size": 3817
+  },
+  {
+    "path": "src/Meitou.Data/Ui/KenshiFontSize.cs",
+    "sha": "8b021183b7e25df211b4f94e7aa83fc7cd7e46eb",
+    "size": 4089
+  },
+  {
+    "path": "src/Meitou.Data/Ui/MyGui.cs",
+    "sha": "ac77ed2bf43bd0a78987db43061628e8a84594c3",
+    "size": 20042
+  },
+  {
+    "path": "src/Meitou.Data/Ui/MyGuiColours.cs",
+    "sha": "6ccf3cb35eb041c2fa82f4411ff1f37a5a97b8e9",
+    "size": 9844
+  },
+  {
+    "path": "src/Meitou.Data/Ui/MyGuiFont.cs",
+    "sha": "a66dc34155178685c6e3e443ae7e11f3de732eca",
+    "size": 7814
+  },
+  {
+    "path": "src/Meitou.Data/Ui/MyGuiImages.cs",
+    "sha": "25bb883e545f253bf1bd0056c3bbf31e3bb5ba8b",
+    "size": 2473
+  },
+  {
+    "path": "src/Meitou.Data/Ui/MyGuiPointers.cs",
+    "sha": "4ab9f4b9a49f9176a615cd91ff57f7a01ee5e3d1",
+    "size": 2676
+  },
+  {
+    "path": "src/Meitou.Data/Ui/MyGuiScale.cs",
+    "sha": "ee289a151bff64bec4edb3025c4847a1b6923837",
+    "size": 1059
+  },
+  {
+    "path": "src/Meitou.Data/Ui/MyGuiTemplates.Widgets.cs",
+    "sha": "f0d4e6f0e6393157234619e3d6c95460a3bc0d04",
+    "size": 1437
+  },
+  {
+    "path": "src/Meitou.Data/Ui/MyGuiTemplates.cs",
+    "sha": "fc20cc78f658a087c60785f8e2650483d022186b",
+    "size": 6554
+  },
+  {
+    "path": "src/Meitou.Data/Ui/MyGuiText.cs",
+    "sha": "981d07a732501a43b0d362d4832de3a09508ef53",
+    "size": 5377
+  },
+  {
+    "path": "src/Meitou.Data/Ui/MyGuiTextTags.cs",
+    "sha": "b67acec67cfc79b119bde7903015c3e343ed471b",
+    "size": 2018
+  },
+  {
+    "path": "src/Meitou.Data/Ui/MyGuiXml.cs",
+    "sha": "9599572070f979fc2db5033095d11c460e53e2cc",
+    "size": 2587
+  },
+  {
+    "path": "src/Meitou.Data/Ui/NewGameHelpCatalog.cs",
+    "sha": "5a4277bf2daa083cf5027bc0de16a290b7e23b9c",
+    "size": 1747
+  },
+  {
+    "path": "src/Meitou.Data/Ui/PotTemplate.cs",
+    "sha": "436e61ae2eb2eedc16d14bc1abcffbbfa6670ea1",
+    "size": 2241
+  },
+  {
+    "path": "src/Meitou.Data/Ui/StatHelpCatalog.cs",
+    "sha": "853ff985bef2496672ca4b76e1d920bab973babc",
+    "size": 5524
+  },
+  {
+    "path": "src/Meitou.Data/Ui/TutorialCatalog.cs",
+    "sha": "91b3e128a70b2a187633a2623239e2758723153f",
+    "size": 14556
+  },
+  {
+    "path": "src/Meitou.Data/Ui/UiBindings.Equality.cs",
+    "sha": "fb6b1db1c552579a9597f6c9339cfb84a1aada34",
+    "size": 3243
+  },
+  {
+    "path": "src/Meitou.Data/Ui/UiDocument.Widgets.cs",
+    "sha": "1a36eb7c9c2229e512768ffa1f676372deb9ce86",
+    "size": 50825
+  },
+  {
+    "path": "src/Meitou.Data/Ui/UiDocument.cs",
+    "sha": "1bdc49ebacc363f4ebe6aae5452a0f9c42303cb7",
+    "size": 31481
+  },
+  {
+    "path": "src/Meitou.Data/Ui/UiTextLayout.cs",
+    "sha": "739271f982d52fed09e51eeb4e4d19782c2ff3ca",
+    "size": 5081
+  },
+  {
+    "path": "src/Meitou.Data/World/AmbientSounds.cs",
+    "sha": "f1249890e40bb9cc013fc0e82dd40b5b0709e967",
+    "size": 6633
+  },
+  {
+    "path": "src/Meitou.Data/World/BiomeCell.cs",
+    "sha": "a15f702a2548e955017f8460732b13e6a48903e1",
+    "size": 18371
+  },
+  {
+    "path": "src/Meitou.Data/World/BiomeFiles.cs",
+    "sha": "df9de12e4d8844fcbdb8a57ddb5102d5998d9e3b",
+    "size": 4805
+  },
+  {
+    "path": "src/Meitou.Data/World/BiomeLand.cs",
+    "sha": "40d645714d144dd5f42e2bc4509242bfca4943d3",
+    "size": 16782
+  },
+  {
+    "path": "src/Meitou.Data/World/BuildingEffects.cs",
+    "sha": "1fd58ea360f7ef719b82f3293f900801ef1995a6",
+    "size": 5341
+  },
+  {
+    "path": "src/Meitou.Data/World/BuildingKey.cs",
+    "sha": "f2b4840d99c6dc33c9dbd3487ac467ff41e049c8",
+    "size": 2005
+  },
+  {
+    "path": "src/Meitou.Data/World/BuildingLayouts.cs",
+    "sha": "282cc2aad992154bc8361c5c48dded92d045d744",
+    "size": 14551
+  },
+  {
+    "path": "src/Meitou.Data/World/BuildingPlacements.cs",
+    "sha": "f2e6cd7f3ead392c59ddd71b109f8cafa42d954e",
+    "size": 2541
+  },
+  {
+    "path": "src/Meitou.Data/World/BuildingRandom.cs",
+    "sha": "1f077b979e2b855f10b0f2c149989559802e5044",
+    "size": 2035
+  },
+  {
+    "path": "src/Meitou.Data/World/BuildingShape.cs",
+    "sha": "1376ba06acb05250861c9a10f3869229534693e8",
+    "size": 8267
+  },
+  {
+    "path": "src/Meitou.Data/World/BuildingSwapPass.cs",
+    "sha": "cee78c5e7b6778abc9b070ac6b2687de88033cb2",
+    "size": 4420
+  },
+  {
+    "path": "src/Meitou.Data/World/BuildingTowns.cs",
+    "sha": "eacfc0e75ec5692233ccb810c2fa783af83af29c",
+    "size": 3917
+  },
+  {
+    "path": "src/Meitou.Data/World/CloudLayer.cs",
+    "sha": "9e3f4c32871b0d4b71740733bca22bebd347c373",
+    "size": 7233
+  },
+  {
+    "path": "src/Meitou.Data/World/DistantTowns.cs",
+    "sha": "53977595045beb1c13ff1adad381160dcc06e639",
+    "size": 2992
+  },
+  {
+    "path": "src/Meitou.Data/World/DoorLeaf.cs",
+    "sha": "c22d6febb478e6a3977343b812f187932155eced",
+    "size": 4746
+  },
+  {
+    "path": "src/Meitou.Data/World/FloorSurfaces.Grid.cs",
+    "sha": "8eed150fc496ebf85fe80bae0f4b50742a7a92dc",
+    "size": 5751
+  },
+  {
+    "path": "src/Meitou.Data/World/FloorSurfaces.Picking.cs",
+    "sha": "57fff2758e111a5e2b9f22e42c5ae07e70feea63",
+    "size": 12456
+  },
+  {
+    "path": "src/Meitou.Data/World/FloorSurfaces.Under.cs",
+    "sha": "eff067230cdea7b48255eeb68fbe3d6bb78d9a08",
+    "size": 6979
+  },
+  {
+    "path": "src/Meitou.Data/World/FogFeatures.cs",
+    "sha": "34361866edabd096c9202bfe92543e9191f17684",
+    "size": 11358
+  },
+  {
+    "path": "src/Meitou.Data/World/FoliageFloors.cs",
+    "sha": "aa144f663f9fcf3db5c9c08bff053c27ac271910",
+    "size": 4437
+  },
+  {
+    "path": "src/Meitou.Data/World/FoliageGrassField.cs",
+    "sha": "ac0a85fe149798ebe187049624a335ff441b627d",
+    "size": 9288
+  },
+  {
+    "path": "src/Meitou.Data/World/FoliageGround.cs",
+    "sha": "104dc15ba0218996d2073c31a3947c12c8316a60",
+    "size": 14808
+  },
+  {
+    "path": "src/Meitou.Data/World/FoliageGrouping.cs",
+    "sha": "08acbca6a2aca71f242437ff6551fa539be3d288",
+    "size": 4584
+  },
+  {
+    "path": "src/Meitou.Data/World/FoliageInstanceRecord.cs",
+    "sha": "c6b0bf6e843b1c44a9fc9f49f63d17e20e996400",
+    "size": 3191
+  },
+  {
+    "path": "src/Meitou.Data/World/FoliageLayout.cs",
+    "sha": "0f0dc22af63d4324150dc99ec49436fbdea4e31a",
+    "size": 21564
+  },
+  {
+    "path": "src/Meitou.Data/World/FoliageLayoutCache.cs",
+    "sha": "e51d0cdc5be1ff2837d9ce206d2e63035e30cd7a",
+    "size": 37999
+  },
+  {
+    "path": "src/Meitou.Data/World/FoliageLayoutCacheKey.cs",
+    "sha": "17c8012c4bc1672106bad3eeb65664b5f8930c00",
+    "size": 8487
+  },
+  {
+    "path": "src/Meitou.Data/World/FoliageLayoutCacheUpkeep.cs",
+    "sha": "1a7db5bbd50ca9443f39ad541cbb0e2ea3712ec5",
+    "size": 6526
+  },
+  {
+    "path": "src/Meitou.Data/World/FoliageLayoutFileCursor.cs",
+    "sha": "f03953ea8c633614ccc1afb58be3d1a5e1782f64",
+    "size": 3333
+  },
+  {
+    "path": "src/Meitou.Data/World/FoliageMapReach.cs",
+    "sha": "6b5c05926386547df36b937cde2db6d1f9f3e1f9",
+    "size": 7089
+  },
+  {
+    "path": "src/Meitou.Data/World/FoliageRandom.cs",
+    "sha": "e1aca0b33947cc63d29c65b1eb190f3b371b40c1",
+    "size": 12410
+  },
+  {
+    "path": "src/Meitou.Data/World/FoliageRecords.cs",
+    "sha": "5232f77297f9be13b4b286fa3f737ccd49ec04ca",
+    "size": 23263
+  },
+  {
+    "path": "src/Meitou.Data/World/FoliageSizes.cs",
+    "sha": "7799dfabef137d860cee1b7320ed1c1af02f8592",
+    "size": 4660
+  },
+  {
+    "path": "src/Meitou.Data/World/FoliageTown.cs",
+    "sha": "90b6bcc592086b76698e4604e6f786f063098986",
+    "size": 495
+  },
+  {
+    "path": "src/Meitou.Data/World/FoliageWorld.cs",
+    "sha": "af241789a82f5bd111806920cdb84d87ce63ef49",
+    "size": 21499
+  },
+  {
+    "path": "src/Meitou.Data/World/FootprintBox.cs",
+    "sha": "c031373f20529fd3bee00b0e95900cb44a3555ed",
+    "size": 7370
+  },
+  {
+    "path": "src/Meitou.Data/World/FootprintPrism.cs",
+    "sha": "ffa451445dd122a718b32a22473f4c90558487f7",
+    "size": 5538
+  },
+  {
+    "path": "src/Meitou.Data/World/GridPatch.cs",
+    "sha": "cf785c2cfd239e11f34c5a34318a9c3250b10e27",
+    "size": 10967
+  },
+  {
+    "path": "src/Meitou.Data/World/GroundHeights.cs",
+    "sha": "ba255d74b7703ff816135f93d27115fea1555cb6",
+    "size": 6013
+  },
+  {
+    "path": "src/Meitou.Data/World/GroundShapes.cs",
+    "sha": "b80aa8c2657c46988c1e0ac11d9b02d8ecb082c5",
+    "size": 2761
+  },
+  {
+    "path": "src/Meitou.Data/World/GroundType.cs",
+    "sha": "fcdf2ab8c91694b3b333db882bd7060a42988c34",
+    "size": 998
+  },
+  {
+    "path": "src/Meitou.Data/World/HeatHaze.cs",
+    "sha": "d199658959ae8627aed836fccc078e917e61fb24",
+    "size": 1838
+  },
+  {
+    "path": "src/Meitou.Data/World/HeightWindow.cs",
+    "sha": "67f6445813359b33e0f536b459c7636eec070161",
+    "size": 4087
+  },
+  {
+    "path": "src/Meitou.Data/World/HeightmapHoles.cs",
+    "sha": "39294c5f77df590ea145f78352480fc21b6b5f27",
+    "size": 9421
+  },
+  {
+    "path": "src/Meitou.Data/World/HeightmapNeedles.cs",
+    "sha": "1bc412dbc57f6f93ada39f4895fdc6e372c8af3f",
+    "size": 15069
+  },
+  {
+    "path": "src/Meitou.Data/World/HeightmapRepair.cs",
+    "sha": "e40256d1467c9d7bc7cfb18644e979a18e9cc09c",
+    "size": 9636
+  },
+  {
+    "path": "src/Meitou.Data/World/HeightmapRepairCache.cs",
+    "sha": "81c65f929573559a5ee0cf9a520fbc8858f85328",
+    "size": 5331
+  },
+  {
+    "path": "src/Meitou.Data/World/InteriorVolume.cs",
+    "sha": "c513c60726dcd050caffdeca7c540aaa7582af15",
+    "size": 58296
+  },
+  {
+    "path": "src/Meitou.Data/World/KenshiCamera.cs",
+    "sha": "aa2eb0e9cf3e62e32a9c9bb5c8d33a202b5b3059",
+    "size": 10400
+  },
+  {
+    "path": "src/Meitou.Data/World/KenshiLighting.cs",
+    "sha": "818cbdd808e4a98902b4881f500217302b414308",
+    "size": 8838
+  },
+  {
+    "path": "src/Meitou.Data/World/LevelFile.cs",
+    "sha": "a4512acbc02d7a6e40123d1fc069eeb0bd30faa9",
+    "size": 5714
+  },
+  {
+    "path": "src/Meitou.Data/World/MapFeatureFile.cs",
+    "sha": "0165894f0ef5416b09e2960569741a5d8eaaf2ad",
+    "size": 7033
+  },
+  {
+    "path": "src/Meitou.Data/World/MapPatch.cs",
+    "sha": "e3dabf4dbb5c4d99e92b614e9d7c9c3098d683da",
+    "size": 17938
+  },
+  {
+    "path": "src/Meitou.Data/World/MeitouClouds.cs",
+    "sha": "1fc5fda576f8da8af61a0badf3f91c672070bfda",
+    "size": 13760
+  },
+  {
+    "path": "src/Meitou.Data/World/MeitouNightSky.cs",
+    "sha": "01ac0074696bba94aead4c321177ce3471f434c3",
+    "size": 18140
+  },
+  {
+    "path": "src/Meitou.Data/World/MeitouShadowFit.cs",
+    "sha": "5e741c123e0e54ed10763a5c6f33d1de5db91928",
+    "size": 13980
+  },
+  {
+    "path": "src/Meitou.Data/World/NightGrade.cs",
+    "sha": "53ec0be073b6b8d3c547cb3c68447e8c71f12ca7",
+    "size": 5967
+  },
+  {
+    "path": "src/Meitou.Data/World/NightSky.cs",
+    "sha": "dbf5eaa89d0f6b7aaf4bf3ac802718ff03c1f788",
+    "size": 20939
+  },
+  {
+    "path": "src/Meitou.Data/World/ObjectRanges.cs",
+    "sha": "c1d11c59c34833196a17548e6238215934d8b559",
+    "size": 3563
+  },
+  {
+    "path": "src/Meitou.Data/World/PlacementHeights.cs",
+    "sha": "3a81250b4f2a517ab48cd21ddec72bde2086c309",
+    "size": 4577
+  },
+  {
+    "path": "src/Meitou.Data/World/ResidentHomes.cs",
+    "sha": "a2b1165c85d954cc648325f77f8aa98b51ebc2b1",
+    "size": 13789
+  },
+  {
+    "path": "src/Meitou.Data/World/ResidentRuins.cs",
+    "sha": "4aa76e8e932791c445382f1b33ce01032d75b046",
+    "size": 13728
+  },
+  {
+    "path": "src/Meitou.Data/World/RoofCover.cs",
+    "sha": "6939a79e481458da07bda507e3c4a1191c3d265f",
+    "size": 3857
+  },
+  {
+    "path": "src/Meitou.Data/World/Rotor.cs",
+    "sha": "b382c789da1f2461740bba35b50428b09594e3de",
+    "size": 2580
+  },
+  {
+    "path": "src/Meitou.Data/World/ShadowCascades.cs",
+    "sha": "33a05faf7d395ffa5f7df0b70385106686380948",
+    "size": 22880
+  },
+  {
+    "path": "src/Meitou.Data/World/SignFamilies.cs",
+    "sha": "8c768028d16087a46cb486aafc09587909f8dbb2",
+    "size": 1391
+  },
+  {
+    "path": "src/Meitou.Data/World/Sky.cs",
+    "sha": "05093db118b91523c33d12e08641e53e1753a771",
+    "size": 16613
+  },
+  {
+    "path": "src/Meitou.Data/World/SkyWeather.cs",
+    "sha": "c523a584be4fb15852221efceb285cfc51fe2e20",
+    "size": 2743
+  },
+  {
+    "path": "src/Meitou.Data/World/TerrainBiomes.cs",
+    "sha": "3fdcbe236c3bc48743c2263140b61ad113a9a0bc",
+    "size": 23137
+  },
+  {
+    "path": "src/Meitou.Data/World/TerrainDecal.cs",
+    "sha": "70ff1bb0b645eeb297ac383725d38f6d45c05cd0",
+    "size": 6047
+  },
+  {
+    "path": "src/Meitou.Data/World/TerrainDecalStore.cs",
+    "sha": "df0fb76402db64244feed9efab14e0b3dbf1f96a",
+    "size": 20231
+  },
+  {
+    "path": "src/Meitou.Data/World/TerrainEditLayer.cs",
+    "sha": "2f6d100dd78c6585470a1a069dcecb4a19860147",
+    "size": 3372
+  },
+  {
+    "path": "src/Meitou.Data/World/TerrainHeightmap.cs",
+    "sha": "0de621ebfe71f7d2cb59080df23f9a57061a36de",
+    "size": 14235
+  },
+  {
+    "path": "src/Meitou.Data/World/TerrainLod.cs",
+    "sha": "d860f3fdbf3eca1d952d6dc67187173ef2b5bc5b",
+    "size": 5232
+  },
+  {
+    "path": "src/Meitou.Data/World/TerrainPatch.cs",
+    "sha": "e0b03e94801dd94c080f22544d834bc86c1ccf76",
+    "size": 3777
+  },
+  {
+    "path": "src/Meitou.Data/World/TerrainPatches.cs",
+    "sha": "0fb0985e13f02863dc55d8916442a8d4314863cd",
+    "size": 4866
+  },
+  {
+    "path": "src/Meitou.Data/World/TerrainQuadtree.cs",
+    "sha": "d0706cfac16079191df5d36992838bbfd89bc67e",
+    "size": 19045
+  },
+  {
+    "path": "src/Meitou.Data/World/TiffImage.cs",
+    "sha": "43038a0ccc4bd9e6136546156715cfd93c239d57",
+    "size": 11167
+  },
+  {
+    "path": "src/Meitou.Data/World/TownBuildingBuilder.cs",
+    "sha": "ff72d67934195111f501efae545a74096e3aa111",
+    "size": 13062
+  },
+  {
+    "path": "src/Meitou.Data/World/TownBuildingContents.cs",
+    "sha": "86cab2ca63d305cc71709fe35d2c24f46f2b3264",
+    "size": 14250
+  },
+  {
+    "path": "src/Meitou.Data/World/TownBuildings.cs",
+    "sha": "b6e8b2d0dbf7cf0873a05d32d51db6cecea8e958",
+    "size": 40594
+  },
+  {
+    "path": "src/Meitou.Data/World/UseNodeMarkerLayout.cs",
+    "sha": "2f6819629f5ebd15179eafefb233609403bc2ca1",
+    "size": 5748
+  },
+  {
+    "path": "src/Meitou.Data/World/VolumetricClouds.cs",
+    "sha": "38c7d660a1956e364e0cd5cdd5e4839c281a5f6d",
+    "size": 7469
+  },
+  {
+    "path": "src/Meitou.Data/World/Water.cs",
+    "sha": "df0877a09bc405415a5ccd0d588d34ab300ab303",
+    "size": 6513
+  },
+  {
+    "path": "src/Meitou.Data/World/WeatherAreas.cs",
+    "sha": "c11f259e9bdb153a36ffcb926f7c957df4b09b71",
+    "size": 11411
+  },
+  {
+    "path": "src/Meitou.Data/World/WeatherData.cs",
+    "sha": "af2d932d8d3775619a71ec40946b7f704d42f9c5",
+    "size": 28369
+  },
+  {
+    "path": "src/Meitou.Data/World/WeatherDataReader.cs",
+    "sha": "4dd76c35ca4647bb913a96a7d86045a32ed4e46d",
+    "size": 11271
+  },
+  {
+    "path": "src/Meitou.Data/World/WeatherRamps.cs",
+    "sha": "a2579c6240e3477a7f575cb8c1710551bf63dd04",
+    "size": 2416
+  },
+  {
+    "path": "src/Meitou.Data/World/WeatherRegion.cs",
+    "sha": "1fc2427223bc0c552e86d85ec54bd5f75cc6d800",
+    "size": 20237
+  },
+  {
+    "path": "src/Meitou.Data/World/WeatherState.cs",
+    "sha": "803a9ae5a5ee4bf6999f7475620f70ea191ba26b",
+    "size": 3614
+  },
+  {
+    "path": "src/Meitou.Data/World/WeatherTime.cs",
+    "sha": "575d3d0740ed903851d93aa85b566c26a4b98626",
+    "size": 2411
+  },
+  {
+    "path": "src/Meitou.Data/World/WeatherWorld.cs",
+    "sha": "837914f5119f04da327fa821d2529018de8e72dd",
+    "size": 17809
+  },
+  {
+    "path": "src/Meitou.Data/World/WetBloodIndex.cs",
+    "sha": "20215a064fd430f664985666de98d17c22b2f474",
+    "size": 4003
+  },
+  {
+    "path": "src/Meitou.Data/World/WorldLayout.cs",
+    "sha": "a99136d3f4e0231469a8b6c655f58bf46f0b2a44",
+    "size": 5143
+  },
+  {
+    "path": "src/Meitou.Data/World/WorldLevelData.cs",
+    "sha": "8a3e9f2a2ed40ca365ccb7149750bb3edbe4f328",
+    "size": 32117
+  },
+  {
+    "path": "src/Meitou.Data/World/WorldLights.cs",
+    "sha": "eb308d8adb0082dfd9fb1c102661766e7723466f",
+    "size": 19113
+  },
+  {
+    "path": "src/Meitou.Data/World/WorldObjectLayout.cs",
+    "sha": "f951f09525a7badd624eeb5f00d54ee32221c989",
+    "size": 62108
+  },
+  {
+    "path": "src/Meitou.Data/World/ZoneArrays.cs",
+    "sha": "87741ad7586e5c4efa090f3378e77007fafc38f7",
+    "size": 894
+  }
+]

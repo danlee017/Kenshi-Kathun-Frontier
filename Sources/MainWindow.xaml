@@ -1,0 +1,286 @@
+<Window x:Class="Viewer.MainWindow" x:ClassModifier="internal"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:v="clr-namespace:Viewer"
+ Title="{x:Static v:Brand.Name}" Icon="Assets/Frontier.ico" WindowStartupLocation="CenterScreen"
+ Background="#0C1418" Foreground="#F3F4EF" FontSize="15" FontFamily="Segoe UI"
+ WindowStyle="None" ResizeMode="CanResize" TextOptions.TextFormattingMode="Display"
+ UseLayoutRounding="True" SnapsToDevicePixels="True" Width="1144" Height="780">
+ <WindowChrome.WindowChrome>
+   <WindowChrome CaptionHeight="40" ResizeBorderThickness="5" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+ </WindowChrome.WindowChrome>
+ <Window.Resources>
+   <ResourceDictionary Source="Theme.xaml"/>
+ </Window.Resources>
+ <Border x:Name="frame" BorderThickness="1" BorderBrush="#4C595B" Background="{StaticResource Ink}">
+  <Grid>
+   <Grid.RowDefinitions>
+     <RowDefinition Height="46" x:Name="topHeight"/>
+     <RowDefinition Height="*"/>
+   </Grid.RowDefinitions>
+   <DockPanel Background="{StaticResource Night}" KeyboardNavigation.TabIndex="60">
+     <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="4,0,6,0">
+       <Button Style="{StaticResource ChromeButton}" Click="MinimizeWindow" ToolTip="Свернуть" AutomationProperties.Name="Свернуть"><Path Style="{StaticResource LineIcon}" Width="13" Data="{StaticResource Minimize}"/></Button>
+       <Button x:Name="zoom" Style="{StaticResource ChromeButton}" Click="ZoomWindow" ToolTip="Развернуть" AutomationProperties.Name="Размер окна"><Path x:Name="zoomIcon" Style="{StaticResource LineIcon}" Width="13" Data="{StaticResource Maximize}"/></Button>
+       <Button Style="{StaticResource ChromeButton}" Click="CloseWindow" AutomationProperties.AutomationId="Close" ToolTip="Закрыть" AutomationProperties.Name="Закрыть"><Path Style="{StaticResource LineIcon}" Width="14" Data="{StaticResource Cross}"/></Button>
+     </StackPanel>
+     <Border DockPanel.Dock="Right" Width="1" Background="#304046" Margin="12,11,0,11"/>
+     <Button x:Name="channel" DockPanel.Dock="Right" Style="{StaticResource Flat}" WindowChrome.IsHitTestVisibleInChrome="True"
+        ToolTip="{x:Static v:Brand.Channel}" Click="Channel" AutomationProperties.AutomationId="YouTube"
+        AutomationProperties.Name="Сборка и клиент от Dantos50. Открыть канал на YouTube" VerticalAlignment="Center">
+       <StackPanel Orientation="Horizontal">
+         <TextBlock Text="{x:Static v:Brand.Author}" FontWeight="Normal" Foreground="{StaticResource White}"/>
+         <Path Margin="16,0,7,0" VerticalAlignment="Center" Fill="{StaticResource Gold}"
+            Data="F0 M4 0 H16 Q20 0 20 4 V10 Q20 14 16 14 H4 Q0 14 0 10 V4 Q0 0 4 0 Z M8 3.5 V10.5 L14 7 Z"/>
+         <TextBlock Text="YouTube" Foreground="{StaticResource Gold}" FontWeight="SemiBold"/>
+         <Path Style="{StaticResource LineIcon}" Margin="7,0,0,0" Width="10" Height="10" Stroke="{StaticResource Gold}" Data="{StaticResource External}"/>
+       </StackPanel>
+     </Button>
+     <StackPanel Orientation="Horizontal" Margin="21,0,0,0">
+       <Image Source="Assets/Mark.png" Height="29" Width="29" RenderOptions.BitmapScalingMode="HighQuality"/>
+       <TextBlock Text="{x:Static v:Brand.Client}" Margin="10,0,0,0" FontWeight="SemiBold" FontSize="16"/>
+       <TextBlock Text="{x:Static v:Brand.Edition}" Style="{StaticResource Meta}" Margin="15,2,0,0" Foreground="#93A5A9"/>
+     </StackPanel>
+   </DockPanel>
+   <Grid Grid.Row="1" x:Name="dashboard">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="240" x:Name="bannerHeight"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="54" x:Name="footHeight"/>
+    </Grid.RowDefinitions>
+
+    <!-- The central horizontal band contains all essential artwork. -->
+    <Grid ClipToBounds="True" AutomationProperties.Name="{x:Static v:Brand.World}">
+     <Grid.Background>
+       <ImageBrush ImageSource="Assets/Frontier.png" Stretch="UniformToFill" AlignmentY="Center"/>
+     </Grid.Background>
+     <Rectangle>
+       <Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+         <GradientStop Color="#71101B1F" Offset="0"/><GradientStop Color="#42122227" Offset=".31"/><GradientStop Color="#00101F22" Offset=".5"/>
+       </LinearGradientBrush></Rectangle.Fill>
+     </Rectangle>
+     <Rectangle>
+       <Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+         <GradientStop Color="#000E171B" Offset=".74"/><GradientStop Color="#8710191D" Offset="1"/>
+       </LinearGradientBrush></Rectangle.Fill>
+     </Rectangle>
+     <StackPanel x:Name="masthead" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="41,0,0,0">
+      <Viewbox x:Name="wordmark" HorizontalAlignment="Left" Width="350" Stretch="Uniform">
+       <Canvas Width="362" Height="134">
+         <Path Stroke="#B8D9BC82" StrokeThickness="1.3" Data="M0 10 H110 M250 10 H362"/>
+         <Path Fill="#E8CB94" Data="M103 10 L109 7 115 10 109 13Z M247 10 L253 7 259 10 253 13Z"/>
+         <TextBlock Canvas.Top="-2" Canvas.Left="126" Width="110" TextAlignment="Center" Text="K E N S H I" FontFamily="Segoe UI" FontSize="17" FontWeight="Bold" Foreground="#EED19A"/>
+         <!-- Original stencil wordmark. -->
+         <Path Canvas.Top="33" Fill="#F8F2E0" Data="F0 M0 0 H13 V23 L36 0 H54 L27 27 L55 58 H37 L17 36 L13 40 V58 H0Z
+             M56 58 L80 0 H98 L122 58 H107 L103 47 H75 L71 58 Z M79 36 H99 L89 10 Z
+             M116 0 H170 V12 H150 V58 H136 V12 H116Z M179 0 H193 V22 H219 V0 H233 V58 H219 V34 H193 V58 H179Z
+             M244 0 H258 V42 L262 46 H281 L285 42 V0 H299 V48 L289 58 H254 L244 48Z
+             M310 0 H324 L349 35 V0 H362 V58 H349 L323 22 V58 H310Z"/>
+         <Path Canvas.Top="106" Fill="#E5C78E" Data="F0 M0 0 H24 V5 H6 V12 H21 V17 H6 V28 H0 Z
+            M49 0 H70 L75 5 V14 L70 18 L77 28 H70 L63 18 H55 V28 H49Z M55 5 V13 H67 L69 11 V7 L67 5Z
+            M107 0 H124 L130 6 V22 L124 28 H107 L101 22 V6Z M110 5 L107 8 V20 L110 23 H121 L124 20 V8 L121 5 Z
+            M156 0 H162 L178 19 V0 H184 V28 H178 L162 9 V28 H156Z M209 0 H235 V5 H225 V28 H219 V5 H209Z
+            M260 0 H266 V28 H260Z M293 0 H316 V5 H299 V11 H313 V16 H299 V23 H316 V28 H293Z
+            M337 0 H357 L362 5 V14 L357 18 L364 28 H357 L350 18 H343 V28 H337Z M343 5 V13 H355 L357 11 V7 L355 5Z"/>
+       </Canvas>
+      </Viewbox>
+      <TextBlock x:Name="subtitle" Text="{x:Static v:Brand.Subtitle}" FontSize="16" Foreground="#E4EAEB" Margin="0,15,0,0"/>
+     </StackPanel>
+     <Border Background="#87C2A668" Height="1" VerticalAlignment="Bottom"/>
+     <Path x:Name="notches" Data="M0 6 L5 0 H11 L6 6 Z M12 6 L17 0 H23 L18 6Z M24 6 L29 0 H35 L30 6Z" Fill="{StaticResource Gold}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,32,1"/>
+    </Grid>
+
+    <Grid Grid.Row="1" Margin="36,20,36,19" x:Name="work">
+     <Grid.ColumnDefinitions>
+       <ColumnDefinition Width="1.65*"/><ColumnDefinition Width="32" x:Name="aisle"/><ColumnDefinition Width="*" MinWidth="300"/>
+     </Grid.ColumnDefinitions>
+     <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False" CanContentScroll="False">
+      <Grid x:Name="form" Margin="3,0,4,3">
+       <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/><RowDefinition MinHeight="8" Height="*"/>
+        <RowDefinition Height="Auto"/><RowDefinition MinHeight="8" Height="*"/>
+        <RowDefinition Height="Auto"/>
+       </Grid.RowDefinitions>
+       <StackPanel>
+         <DockPanel Height="32">
+          <Button DockPanel.Dock="Right" Style="{StaticResource Flat}" x:Name="detect" AutomationProperties.AutomationId="Detect" AutomationProperties.Name="Автопоиск Kenshi" ToolTip="Найти установленные копии Kenshi" TabIndex="3">
+            <StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Data="{StaticResource Glass}" Width="14" Height="14"/><TextBlock Margin="7,0,0,0" Text="Автопоиск"/></StackPanel>
+          </Button>
+          <TextBlock Style="{StaticResource Number}" Text="01"/><TextBlock Style="{StaticResource Step}" Text="Папка игры"/>
+         </DockPanel>
+         <DockPanel Margin="0,8,0,0" x:Name="pathLine" Height="43">
+          <Button DockPanel.Dock="Right" x:Name="pickGame" AutomationProperties.AutomationId="PickGame" Content="Выбрать" Padding="17,3" Margin="9,0,0,0" TabIndex="2"/>
+          <Grid>
+           <TextBox x:Name="game" SpellCheck.IsEnabled="False" AutomationProperties.Name="Папка Kenshi или data" AutomationProperties.AutomationId="Game" Padding="39,3,33,3" TabIndex="1"/>
+           <Path Style="{StaticResource LineIcon}" Data="{StaticResource Directory}" HorizontalAlignment="Left" Margin="13,0,0,0" Stroke="{StaticResource Muted}" IsHitTestVisible="False"/>
+           <Path Style="{StaticResource LineIcon}" x:Name="pathTick" Data="{StaticResource Tick}" Width="16" Height="15" Stroke="{StaticResource Mint}" HorizontalAlignment="Right" Margin="0,0,12,0" IsHitTestVisible="False"/>
+           <TextBlock x:Name="placeholder" Text="Укажите папку Kenshi" Margin="43,0,23,0" Style="{StaticResource Small}" IsHitTestVisible="False"/>
+          </Grid>
+         </DockPanel>
+         <TextBlock x:Name="platform" AutomationProperties.AutomationId="Platform" Style="{StaticResource Small}" Margin="0,5,0,0"/>
+       </StackPanel>
+       <StackPanel Grid.Row="2" x:Name="modes">
+        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Number}" Text="02"/><TextBlock Style="{StaticResource Step}" Text="Режим запуска"/></StackPanel>
+        <Grid Margin="0,10,0,0">
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="10"/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <Button x:Name="meitou" Style="{StaticResource EditionButton}" AutomationProperties.AutomationId="Meitou" TabIndex="4">
+           <StackPanel>
+            <DockPanel LastChildFill="False">
+             <Grid Width="17" Height="17" Margin="0,3,10,0"><Ellipse x:Name="meitouRing" StrokeThickness="1.5"/><Ellipse x:Name="meitouDot" Margin="4" Fill="{StaticResource Mint}"/></Grid>
+             <TextBlock Text="Meitou" FontSize="19" FontWeight="SemiBold"/>
+             <Border x:Name="recommended" Padding="7,3" Margin="6,3,0,0" Background="#243F41" VerticalAlignment="Center" DockPanel.Dock="Right" CornerRadius="2">
+              <TextBlock Foreground="#99E8DD" FontWeight="SemiBold" FontSize="11" Text="РЕКОМЕНДУЕМ"/>
+             </Border>
+            </DockPanel>
+            <TextBlock x:Name="meitouHint" Margin="0,6,0,0" Style="{StaticResource Small}" Text="Новый движок. Работает без Steam."/>
+           </StackPanel>
+          </Button>
+          <Button x:Name="classic" Style="{StaticResource EditionButton}" Grid.Column="2" AutomationProperties.AutomationId="Classic" TabIndex="5">
+           <StackPanel>
+            <StackPanel Orientation="Horizontal">
+             <Grid Width="17" Height="17" Margin="0,3,10,0"><Ellipse x:Name="classicRing" StrokeThickness="1.5"/><Ellipse x:Name="classicDot" Margin="4" Fill="{StaticResource Mint}"/></Grid>
+             <TextBlock Text="Classic" FontSize="19" FontWeight="SemiBold"/>
+            </StackPanel>
+            <TextBlock x:Name="classicHint" Margin="0,6,0,0" Style="{StaticResource Small}" Text="Движок Kenshi. Нужны Steam и RE07."/>
+           </StackPanel>
+          </Button>
+        </Grid>
+       </StackPanel>
+       <StackPanel Grid.Row="4">
+        <DockPanel LastChildFill="False" Height="32">
+         <TextBlock Style="{StaticResource Number}" Text="03"/><TextBlock Style="{StaticResource Step}" Text="Моды"/>
+         <TextBlock Style="{StaticResource Small}" Margin="11,3,0,0" x:Name="modCount"/>
+         <Button DockPanel.Dock="Right" x:Name="refresh" Style="{StaticResource Flat}" AutomationProperties.AutomationId="Refresh" AutomationProperties.Name="Обновить список модов" TabIndex="6">
+          <StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Width="16" Height="16" Data="{StaticResource Reload}"/><TextBlock Text="Обновить" Margin="7,0,0,0"/></StackPanel>
+         </Button>
+        </DockPanel>
+        <WrapPanel x:Name="links" Margin="0,5,0,0"/>
+       </StackPanel>
+      </Grid>
+     </ScrollViewer>
+     <v:Plate x:Name="instrument" Grid.Column="2" Background="{StaticResource Hull}" BorderThickness="1" BorderBrush="#45565B" Cut="17">
+       <Grid>
+        <Canvas x:Name="planet" ClipToBounds="True" IsHitTestVisible="False" Width="152" Height="112" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,3,1,0" Opacity=".53">
+         <Canvas.OpacityMask><LinearGradientBrush StartPoint=".9,0" EndPoint=".7,1"><GradientStop Color="White" Offset=".15"/><GradientStop Color="#00FFFFFF" Offset=".86"/></LinearGradientBrush></Canvas.OpacityMask>
+         <Canvas RenderTransformOrigin=".5,.5" Width="152" Height="112">
+          <Canvas.RenderTransform><RotateTransform Angle="-26"/></Canvas.RenderTransform>
+          <Path Stroke="#557E8E8B" StrokeThickness=".95" Data="M140 57 A44 44 0 1 1 52 57 A44 44 0 1 1 140 57 M96 13 A29 44 0 1 1 96 101 A29 44 0 1 1 96 13 M96 13 A10 44 0 1 1 96 101 A10 44 0 1 1 96 13 M52 57 C60 75 132 75 140 57 M56 40 C69 57 123 57 136 40 M58 80 C76 90 116 90 134 80 M67 24 C80 32 112 32 125 24"/>
+          <Path Stroke="#92759592" StrokeThickness="1" Data="M52 48 A84 16 0 1 0 140 48 M46 56 H14 M48 59 H38"/>
+          <Path Stroke="#66758380" StrokeThickness="1" StrokeDashArray="2 5" Data="M157 57 A61 61 0 1 1 35 57 A61 61 0 1 1 157 57"/>
+          <Ellipse Canvas.Left="31" Canvas.Top="63" Height="6" Width="6" Fill="{StaticResource Gold}"/>
+         </Canvas>
+        </Canvas>
+        <Grid x:Name="face" Margin="24,23,24,22">
+         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+         <DockPanel>
+          <Button x:Name="journal" DockPanel.Dock="Right" Style="{StaticResource Flat}" Foreground="{StaticResource Gold}" FontSize="13" MinHeight="23" Padding="5,1" TabIndex="20" AutomationProperties.AutomationId="Journal" Content="Журнал" ToolTip="Показать ход работы и ошибки"/>
+          <Ellipse x:Name="lamp" Fill="{StaticResource Mint}" Width="7" Height="7" Margin="0,1,10,0"/>
+          <TextBlock x:Name="signal" Style="{StaticResource Meta}" Foreground="{StaticResource Mint}"/>
+         </DockPanel>
+         <ScrollViewer x:Name="messages" Grid.Row="1" VerticalScrollBarVisibility="Auto" Focusable="False" Margin="0,11,0,7">
+          <StackPanel>
+           <TextBlock FontSize="27" FontWeight="SemiBold" x:Name="headline" AutomationProperties.AutomationId="Headline"/>
+           <TextBlock x:Name="status" Margin="0,8,0,0" Foreground="#CDDBDB" FontSize="15" AutomationProperties.AutomationId="Status" AutomationProperties.LiveSetting="Polite"/>
+           <Button x:Name="fix" Style="{StaticResource Flat}" Margin="0,6,0,0" HorizontalAlignment="Left" Padding="2,2" Foreground="{StaticResource Gold}" AutomationProperties.AutomationId="Resolve" TabIndex="21"/>
+          </StackPanel>
+         </ScrollViewer>
+         <StackPanel Grid.Row="2">
+          <Grid x:Name="storage" Margin="0,0,0,15">
+           <StackPanel Orientation="Horizontal">
+            <Path x:Name="summaryIcon" Style="{StaticResource LineIcon}" Data="{StaticResource Drive}" Width="16" Height="16" Stroke="{StaticResource Muted}"/>
+            <TextBlock x:Name="detail" Margin="8,0,0,0" Style="{StaticResource Small}" AutomationProperties.AutomationId="Detail"/>
+           </StackPanel>
+          </Grid>
+          <ProgressBar x:Name="busy" Foreground="{StaticResource Mint}" Background="#344E54" Visibility="Collapsed" Height="5" Margin="0,0,0,14" BorderThickness="0" AutomationProperties.Name="Выполнение операции"/>
+          <Button x:Name="install" Style="{StaticResource Action}" AutomationProperties.Name="Установить" AutomationProperties.AutomationId="Install" TabIndex="22">
+           <StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Width="19" Height="19" Data="{StaticResource Download}" StrokeThickness="2"/><TextBlock Text="Установить" Margin="12,0,0,1"/></StackPanel>
+          </Button>
+          <Button x:Name="play" Style="{StaticResource Action}" AutomationProperties.Name="Играть" AutomationProperties.AutomationId="Play" TabIndex="23">
+           <StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Width="16" Height="16" Data="{StaticResource PlayMark}" Fill="{StaticResource Ink}"/><TextBlock Text="Играть" Margin="12,0,0,1"/></StackPanel>
+          </Button>
+          <Button x:Name="cancel" Visibility="Collapsed" AutomationProperties.AutomationId="Cancel" MinHeight="42" Content="Отмена" TabIndex="24"/>
+          <StackPanel x:Name="isolation" HorizontalAlignment="Center" Orientation="Horizontal" Margin="0,13,0,0">
+            <Path Style="{StaticResource LineIcon}" Width="14" Height="15" Stroke="{StaticResource Muted}" Data="{StaticResource Shield}"/>
+            <TextBlock Text="Игра и сохранения отдельно" Margin="8,0,0,0" Style="{StaticResource Small}"/>
+          </StackPanel>
+         </StackPanel>
+        </Grid>
+       </Grid>
+     </v:Plate>
+    </Grid>
+    <Border Grid.Row="2" BorderThickness="0,1,0,0" BorderBrush="#2C3B40" Background="#0E171B">
+     <DockPanel x:Name="footer" VerticalAlignment="Center" Margin="29,0" LastChildFill="False">
+      <Button x:Name="files" Style="{StaticResource Flat}" AutomationProperties.AutomationId="Inputs" AutomationProperties.Name="Файлы и пути" TabIndex="30">
+       <StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Height="16" Width="17" Data="{StaticResource Tools}"/><TextBlock Text="Файлы и пути" Margin="9,0,0,0"/></StackPanel>
+      </Button>
+      <Button x:Name="manage" Style="{StaticResource Flat}" Margin="12,0,0,0" AutomationProperties.AutomationId="Manage" AutomationProperties.Name="Профиль и резервные копии" TabIndex="31">
+       <StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Height="16" Width="17" Data="{StaticResource Archive}"/><TextBlock Text="Управление профилем" Margin="9,0,0,0"/></StackPanel>
+      </Button>
+      <Button x:Name="display" Style="{StaticResource Flat}" Margin="12,0,0,0" AutomationProperties.AutomationId="Display" AutomationProperties.Name="Экран и графика" TabIndex="32">
+       <StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Height="16" Width="18" Data="{StaticResource Screen}"/><TextBlock Text="Экран и графика" Margin="9,0,0,0"/></StackPanel>
+      </Button>
+      <Button x:Name="about" Style="{StaticResource Flat}" DockPanel.Dock="Right" AutomationProperties.AutomationId="Credits" AutomationProperties.Name="О сборке" TabIndex="33">
+       <StackPanel Orientation="Horizontal"><Path Style="{StaticResource LineIcon}" Height="17" Width="17" Data="{StaticResource Info}"/><TextBlock Text="О сборке" Margin="8,0,0,0"/></StackPanel>
+      </Button>
+     </DockPanel>
+    </Border>
+   </Grid>
+   <Grid x:Name="overlay" Grid.Row="1" Background="#BC070D10" Visibility="Collapsed" KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.ControlTabNavigation="Cycle">
+    <v:Plate Margin="16,12" Background="{StaticResource Ink}" BorderBrush="#5C7177" BorderThickness="1" Cut="16" MaxWidth="770" VerticalAlignment="Center">
+     <Grid Margin="24,16,24,17">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <DockPanel Margin="0,0,0,13">
+       <Button DockPanel.Dock="Right" x:Name="back" Style="{StaticResource Flat}" AutomationProperties.Name="Назад" AutomationProperties.AutomationId="Back" ToolTip="Назад (Esc)">
+        <Path Style="{StaticResource LineIcon}" Width="16" Data="{StaticResource Cross}"/>
+       </Button>
+       <TextBlock x:Name="panelTitle" FontSize="24" FontWeight="SemiBold"/>
+      </DockPanel>
+      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Focusable="False" x:Name="sheet">
+       <Grid Margin="3,0,6,3">
+        <ContentControl x:Name="graphics" Visibility="Collapsed" Focusable="False"/>
+        <TextBox x:Name="events" Visibility="Collapsed" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True" FontFamily="Consolas" FontSize="14" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" AutomationProperties.AutomationId="Events" AutomationProperties.Name="Журнал клиента"/>
+        <StackPanel x:Name="paths" Visibility="Collapsed">
+         <TextBlock x:Name="info" Foreground="{StaticResource Muted}" Margin="0,0,0,11" FontSize="14"/>
+         <CheckBox x:Name="offline" Content="Без сети при установке" Margin="0,2,0,12" AutomationProperties.AutomationId="Offline"/>
+         <StackPanel x:Name="sources"/>
+         <TextBlock x:Name="filesHint" Text="Пустое поле включает автопоиск. В папке или ZIP нужен файл .mod. В режиме «Без сети» укажите и архив Meitou." Style="{StaticResource Small}" Margin="0,10,0,0"/>
+        </StackPanel>
+        <StackPanel x:Name="maintenance" Visibility="Collapsed">
+         <TextBlock Text="ПАПКА ПРОФИЛЯ" Style="{StaticResource Meta}"/>
+         <TextBox x:Name="location" AutomationProperties.Name="Папка профиля" IsReadOnly="True" TextWrapping="Wrap" Margin="0,6,0,12"/>
+         <TextBlock x:Name="diagnostic" FontSize="14" Foreground="{StaticResource Muted}"/>
+         <WrapPanel Margin="0,12,0,0">
+          <Button x:Name="verify" Content="Проверить" AutomationProperties.AutomationId="Verify"/>
+          <Button x:Name="repair" Content="Восстановить" AutomationProperties.AutomationId="Repair" Margin="8,0"/>
+          <Button x:Name="reserve" Content="В резерв" AutomationProperties.AutomationId="Archive"/>
+         </WrapPanel>
+         <TextBlock Text="РЕЗЕРВНЫЕ КОПИИ" Style="{StaticResource Meta}" Margin="0,20,0,6"/>
+         <TextBlock x:Name="backupHint" FontSize="14" Foreground="{StaticResource Muted}"/>
+         <DockPanel Margin="0,10,0,0" x:Name="history">
+          <Button x:Name="restore" Content="Вернуть" AutomationProperties.AutomationId="Restore" DockPanel.Dock="Right"/>
+          <ComboBox x:Name="copies" Padding="8,5" Margin="0,0,9,0" AutomationProperties.Name="Резервные копии" AutomationProperties.AutomationId="Backups" VerticalContentAlignment="Center" FontSize="14"/>
+         </DockPanel>
+        </StackPanel>
+        <StackPanel x:Name="credits" Visibility="Collapsed">
+         <TextBlock Text="{x:Static v:Brand.World}" FontSize="21" Foreground="{StaticResource Gold}" FontWeight="SemiBold"/>
+         <TextBlock Text="{x:Static v:Brand.Subtitle}" Margin="0,4,0,2"/>
+         <Button HorizontalAlignment="Left" Style="{StaticResource Flat}" Padding="2,6" Click="Channel" ToolTip="{x:Static v:Brand.Channel}" Foreground="{StaticResource Mint}" Margin="0,3,0,10">
+          <StackPanel Orientation="Horizontal"><TextBlock Text="{x:Static v:Brand.Author}"/><TextBlock Text="   /   YouTube ↗"/></StackPanel>
+         </Button>
+         <Border Height="1" Background="{StaticResource Rim}"/>
+         <TextBlock Style="{StaticResource Meta}" Text="ИГРА, МОДЫ И ДВИЖКИ" Margin="0,16,0,6"/>
+         <TextBlock LineHeight="24" Text="Kenshi   ·   Lo-Fi Games&#10;Project Kathun   ·   Kitya&#10;Commando Droid   ·   SolYetti&#10;Project Kathun Reworked   ·   Pico и Shogun_Sorrow&#10;MeitouClient   ·   VlcekM и участники проекта&#10;RE_Kenshi   ·   BFrizzleFoShizzle и участники проекта&#10;KenshiExtensionPlugin   ·   Lucius"/>
+         <TextBlock Style="{StaticResource Small}" Margin="0,12,0,0" Text="Локальная сборка для личного использования. Игра и моды устанавливаются отдельно. В Meitou включён перевод Frontier RU2 для трёх модов, навыков и интерфейса. В Classic язык модов зависит от авторов. Условия и источники указаны в NOTICES.md и LICENSE рядом с Frontier Client.exe."/>
+        </StackPanel>
+       </Grid>
+      </ScrollViewer>
+      <DockPanel Grid.Row="2" Margin="0,14,0,0">
+       <Button DockPanel.Dock="Right" x:Name="done" Content="Готово" Background="{StaticResource Brass}" BorderBrush="{StaticResource Gold}" Foreground="{StaticResource Ink}" MinWidth="118" MinHeight="38" AutomationProperties.AutomationId="Done"/>
+       <Button DockPanel.Dock="Right" x:Name="discard" Content="Отмена" Visibility="Collapsed" AutomationProperties.AutomationId="CancelDisplay" MinWidth="93" Margin="0,0,9,0"/>
+       <TextBlock x:Name="panelHint" Style="{StaticResource Small}" Margin="0,0,15,0"/>
+      </DockPanel>
+     </Grid>
+    </v:Plate>
+   </Grid>
+  </Grid>
+ </Border>
+</Window>

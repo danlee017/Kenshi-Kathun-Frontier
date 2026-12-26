@@ -1,0 +1,2116 @@
+{
+  "3064-gamedata.base": {
+    "category": [
+      "Crafting",
+      "Ремесло"
+    ]
+  },
+  "18913-small_changes_otto.mod": {
+    "building category": [
+      "EXTERIOR",
+      "ЭКСТЕРЬЕР"
+    ]
+  },
+  "2271-gamedata.base": {
+    "category": [
+      "Crafting",
+      "Ремесло"
+    ]
+  },
+  "2270-gamedata.base": {
+    "category": [
+      "Crafting",
+      "Ремесло"
+    ]
+  },
+  "3065-gamedata.base": {
+    "category": [
+      "Crafting",
+      "Ремесло"
+    ]
+  },
+  "1783-gamedata.base": {
+    "building category": [
+      "FURNITURE",
+      "Мебель"
+    ]
+  },
+  "96396-Newwworld.mod": {
+    "building category": [
+      "EXTERIOR",
+      "ЭКСТЕРЬЕР"
+    ]
+  },
+  "48459-rebirth.mod": {
+    "building category": [
+      "STORAGE",
+      "ХРАНЕНИЕ"
+    ]
+  },
+  "48468-rebirth.mod": {
+    "building category": [
+      "STORAGE",
+      "ХРАНЕНИЕ"
+    ]
+  },
+  "297-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "sign",
+      "ВЫВЕСКИ"
+    ]
+  },
+  "435-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "sign",
+      "ВЫВЕСКИ"
+    ]
+  },
+  "437-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "sign",
+      "ВЫВЕСКИ"
+    ]
+  },
+  "438-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "sign",
+      "ВЫВЕСКИ"
+    ]
+  },
+  "439-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "sign",
+      "ВЫВЕСКИ"
+    ]
+  },
+  "448-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "sign",
+      "ВЫВЕСКИ"
+    ]
+  },
+  "460-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "sign",
+      "ВЫВЕСКИ"
+    ]
+  },
+  "464-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "sign",
+      "ВЫВЕСКИ"
+    ]
+  },
+  "465-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "sign",
+      "ВЫВЕСКИ"
+    ]
+  },
+  "469-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "sign",
+      "ВЫВЕСКИ"
+    ]
+  },
+  "470-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "sign",
+      "ВЫВЕСКИ"
+    ]
+  },
+  "577-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "FARMING",
+      "ФЕРМЕРСТВО"
+    ],
+    "building group": [
+      "Moisture Farming",
+      "Сбор влаги"
+    ]
+  },
+  "597-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "598-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "599-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "600-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "601-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "602-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "630-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "687-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "695-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "696-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "709-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "809-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "811-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "1141-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ],
+    "building group": [
+      "Defensive Wall",
+      "Защитная стена"
+    ]
+  },
+  "1145-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ]
+  },
+  "1146-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ]
+  },
+  "1148-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ],
+    "building group": [
+      "Defensive Gate",
+      "Защитные ворота"
+    ]
+  },
+  "1149-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ]
+  },
+  "1154-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "sign",
+      "ВЫВЕСКИ"
+    ]
+  },
+  "1155-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "sign",
+      "ВЫВЕСКИ"
+    ]
+  },
+  "1156-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "BUILDINGS",
+      "ЗДАНИЯ"
+    ]
+  },
+  "1157-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "DOORS",
+      "ДВЕРИ"
+    ]
+  },
+  "1172-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "BUILDINGS",
+      "ЗДАНИЯ"
+    ]
+  },
+  "1177-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "BUILDINGS",
+      "ЗДАНИЯ"
+    ]
+  },
+  "1180-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "DOORS",
+      "ДВЕРИ"
+    ]
+  },
+  "1194-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "POWER",
+      "ЭНЕРГИЯ"
+    ],
+    "building group": [
+      "Wind Generator",
+      "Ветрогенератор"
+    ]
+  },
+  "1207-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "1447-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "LIGHTS",
+      "СВЕТ"
+    ]
+  },
+  "1449-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "1452-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "1456-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "1458-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "STORAGE",
+      "ХРАНЕНИЕ"
+    ]
+  },
+  "1459-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "1461-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "STORAGE",
+      "ХРАНЕНИЕ"
+    ]
+  },
+  "1464-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "STORAGE",
+      "ХРАНЕНИЕ"
+    ]
+  },
+  "1465-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "STORAGE",
+      "ХРАНЕНИЕ"
+    ]
+  },
+  "1584-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "1672-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "STORAGE",
+      "ХРАНЕНИЕ"
+    ]
+  },
+  "1675-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "LIGHTS",
+      "СВЕТ"
+    ]
+  },
+  "1725-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "1726-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "1727-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "1769-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "STORAGE",
+      "ХРАНЕНИЕ"
+    ]
+  },
+  "1770-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "STORAGE",
+      "ХРАНЕНИЕ"
+    ]
+  },
+  "1771-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "1772-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "1773-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "1774-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "1775-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "STORAGE",
+      "ХРАНЕНИЕ"
+    ]
+  },
+  "1776-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "STORAGE",
+      "ХРАНЕНИЕ"
+    ]
+  },
+  "1788-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "1793-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "1794-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "1795-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "1796-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "1799-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "1802-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "1804-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "1808-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "1809-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "1817-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "1820-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "1889-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "1890-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "2009-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "BUILDINGS",
+      "ЗДАНИЯ"
+    ]
+  },
+  "2014-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "BUILDINGS",
+      "ЗДАНИЯ"
+    ]
+  },
+  "2125-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "2128-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "2131-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "2146-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "2147-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "2148-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "2149-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "2258-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "CAMPING",
+      "ЛАГЕРЬ"
+    ]
+  },
+  "2268-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "sign",
+      "ВЫВЕСКИ"
+    ]
+  },
+  "2373-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "2379-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "EXTERIOR",
+      "ЭКСТЕРЬЕР"
+    ]
+  },
+  "2385-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "EXTERIOR",
+      "ЭКСТЕРЬЕР"
+    ]
+  },
+  "2388-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "EXTERIOR",
+      "ЭКСТЕРЬЕР"
+    ]
+  },
+  "2405-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "EXTERIOR",
+      "ЭКСТЕРЬЕР"
+    ]
+  },
+  "2453-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "2471-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "2472-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "2553-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Core",
+      "Основа"
+    ]
+  },
+  "2554-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Core",
+      "Основа"
+    ]
+  },
+  "2555-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Core",
+      "Основа"
+    ]
+  },
+  "2556-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Core",
+      "Основа"
+    ]
+  },
+  "2557-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Core",
+      "Основа"
+    ]
+  },
+  "2558-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Core",
+      "Основа"
+    ]
+  },
+  "2559-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Core",
+      "Основа"
+    ]
+  },
+  "2560-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Core",
+      "Основа"
+    ]
+  },
+  "2561-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Core",
+      "Основа"
+    ]
+  },
+  "2562-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Core",
+      "Основа"
+    ]
+  },
+  "2564-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "POWER",
+      "ЭНЕРГИЯ"
+    ]
+  },
+  "2566-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Electrics",
+      "Электрика"
+    ]
+  },
+  "2567-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "POWER",
+      "ЭНЕРГИЯ"
+    ]
+  },
+  "2571-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "MINING",
+      "ГОРНОЕ ДЕЛО"
+    ],
+    "building group": [
+      "Extractors",
+      "Экстракторы"
+    ]
+  },
+  "2595-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "MINING",
+      "ГОРНОЕ ДЕЛО"
+    ],
+    "building group": [
+      "Extractors",
+      "Экстракторы"
+    ]
+  },
+  "2576-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "MINING",
+      "ГОРНОЕ ДЕЛО"
+    ],
+    "building group": [
+      "Iron Refinery",
+      "Обработка железа"
+    ]
+  },
+  "2585-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "POWER",
+      "ЭНЕРГИЯ"
+    ],
+    "building group": [
+      "Wind Generator",
+      "Ветрогенератор"
+    ]
+  },
+  "2587-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Electrics",
+      "Электрика"
+    ]
+  },
+  "2588-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Electrics",
+      "Электрика"
+    ]
+  },
+  "2589-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Electrics",
+      "Электрика"
+    ]
+  },
+  "2629-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "2723-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "2725-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "BUILDINGS",
+      "ЗДАНИЯ"
+    ]
+  },
+  "2777-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ],
+    "building group": [
+      "Defensive Wall",
+      "Защитная стена"
+    ]
+  },
+  "2781-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ],
+    "building group": [
+      "Defensive Wall",
+      "Защитная стена"
+    ]
+  },
+  "2782-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ],
+    "building group": [
+      "Defensive Connector",
+      "Стык защитных стен"
+    ]
+  },
+  "2783-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ],
+    "building group": [
+      "Defensive Wall",
+      "Защитная стена"
+    ]
+  },
+  "2784-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ],
+    "building group": [
+      "Defensive Connector",
+      "Стык защитных стен"
+    ]
+  },
+  "2785-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ],
+    "building group": [
+      "Defensive Wall",
+      "Защитная стена"
+    ]
+  },
+  "2789-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ],
+    "building group": [
+      "Defensive Gate",
+      "Защитные ворота"
+    ]
+  },
+  "2794-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "DOORS",
+      "ДВЕРИ"
+    ]
+  },
+  "2795-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ],
+    "building group": [
+      "Defensive Gate",
+      "Защитные ворота"
+    ]
+  },
+  "2796-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "DOORS",
+      "ДВЕРИ"
+    ]
+  },
+  "2797-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ],
+    "building group": [
+      "Defensive Gate",
+      "Защитные ворота"
+    ]
+  },
+  "2799-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "DOORS",
+      "ДВЕРИ"
+    ]
+  },
+  "2802-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ],
+    "building group": [
+      "Defensive Wall",
+      "Защитная стена"
+    ]
+  },
+  "2805-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ],
+    "building group": [
+      "Defensive Wall",
+      "Защитная стена"
+    ]
+  },
+  "2806-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "needs fixing",
+      "Требует доработки"
+    ]
+  },
+  "2807-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "DOORS",
+      "ДВЕРИ"
+    ]
+  },
+  "2828-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "BUILDINGS",
+      "ЗДАНИЯ"
+    ]
+  },
+  "2829-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "DOORS",
+      "ДВЕРИ"
+    ]
+  },
+  "2842-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "BUILDINGS",
+      "ЗДАНИЯ"
+    ]
+  },
+  "2853-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "DOORS",
+      "ДВЕРИ"
+    ]
+  },
+  "2906-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "BUILDINGS",
+      "ЗДАНИЯ"
+    ]
+  },
+  "2908-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Core",
+      "Основа"
+    ]
+  },
+  "3110-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "BUILDINGS",
+      "ЗДАНИЯ"
+    ]
+  },
+  "3111-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "DOORS",
+      "ДВЕРИ"
+    ]
+  },
+  "3121-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "BUILDINGS",
+      "ЗДАНИЯ"
+    ]
+  },
+  "3131-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "DOORS",
+      "ДВЕРИ"
+    ]
+  },
+  "3161-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "sign",
+      "ВЫВЕСКИ"
+    ]
+  },
+  "3166-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "sign",
+      "ВЫВЕСКИ"
+    ]
+  },
+  "3189-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "STORAGE",
+      "ХРАНЕНИЕ"
+    ]
+  },
+  "3193-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "STORAGE",
+      "ХРАНЕНИЕ"
+    ]
+  },
+  "3194-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "BUILDINGS",
+      "ЗДАНИЯ"
+    ]
+  },
+  "3195-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "BUILDINGS",
+      "ЗДАНИЯ"
+    ]
+  },
+  "3196-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "BUILDINGS",
+      "ЗДАНИЯ"
+    ]
+  },
+  "3199-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "STORAGE",
+      "ХРАНЕНИЕ"
+    ]
+  },
+  "3200-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "STORAGE",
+      "ХРАНЕНИЕ"
+    ]
+  },
+  "3205-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "STORAGE",
+      "ХРАНЕНИЕ"
+    ]
+  },
+  "3260-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "BUILDINGS",
+      "ЗДАНИЯ"
+    ]
+  },
+  "3261-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "DOORS",
+      "ДВЕРИ"
+    ]
+  },
+  "3264-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "DOORS",
+      "ДВЕРИ"
+    ]
+  },
+  "3278-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ],
+    "building group": [
+      "Defensive Wall",
+      "Защитная стена"
+    ]
+  },
+  "3279-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ],
+    "building group": [
+      "Defensive Wall",
+      "Защитная стена"
+    ]
+  },
+  "3302-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "3324-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ],
+    "building group": [
+      "Defensive Wall",
+      "Защитная стена"
+    ]
+  },
+  "3325-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ]
+  },
+  "3326-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ],
+    "building group": [
+      "Ramp",
+      "Пандус"
+    ]
+  },
+  "3338-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Core",
+      "Основа"
+    ]
+  },
+  "3339-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "DOORS",
+      "ДВЕРИ"
+    ]
+  },
+  "3341-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ],
+    "building group": [
+      "Defensive Gate",
+      "Защитные ворота"
+    ]
+  },
+  "3347-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "3351-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "3352-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "3353-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "3611-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Core",
+      "Основа"
+    ]
+  },
+  "3627-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "3628-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "3629-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "3631-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "3632-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "3633-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "3634-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "3635-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "3636-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "3637-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "3668-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "3669-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "3744-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "3860-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ]
+  },
+  "3862-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ],
+    "building group": [
+      "Defensive Connector",
+      "Стык защитных стен"
+    ]
+  },
+  "3873-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "4861-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "FURNITURE",
+      "Мебель"
+    ]
+  },
+  "5003-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "5004-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "5130-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "5132-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "5134-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "5135-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "5136-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "5137-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "5138-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "5139-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "5140-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "5141-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "5862-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "MINING",
+      "ГОРНОЕ ДЕЛО"
+    ],
+    "building group": [
+      "Ore Mine",
+      "Рудник"
+    ]
+  },
+  "5863-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "MINING",
+      "ГОРНОЕ ДЕЛО"
+    ],
+    "building group": [
+      "Ore Mine",
+      "Рудник"
+    ]
+  },
+  "5864-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "MINING",
+      "ГОРНОЕ ДЕЛО"
+    ],
+    "building group": [
+      "Ore Mine",
+      "Рудник"
+    ]
+  },
+  "5866-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Industry",
+      "Производство"
+    ]
+  },
+  "5867-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "MINING",
+      "ГОРНОЕ ДЕЛО"
+    ],
+    "building group": [
+      "Extractors",
+      "Экстракторы"
+    ]
+  },
+  "5868-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "MINING",
+      "ГОРНОЕ ДЕЛО"
+    ],
+    "building group": [
+      "Extractors",
+      "Экстракторы"
+    ]
+  },
+  "5869-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "MINING",
+      "ГОРНОЕ ДЕЛО"
+    ],
+    "building group": [
+      "Extractors",
+      "Экстракторы"
+    ]
+  },
+  "5872-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Industry",
+      "Производство"
+    ]
+  },
+  "5873-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "MINING",
+      "ГОРНОЕ ДЕЛО"
+    ],
+    "building group": [
+      "Extractors",
+      "Экстракторы"
+    ]
+  },
+  "5874-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "MINING",
+      "ГОРНОЕ ДЕЛО"
+    ],
+    "building group": [
+      "Extractors",
+      "Экстракторы"
+    ]
+  },
+  "5875-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "MINING",
+      "ГОРНОЕ ДЕЛО"
+    ],
+    "building group": [
+      "Extractors",
+      "Экстракторы"
+    ]
+  },
+  "5876-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Industry",
+      "Производство"
+    ]
+  },
+  "5878-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "DOORS",
+      "ДВЕРИ"
+    ]
+  },
+  "5879-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "DOORS",
+      "ДВЕРИ"
+    ]
+  },
+  "5881-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "DOORS",
+      "ДВЕРИ"
+    ]
+  },
+  "5883-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "DOORS",
+      "ДВЕРИ"
+    ]
+  },
+  "5889-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "DOORS",
+      "ДВЕРИ"
+    ]
+  },
+  "5892-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "DOORS",
+      "ДВЕРИ"
+    ]
+  },
+  "5895-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "BUILDINGS",
+      "ЗДАНИЯ"
+    ]
+  },
+  "5912-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "POWER",
+      "ЭНЕРГИЯ"
+    ],
+    "building group": [
+      "Wind Generator",
+      "Ветрогенератор"
+    ]
+  },
+  "6183-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "EXTERIOR",
+      "ЭКСТЕРЬЕР"
+    ]
+  },
+  "6186-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "BUILDINGS",
+      "ЗДАНИЯ"
+    ]
+  },
+  "6314-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "6453-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "6454-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "6455-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "6456-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "6457-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "6458-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "6775-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "6776-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "7164-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "7168-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "7196-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "INTERIOR",
+      "ИНТЕРЬЕР"
+    ]
+  },
+  "7425-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "7489-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "BUILDINGS",
+      "ЗДАНИЯ"
+    ]
+  },
+  "7490-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "DOORS",
+      "ДВЕРИ"
+    ]
+  },
+  "7528-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "sign",
+      "ВЫВЕСКИ"
+    ]
+  },
+  "7532-UnknownRegionsAdventures.mod": {
+    "building category": [
+      "EXTERIOR",
+      "ЭКСТЕРЬЕР"
+    ]
+  },
+  "7535-UnknownRegionsAdventures.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "342-RecruitPrisonersSW.mod": {
+    "building category": [
+      "MINING",
+      "ГОРНОЕ ДЕЛО"
+    ],
+    "building group": [
+      "Extractors",
+      "Экстракторы"
+    ]
+  },
+  "344-RecruitPrisonersSW.mod": {
+    "building category": [
+      "MINING",
+      "ГОРНОЕ ДЕЛО"
+    ],
+    "building group": [
+      "Extractors",
+      "Экстракторы"
+    ]
+  },
+  "346-RecruitPrisonersSW.mod": {
+    "building category": [
+      "MINING",
+      "ГОРНОЕ ДЕЛО"
+    ],
+    "building group": [
+      "Extractors",
+      "Экстракторы"
+    ]
+  },
+  "348-RecruitPrisonersSW.mod": {
+    "building category": [
+      "MINING",
+      "ГОРНОЕ ДЕЛО"
+    ],
+    "building group": [
+      "Extractors",
+      "Экстракторы"
+    ]
+  },
+  "438-RecruitPrisonersSW.mod": {
+    "building category": [
+      "FARMING",
+      "ФЕРМЕРСТВО"
+    ]
+  },
+  "439-RecruitPrisonersSW.mod": {
+    "building category": [
+      "FARMING",
+      "ФЕРМЕРСТВО"
+    ]
+  },
+  "442-RecruitPrisonersSW.mod": {
+    "building category": [
+      "FARMING",
+      "ФЕРМЕРСТВО"
+    ]
+  },
+  "445-RecruitPrisonersSW.mod": {
+    "category": [
+      "Farming",
+      "Фермерство"
+    ]
+  },
+  "446-RecruitPrisonersSW.mod": {
+    "category": [
+      "Farming",
+      "Фермерство"
+    ]
+  },
+  "447-RecruitPrisonersSW.mod": {
+    "category": [
+      "Farming",
+      "Фермерство"
+    ]
+  },
+  "683-RecruitPrisonersSW.mod": {
+    "building category": [
+      "FARMING",
+      "ФЕРМЕРСТВО"
+    ]
+  },
+  "684-RecruitPrisonersSW.mod": {
+    "building category": [
+      "FARMING",
+      "ФЕРМЕРСТВО"
+    ]
+  },
+  "686-RecruitPrisonersSW.mod": {
+    "building category": [
+      "FARMING",
+      "ФЕРМЕРСТВО"
+    ]
+  },
+  "690-RecruitPrisonersSW.mod": {
+    "category": [
+      "Farming",
+      "Фермерство"
+    ]
+  },
+  "691-RecruitPrisonersSW.mod": {
+    "building category": [
+      "FARMING",
+      "ФЕРМЕРСТВО"
+    ]
+  },
+  "693-RecruitPrisonersSW.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "962-RecruitPrisonersSW.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "12-Kathun Pico Additions.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "999-RecruitPrisonersSW.mod": {
+    "category": [
+      "Farming",
+      "Фермерство"
+    ]
+  },
+  "1000-RecruitPrisonersSW.mod": {
+    "building category": [
+      "STORAGE",
+      "ХРАНЕНИЕ"
+    ]
+  },
+  "1001-RecruitPrisonersSW.mod": {
+    "building category": [
+      "STORAGE",
+      "ХРАНЕНИЕ"
+    ]
+  },
+  "1020-RecruitPrisonersSW.mod": {
+    "category": [
+      "Defence",
+      "Защита"
+    ]
+  },
+  "1021-RecruitPrisonersSW.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "1022-RecruitPrisonersSW.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "1023-RecruitPrisonersSW.mod": {
+    "category": [
+      "Crafting",
+      "Ремесло"
+    ]
+  },
+  "1024-RecruitPrisonersSW.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "1025-RecruitPrisonersSW.mod": {
+    "category": [
+      "Core",
+      "Основа"
+    ]
+  },
+  "1026-RecruitPrisonersSW.mod": {
+    "category": [
+      "Crafting",
+      "Ремесло"
+    ]
+  },
+  "1027-RecruitPrisonersSW.mod": {
+    "category": [
+      "Crafting",
+      "Ремесло"
+    ]
+  },
+  "1069-RecruitPrisonersSW.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "1073-RecruitPrisonersSW.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "1080-RecruitPrisonersSW.mod": {
+    "category": [
+      "Farming",
+      "Фермерство"
+    ]
+  },
+  "1081-RecruitPrisonersSW.mod": {
+    "building category": [
+      "FOOD",
+      "ПРОВИЗИЯ"
+    ]
+  },
+  "1121-RecruitPrisonersSW.mod": {
+    "building category": [
+      "STORAGE",
+      "ХРАНЕНИЕ"
+    ]
+  },
+  "333-Kathun Reworked stormtrooper dialogue and fixes.mod": {
+    "building category": [
+      "WALLS",
+      "СТЕНЫ"
+    ],
+    "building group": [
+      "Defensive Gate",
+      "Защитные ворота"
+    ]
+  },
+  "14-Kathun Pico Additions.mod": {
+    "category": [
+      "Crafting",
+      "Ремесло"
+    ]
+  },
+  "10-Kathun Pico Additions.mod": {
+    "category": [
+      "Crafting",
+      "Ремесло"
+    ]
+  },
+  "244-Kathun Reworked stormtrooper dialogue and fixes.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "242-Kathun Reworked stormtrooper dialogue and fixes.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "332-Kathun Reworked stormtrooper dialogue and fixes.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "266-Kathun Reworked stormtrooper dialogue and fixes.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "267-Kathun Reworked stormtrooper dialogue and fixes.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "243-Kathun Reworked stormtrooper dialogue and fixes.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "48-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "52-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "49-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "50-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "51-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "39-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "42-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "38-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "41-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "40-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "31-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "32-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "33-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "37-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "36-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "43-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "44-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "45-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "46-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "47-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "PlateJacketBP.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "PoliceHelmetBP.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "54-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "55-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "53-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "56-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "57-Kathun Pico Dialogue.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "41-Kathun Pico QoL.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "92-Kathun Pico new war campaigns.mod": {
+    "building category": [
+      "STORAGE",
+      "ХРАНЕНИЕ"
+    ]
+  },
+  "93-Kathun Pico new war campaigns.mod": {
+    "building category": [
+      "STORAGE",
+      "ХРАНЕНИЕ"
+    ]
+  },
+  "45-Kathun Pico QoL.mod": {
+    "building category": [
+      "TECH",
+      "ТЕХНОЛОГИИ"
+    ],
+    "building group": [
+      "Datachip Encoding",
+      "Кодирование чипов"
+    ]
+  },
+  "1261-RecruitPrisonersSW.mod": {
+    "category": [
+      "Smithing",
+      "Кузнечное дело"
+    ]
+  },
+  "1280-RecruitPrisonersSW.mod": {
+    "category": [
+      "Core",
+      "Основа"
+    ]
+  }
+}

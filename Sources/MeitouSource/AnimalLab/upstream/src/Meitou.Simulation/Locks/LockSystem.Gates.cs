@@ -1,0 +1,484 @@
+using System.Numerics;
+using Meitou.Data;
+using Meitou.Simulation.Factions;
+using Meitou.Simulation.Population;
+
+namespace Meitou.Simulation.Locks;
+
+/// <summary>
+/// Gates (docs/game/locks.md "Gates"): the gate codes (<see cref="IGateRegions"/>) and the states between them, which
+/// DESTINATION_NOT_BLOCKED_BY_FORTIFICATIONS reads, and the NPC attackers that bash a locked gate between them and their target
+/// (<see cref="GatePlan"/>). Without gate codes (headless, before the first labelling) nothing is blocked.
+/// </summary>
+public sealed partial class LockSystem
+{
+    /// <summary>
+    /// The gate codes now (null: none yet, every destination counts as reachable).
+    /// </summary>
+    public IGateRegions? Regions { get; private set; }
+
+    /// <summary>
+    /// The gate states of the codes' pairs, rebuilt once a check (<see cref="BashCheckTicks"/>) from the gates' doors; null when not yet asked this
+    /// check.
+    /// </summary>
+    Dictionary<int, List<(int To, int State, GateLink Gate)>>? _gateGraph;
+
+    /// <summary>
+    /// The codes the last passes gave each gate, by building: its first door's (<c>+0x378</c>) and the building's own (Building slot 35 / RootObject
+    /// <c>+0xA0</c>). Kept here as well as on the door fixture, so a gate whose site registers after the labelling still holds them.
+    /// </summary>
+    readonly Dictionary<string, (int Door, int Building)> _gateCodes = new(StringComparer.Ordinal);
+
+    /// <summary>
+    /// Takes the host's gate regions and applies them as <c>FUN_1402f03e0</c> does: each listed gate's first door gets the first code, the building
+    /// the second; the gate graph is built again.
+    /// </summary>
+    void GateInputs(World world, GateRegionsCommand command)
+    {
+        Regions = command.Regions;
+        _gateGraph = null;
+        foreach (var gate in command.Regions.Gates)
+        {
+            if (gate.Codes.Length == 0) continue;
+
+            if (FirstDoor(world, gate.Building) is { } door) door.GateCode = gate.Codes[0];
+            _gateCodes[gate.Building] = (gate.Codes[0], gate.Codes[^1]);
+        }
+    }
+
+    /// <summary>
+    /// Gives a gate building's first door the first code the last labelling gave it, for a site registered after that labelling (its restore sets
+    /// -1 first); a building no labelling listed keeps what it has.
+    /// </summary>
+    internal void ApplyGateCode(World world, string building)
+    {
+        if (_gateCodes.TryGetValue(building, out var codes) && FirstDoor(world, building) is { } door) door.GateCode = codes.Door;
+    }
+
+    /// <summary>
+    /// The codes Town slot 96 compares for a gate: its first door's and the building's own, from the last pass that listed it; else the door
+    /// fixture's own code (0 new, -1 restored) and the building's -1.
+    /// </summary>
+    public (int Door, int Building) GateCodes(string building, Fixture door) =>
+        _gateCodes.TryGetValue(building, out var codes) ? codes : (door.GateCode, -1);
+
+    /// <summary>
+    /// A gate's state as the gate-code pass records it (docs/game/pathfinding.md "Gate codes", <b>Observed</b>): 1 when a door is broken, open or
+    /// opening, 2 when one is closed but not locked, 3 when all are locked. A gate without door fixtures (a town not spawned) counts as open (engine
+    /// choice).
+    /// </summary>
+    public static int GateState(FixtureRegistry fixtures, string building)
+    {
+        int state = 0;
+        foreach (var f in fixtures.OfBuilding(building))
+        {
+            if (f.Kind != FixtureKind.Door) continue;
+            int s = f.OpenForEntry ? 1
+                : f.Lock is { EffectivelyLocked: true } ? 3
+                : 2;
+            state = state == 0 ? s : Math.Min(state, s);
+        }
+
+        return state == 0 ? 1 : state;
+    }
+
+    /// <summary>
+    /// The lock the gate graph is built under.
+    /// </summary>
+    readonly object _gateGraphLock = new();
+
+    /// <summary>
+    /// The gate graph: each gate region's links to the others, with the state of the gates between. Built on first use; the combat step asks from its
+    /// workers (CombatSystem.ImmediateThreat), so the graph is built under a lock and published whole.
+    /// </summary>
+    Dictionary<int, List<(int To, int State, GateLink Gate)>> GateGraph(World world)
+    {
+        if (Volatile.Read(ref _gateGraph) is { } built) return built;
+        lock (_gateGraphLock)
+        {
+            if (_gateGraph is { } raced) return raced;
+            var graph = new Dictionary<int, List<(int To, int State, GateLink Gate)>>();
+            if (Regions is not null)
+            {
+                foreach (var gate in Regions.Gates)
+                    AddGateEdges(graph, gate, GateState(world.Fixtures, gate.Building));
+            }
+
+            Volatile.Write(ref _gateGraph, graph);
+            return graph;
+        }
+    }
+
+    /// <summary>
+    /// Adds a gate to the graph between its two codes (<c>FUN_1402eebb0</c> keys a gate by the pair of its codes); a gate whose codes are equal
+    /// joins nothing.
+    /// </summary>
+    static void AddGateEdges(Dictionary<int, List<(int To, int State, GateLink Gate)>> graph, GateLink gate, int state)
+    {
+        foreach (int from in gate.Codes)
+        {
+            foreach (int to in gate.Codes)
+            {
+                if (from == to) continue;
+                if (!graph.TryGetValue(from, out var list)) graph[from] = list = [];
+
+                list.Add((to, state, gate));
+            }
+        }
+    }
+
+    /// <summary>
+    /// The state between two codes (<c>FUN_1402eb070</c>): 0 the same code, -1 when either is unknown, else the route through the gates whose worst
+    /// gate is best (<b>Observed</b>; several gates between one pair keep the lowest state, <b>Verified</b> <c>FUN_1402eebb0</c>). Two codes no gates
+    /// join count as locked (3; what the original answers is <b>Unknown</b>). <paramref name="first"/> is the first gate on the route that is not
+    /// open (<c>FUN_1402ebdd0</c>, <b>Verified</b> by decompile: it passes over the codes the walker reaches through open gates and takes the gate
+    /// beyond them, so raiders behind an open outer gate go for the shut inner one, #2059); on an open route the gate it leaves
+    /// <paramref name="from"/> by. Among the equally good gates leaving <paramref name="from"/>, the one nearest <paramref name="near"/>.
+    /// </summary>
+    public int RouteState(World world, int from, int to, Vector2 near, out GateLink? first)
+    {
+        first = null;
+        if (from == to) return 0;
+        if (from < 0 || to < 0) return -1;
+        var graph = GateGraph(world);
+        if (!graph.TryGetValue(from, out var start)) return 3;
+
+        var best = SeedRoutes(world, start, near, out var open);
+        return SearchRoutes(graph, best, open, from, to, out first);
+    }
+
+    /// <summary>
+    /// A code reached by <see cref="RouteState"/>'s search: the worst gate state on the best route to it, the gate that route leaves the walker's
+    /// code by, and its first gate that is not open (null while every gate so far is).
+    /// </summary>
+    readonly record struct RouteStep(int State, GateLink Leave, GateLink? Shut);
+
+    /// <summary>
+    /// The codes one gate from the walker's, each by its best gate (the lowest state, then the one nearer <paramref name="near"/>), queued.
+    /// </summary>
+    static Dictionary<int, RouteStep> SeedRoutes(World world, List<(int To, int State, GateLink Gate)> start, Vector2 near,
+        out PriorityQueue<int, int> open)
+    {
+        var best = new Dictionary<int, RouteStep>();
+        open = new PriorityQueue<int, int>();
+        foreach (var (next, state, gate) in start)
+        {
+            if (best.TryGetValue(next, out var known) && (known.State < state || known.State == state && Nearer(world, known.Leave, gate, near)))
+                continue;
+
+            best[next] = new RouteStep(state, gate, state == 1 ? null : gate);
+            open.Enqueue(next, state);
+        }
+
+        return best;
+    }
+
+    /// <summary>
+    /// The widest-path search from the seeded codes to <paramref name="to"/>: a code's value is the worst gate on the best route to it. Returns that
+    /// value (3 when no route reaches it) and the route's first gate that is not open, else the gate it leaves by.
+    /// </summary>
+    static int SearchRoutes(Dictionary<int, List<(int To, int State, GateLink Gate)>> graph, Dictionary<int, RouteStep> best,
+        PriorityQueue<int, int> open, int from, int to, out GateLink? first)
+    {
+        first = null;
+        var done = new HashSet<int> { from };
+
+        // States only grow along a route, so a code's first dequeue is its best.
+        while (open.TryDequeue(out int code, out _))
+        {
+            if (!done.Add(code)) continue;
+            var step = best[code];
+            if (code == to)
+            {
+                first = step.Shut ?? step.Leave;
+                return step.State;
+            }
+
+            if (!graph.TryGetValue(code, out var edges)) continue;
+            foreach (var (next, state, gate) in edges)
+            {
+                int s = Math.Max(step.State, state);
+                if (done.Contains(next) || best.TryGetValue(next, out var known) && known.State <= s) continue;
+
+                var shut = step.Shut ?? (state == 1 ? null : gate);
+                best[next] = new RouteStep(s, step.Leave, shut);
+                open.Enqueue(next, s);
+            }
+        }
+
+        return 3;
+    }
+
+    /// <summary>
+    /// True when <paramref name="known"/>'s door is nearer <paramref name="near"/> than <paramref name="other"/>'s (or the other has none).
+    /// </summary>
+    static bool Nearer(World world, GateLink known, GateLink other, Vector2 near)
+            => GateDistance(world, known, near) <= GateDistance(world, other, near);
+
+    /// <summary>
+    /// The distance from <paramref name="near"/> to the gate's main door leaf (infinity without one).
+    /// </summary>
+    static float GateDistance(World world, GateLink gate, Vector2 near) =>
+        MainGateDoor(world, gate.Building) is { } d ? Vector2.Distance(near, Flat(d.Spot.Centre)) : float.MaxValue;
+
+    /// <summary>
+    /// DESTINATION_NOT_BLOCKED_BY_FORTIFICATIONS (90; <c>FUN_140597160</c>, <b>Verified</b>): the walker's code is the destination's, or either is
+    /// unknown, or the route between them is open (state 1). Engine reading: the codes are those of the positions (the original keeps each object's
+    /// on the object, updated by the pass).
+    /// </summary>
+    public bool NotBlocked(World world, Vector3 from, Vector3 to)
+    {
+        if (Regions is null) return true;
+        int a = Regions.CodeAt(from), b = Regions.CodeAt(to);
+        return a == b || a < 0 || b < 0 || RouteState(world, a, b, Flat(from), out _) == 1;
+    }
+
+    /// <summary>
+    /// Whether the route from <paramref name="from"/> to <paramref name="to"/> is locked (state 3: a locked gate, or walls no gate opens): an NPC's
+    /// melee row 4 gets there only through its 90 provider, the gate bash or the wall smash (<see cref="GatePlan"/>), never by walking.
+    /// </summary>
+    public bool LockedBetween(World world, Vector3 from, Vector3 to)
+    {
+        if (Regions is null) return false;
+        int a = Regions.CodeAt(from), b = Regions.CodeAt(to);
+        return a != b && a >= 0 && b >= 0 && RouteState(world, a, b, Flat(from), out _) == 3;
+    }
+
+    /// <summary>
+    /// Whether an attacker in <paramref name="s"/> reaches target <paramref name="t"/> only by bashing a gate or wall: locked route (state 3),
+    /// closed unlocked gate for a bandit-level attacker (state 2, aggression above 1), or a turret gunner on a wall behind closed fortifications
+    /// after the walk failed.
+    /// </summary>
+    internal bool BlockedForFight(World world, int s, int t, CharacterCold c)
+    {
+        var next = world.Characters.Next;
+        return BlockedForFight(world, next[s].Position, t, next[t].Position, c);
+    }
+
+    /// <summary>
+    /// <see cref="BlockedForFight(World, int, int, CharacterCold)"/> for an attacker at <paramref name="from"/> and its target <paramref name="t"/>
+    /// at <paramref name="to"/> (the AI's think passes the last tick's positions).
+    /// </summary>
+    internal bool BlockedForFight(World world, Vector3 from, int t, Vector3 to, CharacterCold c)
+    {
+        if (!ResolveFightRegions(world, from, t, to, c, out int a, out int b)) return false;
+
+        int state = RouteState(world, a, b, Flat(from), out var gate);
+        if (state == 3) return true;
+        if (state != 2 || gate is not { } g || MainGateDoor(world, g.Building) is not { } main) return false;
+
+        return DoorPlan.AggressiveTowards(world, Combat, c, g.Building, main.Door.Position) > 1;
+    }
+
+    /// <summary>
+    /// Resolves the gate regions of an attacker at <paramref name="from"/> and its target <paramref name="t"/> at <paramref name="to"/> for combat
+    /// bashing, including turret gunners on walls behind closed fortifications when the attacker's path has failed.
+    /// </summary>
+    bool ResolveFightRegions(World world, Vector3 from, int t, Vector3 to, CharacterCold c, out int a, out int b)
+    {
+        (a, b) = (-1, -1);
+        if (Regions is null) return false;
+
+        a = AssaultGoals.CodeOrNear(Regions, from);
+        b = Regions.CodeAt(to);
+        if ((a == b || b < 0) && c.WalkEnd == Movement.WalkEnd.Failed && world.Characters.Cold(t) is { Gunning: not null })
+            b = AssaultGoals.TownCodeAt(world, Regions, to);
+
+        return a >= 0 && b >= 0 && a != b;
+    }
+
+    /// <summary>
+    /// Whether a character at <paramref name="at"/> is shut in: it stands inside town walls (gate code above 0) and the state from its code to the
+    /// open world (code 0) is locked (<c>FUN_1402eb070</c> = 3, <b>Verified</b>: <c>FUN_1405a34e0</c> and <c>FUN_1405a3710</c> give no desire then;
+    /// the stand-in for the location test <c>FUN_1405a2710</c>'s gate half).
+    /// </summary>
+    public bool WallsLocked(World world, Vector3 at)
+    {
+        if (Regions is null) return false;
+        int code = Regions.CodeAt(at);
+        return code > 0 && RouteState(world, code, 0, Flat(at), out _) == 3;
+    }
+
+    /// <summary>
+    /// Whether a building of the record joins its town's gate set and stays in Town slots 96 / 97's scans: <c>is gateway</c> adds it when it is
+    /// made (Building slot 138 <c>FUN_140551b20</c>, run from the constructor) and <c>is wall gate</c> makes it a GatewayBuilding (the factory
+    /// <c>FUN_14057cc70</c>), the class the scans keep (Building slot 123), <b>Verified</b> (docs/game/dialogue.md, DC 49 / 58).
+    /// </summary>
+    public static bool InGateSet(GameRecord record) => record.GetBool("is gateway") && record.GetBool("is wall gate");
+
+    /// <summary>
+    /// Whether the placed town's walls are locked up (Town slot 96, <see cref="GatesLockedUp"/>) over its buildings.
+    /// </summary>
+    public static bool TownLockedUp(World world, TownSite site) => GatesLockedUp(world, site.Buildings.Select(b => b.Key));
+
+    /// <summary>
+    /// Whether the player town of the number <paramref name="town"/> has its walls locked up (Town slot 96, <see cref="GatesLockedUp"/>): an outpost
+    /// is a town like any other, over its buildings.
+    /// </summary>
+    internal static bool PlayerTownLockedUp(World world, int town) =>
+        GatesLockedUp(world, world.Buildings.All.Where(s => s.Town == town).Select(s => s.Id));
+
+    /// <summary>
+    /// Town slot 96 (<c>FUN_140929820</c>, <b>Verified</b>), shared by DC 58 and the campaign assault's breach test: over the town's buildings in
+    /// the gate set (<see cref="InGateSet"/>) that have a first door (Building slot 124; a ruin has none) whose gate splits two gate codes
+    /// (<see cref="SplitsCodes"/>), true when there is at least one and none of those first doors is open (state 1); closed, opening and closing
+    /// count as locked, and nothing else (a broken door, the lock) is read.
+    /// </summary>
+    public static bool GatesLockedUp(World world, IEnumerable<string> buildings)
+    {
+        var locks = world.SystemOf<LockSystem>();
+        bool any = false;
+        foreach (string building in buildings)
+        {
+            if (FirstDoor(world, building) is not { InGateSet: true } door || !SplitsCodes(locks, building, door)) continue;
+            if (door.Motion == DoorMotion.Open) return false;
+
+            any = true;
+        }
+
+        return any;
+    }
+
+    /// <summary>
+    /// A building's first door (door index 0, Building slot 124), or null.
+    /// </summary>
+    internal static Fixture? FirstDoor(World world, string building)
+    {
+        // By index: a gate guard asks every tick, and a foreach over the read-only list would allocate an enumerator.
+        var fixtures = world.Fixtures.OfBuilding(building);
+        for (int i = 0; i < fixtures.Count; i++)
+            if (fixtures[i] is { Kind: FixtureKind.Door, DoorIndex: 0 } door) return door;
+
+        return null;
+    }
+
+    /// <summary>
+    /// <c>FUN_140547930</c>: the first door's gate code (<c>+0x378</c>, read as a word) differs from the gate building's own code (slot 35). After a
+    /// pass these are the gate's first and second codes; before one the door holds 0 (new) or 0xffff (restored from a state, -1 as a word) and the
+    /// building -1 (Meitou's lock system knows no navmesh face before the first labelling, so the building's door point finds none).
+    /// </summary>
+    static bool SplitsCodes(LockSystem? locks, string building, Fixture door)
+    {
+        var (doorCode, buildingCode) = locks?.GateCodes(building, door) ?? (door.GateCode, -1);
+        return (uint)(doorCode & 0xffff) != (uint)buildingCode;
+    }
+
+    /// <summary>
+    /// A gate's main door (lowest door index with a known leaf) and its leaf.
+    /// </summary>
+    internal static (Fixture Door, DoorSpot Spot)? MainGateDoor(World world, string building)
+    {
+        (Fixture, DoorSpot)? main = null;
+        foreach (var f in world.Fixtures.OfBuilding(building))
+        {
+            if (f.Kind == FixtureKind.Door && world.Fixtures.DoorSpotOf(f) is { } spot && (main is null || f.DoorIndex < main.Value.Item1.DoorIndex))
+                main = (f, spot);
+        }
+
+        return main;
+    }
+
+    /// <summary>
+    /// Gives the free NPC attackers whose target is in another region behind a route that is not open the first gate on that route that is not
+    /// open to bash, when the planner says so (<see cref="GatePlan"/>), or to unlock when it is their own faction's (<see cref="UnlocksOwn"/>);
+    /// false when it gave none (the house doors are looked at then).
+    /// </summary>
+    bool FindGateBasher(World world, int s, int t, CharacterCold c)
+    {
+        var next = world.Characters.Next;
+        if (!ResolveFightRegions(world, next[s].Position, t, next[t].Position, c, out int a, out int b)) return false;
+        int state = RouteState(world, a, b, Flat(next[s].Position), out var gate);
+        if (state == 1) return false;
+
+        // No gate leads there: 270 falls back to a wall of the attacker's region (FUN_1405a3f60), planned through 272 Smashing.
+        if (gate is null) return FindWallBasher(world, s, t, c, a);
+        if (gate is not { } g || MainGateDoor(world, g.Building) is not { } main) return false;
+        if (state == 2 && !c.BashErrand && DoorPlan.AggressiveTowards(world, Combat, c, g.Building, main.Door.Position) <= 1) return false;
+
+        // Its own faction's locked gate is unlocked at the leaf, not bashed (see UnlocksOwn).
+        if (!UnlocksOwn(main.Door, c, world.Characters.Cold(t)) && !ThreadGatePlan().PlansBash(world, Combat, this, s, t, g.Building, main.Door, main.Spot))
+            return false;
+        c.Bashing = main.Door.Id;
+        c.BashTime = 0;
+        return true;
+    }
+
+    /// <summary>
+    /// Thread-local planner view of an attacker whose target is behind a gate, safe for concurrent server look rounds.
+    /// </summary>
+    [ThreadStatic]
+    static GatePlan? s_gatePlan;
+
+    /// <summary>
+    /// Returns this thread's reusable <see cref="GatePlan"/>.
+    /// </summary>
+    static GatePlan ThreadGatePlan() => s_gatePlan ??= new GatePlan();
+
+    /// <summary>
+    /// How a ransacker (goal 216) at <paramref name="from"/> gets past the gates between it and a building at <paramref name="to"/>, by the planner
+    /// (<see cref="GatePlan.PlansEntry"/>): a walk when no gate is closed on the route (or the codes are unknown), the gate's door to bash (row 123 /
+    /// 290), or none when the plan finds no way (a locked gate it does not want to bash, or no gate on the route).
+    /// </summary>
+    internal (DoorPlan.Entry Entry, string? Door) GateEntry(World world, int s, Vector3 from, Vector3 to)
+    {
+        if (Regions is null) return (DoorPlan.Entry.Walk, null);
+        int a = Regions.CodeAt(from), b = Regions.CodeAt(to);
+        if (a == b || a < 0 || b < 0 || RouteState(world, a, b, Flat(from), out var gate) == 1)
+            return (DoorPlan.Entry.Walk, null);
+
+        if (gate is not { } g || MainGateDoor(world, g.Building) is not { } main) return (DoorPlan.Entry.Blocked, null);
+        var entry = ThreadGatePlan().PlansEntry(world, Combat, this, s, to, g.Building, main.Door, main.Spot);
+        return (entry, entry == DoorPlan.Entry.Bash ? main.Door.Id : null);
+    }
+
+    /// <summary>
+    /// How many members of <paramref name="squad"/> but the one in slot <paramref name="self"/> work on the door or wall <paramref name="doorId"/>
+    /// (<c>howManyGuysWorkingOnThisSubTarget</c> <c>FUN_1402690e0</c>, the squad's count of the sub-target).
+    /// </summary>
+    internal static int MatesBashing(World world, Squad squad, string doorId, int self)
+    {
+        int n = 0;
+        var table = world.Characters;
+        foreach (var member in squad.Members)
+        {
+            if (member.Slot != self && table.IsAlive(member) && table.Cold(member.Slot) is { Bashing: { } id } && id == doorId) n++;
+        }
+
+        return n;
+    }
+
+    /// <summary>
+    /// How many characters bash the gate whose door is <paramref name="doorId"/> now (crowdLimit8).
+    /// </summary>
+    internal static int BashersAt(World world, string doorId)
+    {
+        int n = 0;
+        var table = world.Characters;
+        foreach (int s in table.Slots(ColdColumn.Bashing))
+            if (table.Next[s].Alive && table.Cold(s) is { Bashing: { } id } && id == doorId) n++;
+        return n;
+    }
+
+    /// <summary>
+    /// Exposes <see cref="StopBashing"/> to the lock system's duty goal act-outs.
+    /// </summary>
+    internal static void StopBash(CharacterTable table, int s, CharacterCold c) => StopBashing(table, s, c);
+
+    /// <summary>
+    /// Exposes <see cref="DrawForBash"/> to the lock system's duty goal act-outs.
+    /// </summary>
+    internal static bool DrawWeaponForBash(CharacterCold c) => DrawForBash(c);
+
+    /// <summary>
+    /// The spot <see cref="BashStandOff"/> out from a gate's leaf on the walker's side (a gate has no inside to be away from).
+    /// </summary>
+    internal static Vector2 GateStandSpot(DoorSpot spot, Vector2 walker)
+    {
+        var n = new Vector2(spot.Normal.X, spot.Normal.Z);
+        if (n.LengthSquared() < 1e-6f) n = Vector2.UnitY;
+        n = Vector2.Normalize(n);
+        var centre = Flat(spot.Centre);
+        if (Vector2.Dot(walker - centre, n) < 0) n = -n;
+        return centre + n * BashStandOff;
+    }
+}

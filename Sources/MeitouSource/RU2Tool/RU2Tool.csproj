@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <AssemblyName>FrontierRU2</AssemblyName>
+    <Version>0.7.0-rc.9</Version>
+    <Product>Frontier Client</Product>
+    <Authors>Dantos50</Authors>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <Nullable>enable</Nullable>
+    <DebugType>none</DebugType>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="UI.cs"/>
+    <EmbeddedResource Include="../RU2/Interface/client.json" LogicalName="Frontier.ClientText"/>
+  </ItemGroup>
+</Project>
