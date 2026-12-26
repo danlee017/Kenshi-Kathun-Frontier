@@ -134,13 +134,15 @@
             <TextBlock x:Name="meitouHint" Margin="0,6,0,0" Style="{StaticResource Small}" Text="Новый движок. Работает без Steam."/>
            </StackPanel>
           </Button>
-          <Button x:Name="classic" Style="{StaticResource EditionButton}" Grid.Column="2" AutomationProperties.AutomationId="Classic" TabIndex="5">
+          <Button x:Name="classic" Style="{StaticResource EditionButton}" Grid.Column="2" AutomationProperties.AutomationId="Classic"
+                  IsEnabled="False" IsTabStop="False" ToolTipService.ShowOnDisabled="True"
+                  ToolTip="Classic пока недоступен. В этой версии можно играть в Meitou.">
            <StackPanel>
             <StackPanel Orientation="Horizontal">
              <Grid Width="17" Height="17" Margin="0,3,10,0"><Ellipse x:Name="classicRing" StrokeThickness="1.5"/><Ellipse x:Name="classicDot" Margin="4" Fill="{StaticResource Mint}"/></Grid>
              <TextBlock Text="Classic" FontSize="19" FontWeight="SemiBold"/>
             </StackPanel>
-            <TextBlock x:Name="classicHint" Margin="0,6,0,0" Style="{StaticResource Small}" Text="Движок Kenshi. Нужны Steam и RE07."/>
+            <TextBlock x:Name="classicHint" Margin="0,6,0,0" Style="{StaticResource Small}" Foreground="{StaticResource Gold}" Text="В разработке"/>
            </StackPanel>
           </Button>
         </Grid>
@@ -269,7 +271,7 @@
          <Border Height="1" Background="{StaticResource Rim}"/>
          <TextBlock Style="{StaticResource Meta}" Text="ИГРА, МОДЫ И ДВИЖКИ" Margin="0,16,0,6"/>
          <TextBlock LineHeight="24" Text="Kenshi   ·   Lo-Fi Games&#10;Project Kathun   ·   Kitya&#10;Commando Droid   ·   SolYetti&#10;Project Kathun Reworked   ·   Pico и Shogun_Sorrow&#10;MeitouClient   ·   VlcekM и участники проекта&#10;RE_Kenshi   ·   BFrizzleFoShizzle и участники проекта&#10;KenshiExtensionPlugin   ·   Lucius"/>
-         <TextBlock Style="{StaticResource Small}" Margin="0,12,0,0" Text="Локальная сборка для личного использования. Игра и моды устанавливаются отдельно. В Meitou включён перевод Frontier RU2 для трёх модов, навыков и интерфейса. В Classic язык модов зависит от авторов. Условия и источники указаны в NOTICES.md и LICENSE рядом с Frontier Client.exe."/>
+         <TextBlock Style="{StaticResource Small}" Margin="0,12,0,0" Text="Локальная сборка для личного использования. Игра и моды устанавливаются отдельно. В Meitou включён перевод Frontier RU2 для трёх модов, навыков и интерфейса. Classic пока недоступен. Условия и источники указаны в NOTICES.md и LICENSE рядом с Frontier Client.exe."/>
         </StackPanel>
        </Grid>
       </ScrollViewer>

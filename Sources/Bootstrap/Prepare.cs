@@ -19,8 +19,8 @@ using System.Windows.Media;
 [assembly: AssemblyTitle("Frontier Client")]
 [assembly: AssemblyProduct("Kenshi: Kathun Frontier")]
 [assembly: AssemblyCompany("Dantos50")]
-[assembly: AssemblyVersion("0.7.0.9")]
-[assembly: AssemblyInformationalVersion("0.7.0-rc.9")]
+[assembly: AssemblyVersion("0.7.0.10")]
+[assembly: AssemblyInformationalVersion("0.7.0-rc.10")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2")]
 
 internal static class Prepare
@@ -327,10 +327,14 @@ internal static class Prepare
         Console.SetError(new StreamWriter(Console.OpenStandardError(), utf8) { AutoFlush = true });
         if (args.Length != 1) return 2;
         var mode = args[0].ToLowerInvariant();
+        if (mode.EndsWith("-classic", StringComparison.Ordinal))
+        {
+            Console.Error.WriteLine("Classic в разработке и пока недоступен. Выберите Meitou.");
+            return 2;
+        }
         string command = null;
         foreach (var action in new[] { "install", "verify", "repair" })
-        foreach (var edition in new[] { "classic", "meitou" })
-            if (mode == "/" + action + "-" + edition) command = "--" + action + " " + edition;
+            if (mode == "/" + action + "-meitou") command = "--" + action + " meitou";
         if (command == null && mode != "/check" && mode != "/runtime") return 2;
         try { CheckPackage(); }
         catch (Exception ex) { Console.Error.WriteLine(ex.Message); return 10; }
@@ -393,7 +397,7 @@ internal static class Prepare
             var panel = new DockPanel { Margin = new Thickness(26,20,26,22) };
             panel.Children.Add(new TextBlock
             {
-                Text = "FRONTIER CLIENT     /     RC9", Foreground = Gold, FontSize = 13, FontWeight = FontWeights.SemiBold
+                Text = "FRONTIER CLIENT     /     RC10", Foreground = Gold, FontSize = 13, FontWeight = FontWeights.SemiBold
             });
             title.Margin = new Thickness(0,8,0,6);
             panel.Children.Add(title);
@@ -486,7 +490,7 @@ internal static class Prepare
                 Stop.Token.ThrowIfCancellationRequested();
                 cancel.IsEnabled = false;
                 title.Text = "Открываю Frontier Client";
-                help.Text = "Файлы проверены. Выберите режим игры в основном окне.";
+                help.Text = "Файлы проверены. В основном окне выбран Meitou.";
                 Append(Launcher, 100);
                 await Task.Run(() => RunClient(runtime, ""));
                 busy = false;

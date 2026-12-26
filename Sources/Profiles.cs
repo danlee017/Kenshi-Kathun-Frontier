@@ -14,6 +14,7 @@ internal sealed class Profiles
     string Signature=>Content.Owner+" / "+Name;
     public Profiles(string app,bool classic)
     {
+        if(classic) throw new NotSupportedException("Classic в разработке и пока недоступен. Выберите Meitou.");
         Classic=classic;
         App=Guard.Local(app);
         Work=Guard.Local(Path.Combine(App,"Viewer05","Workspace"));

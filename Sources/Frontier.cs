@@ -7,7 +7,7 @@ namespace Viewer;
 public static class Brand
 {
     public const string Client = "Frontier Client", World = "Kenshi: Kathun Frontier";
-    public const string Edition = "0.7  /  RC9", Name = Client + "   —   " + World;
+    public const string Edition = "0.7  /  RC10", Name = Client + "   —   " + World;
     public const string Subtitle = "Фанатская сборка Kenshi в мире Star Wars";
     public const string Author = "Сборка и клиент от Dantos50", Channel = "https://www.youtube.com/@dantos50";
 }
