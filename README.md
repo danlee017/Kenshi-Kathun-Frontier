@@ -32,3 +32,11 @@
 [Исходный код RC9 (ZIP)](https://github.com/danlee017/Kenshi-Kathun-Frontier/releases/download/v0.7.0-rc.9/Kenshi-Kathun-Frontier-0.7.0-rc.9-source.zip) с лицензиями, NOTICE и инструкциями сборки. Оригинальные файлы игры и Workshop-моды в архив не входят. Проект неофициальный, права на сторонние произведения сохраняются за их владельцами.
 
 Об ошибках и вопросах можно сообщать в [Issues](https://github.com/danlee017/Kenshi-Kathun-Frontier/issues).
+
+## Как помочь проекту
+
+[Код клиента и перевод RU2](Sources) открыты для предложений. В [руководстве для участников](CONTRIBUTING.md) описано, как сообщить об ошибке, проверить исправление и открыть pull request в `main`.
+
+[Подробная инструкция RC9](RC9.md) · [Сборка модулей Meitou](Sources/MeitouSource/README.md) · [Лицензия на код](LICENSE) · [Авторы и условия использования](NOTICES.md)
+
+Dantos50 разрешил публикацию своего вклада в RU2. Явное согласие авторов Project Kathun и Reworked на распространение производных переводов за пределами Workshop не подтверждено.
