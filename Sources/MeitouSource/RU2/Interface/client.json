@@ -1,0 +1,1311 @@
+[
+  {
+    "token": 100672487,
+    "name": "Meitou.Game.Title.TitleMenu::ContinueText",
+    "pos": 201,
+    "value": "members",
+    "ru": "чел."
+  },
+  {
+    "token": 100672487,
+    "name": "Meitou.Game.Title.TitleMenu::ContinueText",
+    "pos": 208,
+    "value": "member",
+    "ru": "чел."
+  },
+  {
+    "token": 100672487,
+    "name": "Meitou.Game.Title.TitleMenu::ContinueText",
+    "pos": 259,
+    "value": "Day ",
+    "ru": "День "
+  },
+  {
+    "token": 100671929,
+    "name": "Meitou.Game.Title.FrontendScreens::ReadSlotDetails",
+    "pos": 70,
+    "value": "File version: ",
+    "ru": "Версия файла: "
+  },
+  {
+    "token": 100671929,
+    "name": "Meitou.Game.Title.FrontendScreens::ReadSlotDetails",
+    "pos": 95,
+    "value": "\nFaction name: ",
+    "ru": "\nФракция: "
+  },
+  {
+    "token": 100671929,
+    "name": "Meitou.Game.Title.FrontendScreens::ReadSlotDetails",
+    "pos": 132,
+    "value": "Funds: c.",
+    "ru": "Средства: кр. "
+  },
+  {
+    "token": 100671929,
+    "name": "Meitou.Game.Title.FrontendScreens::ReadSlotDetails",
+    "pos": 175,
+    "value": "\nMembers size: ",
+    "ru": "\nЧисленность: "
+  },
+  {
+    "token": 100671929,
+    "name": "Meitou.Game.Title.FrontendScreens::ReadSlotDetails",
+    "pos": 200,
+    "value": "\nLocation: ",
+    "ru": "\nМестность: "
+  },
+  {
+    "token": 100672483,
+    "name": "Meitou.Game.Title.TitleMenu::AddDataProblems",
+    "pos": 50,
+    "value": " game data problems, see log.txt",
+    "ru": " — ошибок в данных игры. Подробнее в log.txt."
+  },
+  {
+    "token": 100671898,
+    "name": "Meitou.Game.Title.DataLoadErrors::OutdatedText",
+    "pos": 0,
+    "value": "The mod named '",
+    "ru": "Мод «"
+  },
+  {
+    "token": 100671898,
+    "name": "Meitou.Game.Title.DataLoadErrors::OutdatedText",
+    "pos": 6,
+    "value": "' is out of date. Re-save it in the construction set.\nModifications to the GLOBAL_CONSTANTS will be lost, you'll have to set them again, sorry!",
+    "ru": "» устарел. Сохраните его заново в редакторе.\nИзменения GLOBAL_CONSTANTS будут потеряны. Их придётся внести заново."
+  },
+  {
+    "token": 100701624,
+    "name": "Meitou.Game.Title.NewGameLaunch.<>c__DisplayClass9_0::<HandleNewGame>b__1",
+    "pos": 182,
+    "value": "New game failed: ",
+    "ru": "Не удалось начать игру. "
+  },
+  {
+    "token": 100666071,
+    "name": "Meitou.Game.PlayerInterface::BindStatusTexts",
+    "pos": 321,
+    "value": "Hunger ",
+    "ru": "Сытость "
+  },
+  {
+    "token": 100666071,
+    "name": "Meitou.Game.PlayerInterface::BindStatusTexts",
+    "pos": 564,
+    "value": "Blood   ",
+    "ru": "Кровь   "
+  },
+  {
+    "token": 100666071,
+    "name": "Meitou.Game.PlayerInterface::BindStatusTexts",
+    "pos": 695,
+    "value": "Worst body part   ",
+    "ru": "Худшее состояние части тела   "
+  },
+  {
+    "token": 100666071,
+    "name": "Meitou.Game.PlayerInterface::BindStatusTexts",
+    "pos": 802,
+    "value": " members | ",
+    "ru": " чел. | "
+  },
+  {
+    "token": 100666071,
+    "name": "Meitou.Game.PlayerInterface::BindStatusTexts",
+    "pos": 832,
+    "value": " selected",
+    "ru": " выбрано"
+  },
+  {
+    "token": 100670053,
+    "name": "Meitou.Game.Ui.WorldMap::PlaceTooltip",
+    "pos": 72,
+    "value": "\nFaction:\t",
+    "ru": "\nФракция:\t"
+  },
+  {
+    "token": 100670053,
+    "name": "Meitou.Game.Ui.WorldMap::PlaceTooltip",
+    "pos": 133,
+    "value": "\nRelations:\t",
+    "ru": "\nОтношения:\t"
+  },
+  {
+    "token": 100668309,
+    "name": "Meitou.Game.Ui.ProductionWindows::BindStorageScreen",
+    "pos": 242,
+    "value": "Max Capacity: ",
+    "ru": "Вместимость: "
+  },
+  {
+    "token": 100668309,
+    "name": "Meitou.Game.Ui.ProductionWindows::BindStorageScreen",
+    "pos": 258,
+    "value": " (Full)",
+    "ru": " (нет места)"
+  },
+  {
+    "token": 100668935,
+    "name": "Meitou.Game.Ui.TooltipRuntime::AddKindMarkers",
+    "pos": 346,
+    "value": " nu",
+    "ru": " ед. питания"
+  },
+  {
+    "token": 100668935,
+    "name": "Meitou.Game.Ui.TooltipRuntime::AddKindMarkers",
+    "pos": 54,
+    "value": "[Research Artifact]",
+    "ru": "[Исследовательский артефакт]"
+  },
+  {
+    "token": 100668954,
+    "name": "Meitou.Game.Ui.TooltipRuntime::AddCrossbowRows",
+    "pos": 771,
+    "value": " kg",
+    "ru": " кг"
+  },
+  {
+    "token": 100668957,
+    "name": "Meitou.Game.Ui.TooltipRuntime::AddWeaponRows",
+    "pos": 947,
+    "value": " kg",
+    "ru": " кг"
+  },
+  {
+    "token": 100668958,
+    "name": "Meitou.Game.Ui.TooltipRuntime::AddWeightRows",
+    "pos": 145,
+    "value": " kg)",
+    "ru": " кг)"
+  },
+  {
+    "token": 100668958,
+    "name": "Meitou.Game.Ui.TooltipRuntime::AddWeightRows",
+    "pos": 108,
+    "value": " kg",
+    "ru": " кг"
+  },
+  {
+    "token": 100668958,
+    "name": "Meitou.Game.Ui.TooltipRuntime::AddWeightRows",
+    "pos": 179,
+    "value": " kg",
+    "ru": " кг"
+  },
+  {
+    "token": 100670961,
+    "name": "Meitou.Game.Ui.Hud.MeitouBuildWindow::DragDeltaText",
+    "pos": 285,
+    "value": " m, ",
+    "ru": " м, "
+  },
+  {
+    "token": 100670961,
+    "name": "Meitou.Game.Ui.Hud.MeitouBuildWindow::DragDeltaText",
+    "pos": 358,
+    "value": " m",
+    "ru": " м"
+  },
+  {
+    "token": 100670961,
+    "name": "Meitou.Game.Ui.Hud.MeitouBuildWindow::DragDeltaText",
+    "pos": 550,
+    "value": " m",
+    "ru": " м"
+  },
+  {
+    "token": 100670961,
+    "name": "Meitou.Game.Ui.Hud.MeitouBuildWindow::DragDeltaText",
+    "pos": 645,
+    "value": " cm",
+    "ru": " см"
+  },
+  {
+    "token": 100666938,
+    "name": "Meitou.Game.Ui.DiplomacySection::AddWars",
+    "pos": 320,
+    "value": " vs ",
+    "ru": " против "
+  },
+  {
+    "token": 100689894,
+    "name": "Meitou.Game.Host.SplashWindow::Paint",
+    "pos": 498,
+    "value": "LOADING...",
+    "ru": "ЗАГРУЗКА… "
+  },
+  {
+    "token": 100689583,
+    "name": "Meitou.Game.Host.LoadingScreen::DrawProgressRow",
+    "pos": 213,
+    "value": "LOADING...",
+    "ru": "ЗАГРУЗКА..."
+  },
+  {
+    "token": 100689583,
+    "name": "Meitou.Game.Host.LoadingScreen::DrawProgressRow",
+    "pos": 279,
+    "value": "LOADING...",
+    "ru": "ЗАГРУЗКА..."
+  },
+  {
+    "token": 100689583,
+    "name": "Meitou.Game.Host.LoadingScreen::DrawProgressRow",
+    "pos": 356,
+    "value": "LOADING...",
+    "ru": "ЗАГРУЗКА..."
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 14,
+    "value": "the world",
+    "ru": "игровой мир"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 454,
+    "value": "the world",
+    "ru": "игровой мир"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 719,
+    "value": "the world",
+    "ru": "игровой мир"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 45,
+    "value": "terrain",
+    "ru": "рельеф"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 76,
+    "value": "terrain colour map (first start only)",
+    "ru": "карта цветов рельефа (только при первом запуске)"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 107,
+    "value": "terrain textures",
+    "ru": "текстуры рельефа"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 138,
+    "value": "sky",
+    "ru": "небо"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 169,
+    "value": "weather",
+    "ru": "погода"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 200,
+    "value": "weather effects",
+    "ru": "погодные эффекты"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 231,
+    "value": "water",
+    "ru": "вода"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 262,
+    "value": "water",
+    "ru": "вода"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 294,
+    "value": "buildings",
+    "ru": "здания"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 326,
+    "value": "foliage",
+    "ru": "растительность"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 358,
+    "value": "lighting",
+    "ru": "освещение"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 390,
+    "value": "lighting",
+    "ru": "освещение"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 422,
+    "value": "people",
+    "ru": "население"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 750,
+    "value": "people",
+    "ru": "население"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 486,
+    "value": "the interface",
+    "ru": "интерфейс"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 518,
+    "value": "paths",
+    "ru": "маршруты"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 550,
+    "value": "characters",
+    "ru": "персонажи"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 582,
+    "value": "finishing",
+    "ru": "завершение загрузки"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 781,
+    "value": "finishing",
+    "ru": "завершение загрузки"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 614,
+    "value": "shaders",
+    "ru": "шейдеры"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 646,
+    "value": "the view",
+    "ru": "сцена"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 812,
+    "value": "the view",
+    "ru": "сцена"
+  },
+  {
+    "token": 100689539,
+    "name": "Meitou.Game.Host.LoadingHost::.cctor",
+    "pos": 688,
+    "value": "the save",
+    "ru": "сохранение"
+  },
+  {
+    "token": 100666374,
+    "name": "Meitou.Game.SettingsMenu::SetBinding",
+    "pos": 355,
+    "value": " bound to ",
+    "ru": " — назначено: "
+  },
+  {
+    "token": 100666374,
+    "name": "Meitou.Game.SettingsMenu::SetBinding",
+    "pos": 605,
+    "value": " bound to ",
+    "ru": " — назначено: "
+  },
+  {
+    "token": 100666374,
+    "name": "Meitou.Game.SettingsMenu::SetBinding",
+    "pos": 708,
+    "value": " bound to ",
+    "ru": " — назначено: "
+  },
+  {
+    "token": 100666374,
+    "name": "Meitou.Game.SettingsMenu::SetBinding",
+    "pos": 412,
+    "value": " moved to ",
+    "ru": " — новая клавиша: "
+  },
+  {
+    "token": 100666374,
+    "name": "Meitou.Game.SettingsMenu::SetBinding",
+    "pos": 635,
+    "value": ", taken from ",
+    "ru": ", прежнее действие: "
+  },
+  {
+    "token": 100666392,
+    "name": "Meitou.Game.SettingsMenu::DrawDialogs",
+    "pos": 105,
+    "value": ": press a key or mouse button.\nDelete clears the binding. Esc cancels.",
+    "ru": " — нажмите клавишу или кнопку мыши.\nDelete — убрать назначение. Esc — отменить."
+  },
+  {
+    "token": 100672672,
+    "name": "Meitou.Game.Settings.GamePages::GroundRow",
+    "pos": 64,
+    "value": "The mod ",
+    "ru": "Мод "
+  },
+  {
+    "token": 100672672,
+    "name": "Meitou.Game.Settings.GamePages::GroundRow",
+    "pos": 83,
+    "value": " replaces the ground, so its map is used as it is and this fix does nothing.",
+    "ru": " заменяет рельеф. Используется карта мода, и это исправление на неё не влияет."
+  },
+  {
+    "token": 100701996,
+    "name": "Meitou.Game.Settings.GamePages.<>c::<get_AudioSliders>b__57_16",
+    "pos": 24,
+    "value": " min",
+    "ru": " мин"
+  },
+  {
+    "token": 100702007,
+    "name": "Meitou.Game.Settings.GamePages.<>c::<get_AutoSaveSlider>b__62_2",
+    "pos": 24,
+    "value": " min",
+    "ru": " мин"
+  },
+  {
+    "token": 100673238,
+    "name": "Meitou.Game.Settings.LookBar::DrawChanges",
+    "pos": 80,
+    "value": " unsaved changes",
+    "ru": " несохр. изм."
+  },
+  {
+    "token": 100673238,
+    "name": "Meitou.Game.Settings.LookBar::DrawChanges",
+    "pos": 130,
+    "value": " changes from the game",
+    "ru": " отличий от оригинала"
+  },
+  {
+    "token": 100673238,
+    "name": "Meitou.Game.Settings.LookBar::DrawChanges",
+    "pos": 184,
+    "value": "Revert",
+    "ru": "Отменить"
+  },
+  {
+    "token": 100673238,
+    "name": "Meitou.Game.Settings.LookBar::DrawChanges",
+    "pos": 341,
+    "value": "Revert",
+    "ru": "Отменить"
+  },
+  {
+    "token": 100702312,
+    "name": "Meitou.Game.Settings.LookBar.<>c__DisplayClass22_0::<DrawChanges>b__0",
+    "pos": 69,
+    "value": "Back to ",
+    "ru": "Вернуть настройки: "
+  },
+  {
+    "token": 100702314,
+    "name": "Meitou.Game.Settings.LookBar.<>c__DisplayClass23_0::<DrawOwnButton>b__1",
+    "pos": 56,
+    "value": " saved.",
+    "ru": " — сохранено."
+  },
+  {
+    "token": 100702318,
+    "name": "Meitou.Game.Settings.LookBar.<>c__DisplayClass24_0::<DrawShareButtons>b__0",
+    "pos": 75,
+    "value": "'s code is on the clipboard: paste it on Discord, or in Paste.",
+    "ru": " — код скопирован. Отправьте его в Discord или нажмите «Вставить»."
+  },
+  {
+    "token": 100673301,
+    "name": "Meitou.Game.Settings.LookPresets::ResetLook",
+    "pos": 243,
+    "value": "Back to ",
+    "ru": "Восстановить значение из набора «"
+  },
+  {
+    "token": 100673301,
+    "name": "Meitou.Game.Settings.LookPresets::ResetLook",
+    "pos": 259,
+    "value": "'s value.",
+    "ru": "»."
+  },
+  {
+    "token": 100673312,
+    "name": "Meitou.Game.Settings.LookPresets::PasteLook",
+    "pos": 115,
+    "value": " pasted and loaded (made on Meitou ",
+    "ru": " — вставлено и загружено (создано в Meitou "
+  },
+  {
+    "token": 100673322,
+    "name": "Meitou.Game.Settings.LookPresets::<get_LookChoice>b__17_2",
+    "pos": 32,
+    "value": " loaded.",
+    "ru": " — загружено."
+  },
+  {
+    "token": 100673409,
+    "name": "Meitou.Game.Settings.ModsPage::AddCapped",
+    "pos": 35,
+    "value": "... ",
+    "ru": "… ещё "
+  },
+  {
+    "token": 100673409,
+    "name": "Meitou.Game.Settings.ModsPage::AddCapped",
+    "pos": 62,
+    "value": " more",
+    "ru": " шт."
+  },
+  {
+    "token": 100673424,
+    "name": "Meitou.Game.Settings.PresetNamingDialog::Finish",
+    "pos": 68,
+    "value": " is a built-in preset: choose another name.",
+    "ru": " — встроенный набор. Выберите другое имя."
+  },
+  {
+    "token": 100673424,
+    "name": "Meitou.Game.Settings.PresetNamingDialog::Finish",
+    "pos": 118,
+    "value": "Saved as ",
+    "ru": "Сохранено под именем "
+  },
+  {
+    "token": 100673425,
+    "name": "Meitou.Game.Settings.PresetNamingDialog::LookSummary",
+    "pos": 45,
+    "value": " with ",
+    "ru": " · изменений: "
+  },
+  {
+    "token": 100673425,
+    "name": "Meitou.Game.Settings.PresetNamingDialog::LookSummary",
+    "pos": 65,
+    "value": " change",
+    "ru": ""
+  },
+  {
+    "token": 100673425,
+    "name": "Meitou.Game.Settings.PresetNamingDialog::LookSummary",
+    "pos": 81,
+    "value": "s",
+    "ru": ""
+  },
+  {
+    "token": 100674359,
+    "name": "Meitou.Game.Rendering.Upscalers.FrameGenerationSetup::FrameGenerationState",
+    "pos": 37,
+    "value": "active",
+    "ru": "активна"
+  },
+  {
+    "token": 100667147,
+    "name": "Meitou.Game.Ui.FeedbackPanel::FeedbackProgress",
+    "pos": 50,
+    "value": "Feedback not sent: ",
+    "ru": "Не удалось отправить отзыв. "
+  },
+  {
+    "token": 100667153,
+    "name": "Meitou.Game.Ui.FeedbackPanel::BindFeedbackStatus",
+    "pos": 104,
+    "value": "You are on ",
+    "ru": "У вас версия "
+  },
+  {
+    "token": 100667153,
+    "name": "Meitou.Game.Ui.FeedbackPanel::BindFeedbackStatus",
+    "pos": 153,
+    "value": " is out. Please check whether this still happens there first.",
+    "ru": ". Сначала проверьте, осталась ли проблема в новой версии."
+  },
+  {
+    "token": 100667160,
+    "name": "Meitou.Game.Ui.FeedbackPanel::AskOlderVersion",
+    "pos": 12,
+    "value": "You are playing ",
+    "ru": "У вас версия "
+  },
+  {
+    "token": 100667160,
+    "name": "Meitou.Game.Ui.FeedbackPanel::AskOlderVersion",
+    "pos": 36,
+    "value": ", and ",
+    "ru": ". Уже вышла версия "
+  },
+  {
+    "token": 100667160,
+    "name": "Meitou.Game.Ui.FeedbackPanel::AskOlderVersion",
+    "pos": 56,
+    "value": " is out. It may already be fixed there: please update and check ",
+    "ru": ". Возможно, ошибку уже исправили. Перед отправкой обновите игру и проверьте, "
+  },
+  {
+    "token": 100667160,
+    "name": "Meitou.Game.Ui.FeedbackPanel::AskOlderVersion",
+    "pos": 73,
+    "value": "whether it still happens before sending.",
+    "ru": "повторяется ли проблема."
+  },
+  {
+    "token": 100692053,
+    "name": "Meitou.Game.Host.Photo.PhotoLights::get_ChosenName",
+    "pos": 11,
+    "value": "Light ",
+    "ru": "Источник света "
+  },
+  {
+    "token": 100692053,
+    "name": "Meitou.Game.Host.Photo.PhotoLights::get_ChosenName",
+    "pos": 51,
+    "value": " (off)",
+    "ru": " (выкл.)"
+  },
+  {
+    "token": 100692112,
+    "name": "Meitou.Game.Host.Photo.PhotoMode::PlaceLight",
+    "pos": 55,
+    "value": " placed here",
+    "ru": " — установлен здесь"
+  },
+  {
+    "token": 100692129,
+    "name": "Meitou.Game.Host.Photo.PhotoMode::PicturePress",
+    "pos": 178,
+    "value": "Moving ",
+    "ru": "Перемещение: "
+  },
+  {
+    "token": 100692129,
+    "name": "Meitou.Game.Host.Photo.PhotoMode::PicturePress",
+    "pos": 277,
+    "value": "Moving ",
+    "ru": "Перемещение: "
+  },
+  {
+    "token": 100692145,
+    "name": "Meitou.Game.Host.Photo.PhotoMode::CommitEntry",
+    "pos": 45,
+    "value": "' is no value for ",
+    "ru": "' — недопустимое значение параметра "
+  },
+  {
+    "token": 100692153,
+    "name": "Meitou.Game.Host.Photo.PhotoMode::OpenGallery",
+    "pos": 136,
+    "value": "Cannot open ",
+    "ru": "Не удалось открыть "
+  },
+  {
+    "token": 100692154,
+    "name": "Meitou.Game.Host.Photo.PhotoMode::SavePreset",
+    "pos": 152,
+    "value": "Saved ",
+    "ru": "Сохранено: "
+  },
+  {
+    "token": 100692156,
+    "name": "Meitou.Game.Host.Photo.PhotoMode::DeletePreset",
+    "pos": 76,
+    "value": "Deleted ",
+    "ru": "Удалено: "
+  },
+  {
+    "token": 100692162,
+    "name": "Meitou.Game.Host.Photo.PhotoMode::RenamePreset",
+    "pos": 74,
+    "value": " exists already",
+    "ru": " — такое имя уже есть"
+  },
+  {
+    "token": 100692162,
+    "name": "Meitou.Game.Host.Photo.PhotoMode::RenamePreset",
+    "pos": 135,
+    "value": "Renamed to ",
+    "ru": "Новое имя: "
+  },
+  {
+    "token": 100692165,
+    "name": "Meitou.Game.Host.Photo.PhotoMode::TakePicture",
+    "pos": 140,
+    "value": "Cannot save to ",
+    "ru": "Не удалось сохранить в "
+  },
+  {
+    "token": 100692173,
+    "name": "Meitou.Game.Host.Photo.PhotoMode::PictureSaved",
+    "pos": 34,
+    "value": "Cannot save ",
+    "ru": "Не удалось сохранить "
+  },
+  {
+    "token": 100692173,
+    "name": "Meitou.Game.Host.Photo.PhotoMode::PictureSaved",
+    "pos": 47,
+    "value": "Saved ",
+    "ru": "Сохранено: "
+  },
+  {
+    "token": 100692248,
+    "name": "Meitou.Game.Host.Photo.PhotoMode::<PoseParams>b__93_4",
+    "pos": 41,
+    "value": " s",
+    "ru": " с"
+  },
+  {
+    "token": 100710602,
+    "name": "Meitou.Game.Host.Photo.PhotoMode.<>c::<BuildParams>b__89_2",
+    "pos": 24,
+    "value": " deg",
+    "ru": "°"
+  },
+  {
+    "token": 100710603,
+    "name": "Meitou.Game.Host.Photo.PhotoMode.<>c::<BuildParams>b__89_5",
+    "pos": 24,
+    "value": " deg",
+    "ru": "°"
+  },
+  {
+    "token": 100710621,
+    "name": "Meitou.Game.Host.Photo.PhotoMode.<>c::<LightParams>b__90_21",
+    "pos": 24,
+    "value": " deg",
+    "ru": "°"
+  },
+  {
+    "token": 100710637,
+    "name": "Meitou.Game.Host.Photo.PhotoMode.<>c::<PoseParams>b__93_23",
+    "pos": 24,
+    "value": " deg",
+    "ru": "°"
+  },
+  {
+    "token": 100710606,
+    "name": "Meitou.Game.Host.Photo.PhotoMode.<>c::<BuildParams>b__89_14",
+    "pos": 24,
+    "value": " m",
+    "ru": " м"
+  },
+  {
+    "token": 100710608,
+    "name": "Meitou.Game.Host.Photo.PhotoMode.<>c::<BuildParams>b__89_21",
+    "pos": 24,
+    "value": " m",
+    "ru": " м"
+  },
+  {
+    "token": 100710620,
+    "name": "Meitou.Game.Host.Photo.PhotoMode.<>c::<LightParams>b__90_18",
+    "pos": 24,
+    "value": " m",
+    "ru": " м"
+  },
+  {
+    "token": 100710634,
+    "name": "Meitou.Game.Host.Photo.PhotoMode.<>c::<PoseParams>b__93_14",
+    "pos": 24,
+    "value": " m",
+    "ru": " м"
+  },
+  {
+    "token": 100710635,
+    "name": "Meitou.Game.Host.Photo.PhotoMode.<>c::<PoseParams>b__93_17",
+    "pos": 24,
+    "value": " m",
+    "ru": " м"
+  },
+  {
+    "token": 100710636,
+    "name": "Meitou.Game.Host.Photo.PhotoMode.<>c::<PoseParams>b__93_20",
+    "pos": 24,
+    "value": " m",
+    "ru": " м"
+  },
+  {
+    "token": 100710611,
+    "name": "Meitou.Game.Host.Photo.PhotoMode.<>c::<BuildParams>b__89_41",
+    "pos": 24,
+    "value": " m/s",
+    "ru": " м/с"
+  },
+  {
+    "token": 100710626,
+    "name": "Meitou.Game.Host.Photo.PhotoMode.<>c::<LookParams>b__91_16",
+    "pos": 33,
+    "value": "cooler ",
+    "ru": "холоднее на "
+  },
+  {
+    "token": 100710626,
+    "name": "Meitou.Game.Host.Photo.PhotoMode.<>c::<LookParams>b__91_16",
+    "pos": 82,
+    "value": "warmer ",
+    "ru": "теплее на "
+  },
+  {
+    "token": 100710627,
+    "name": "Meitou.Game.Host.Photo.PhotoMode.<>c::<LookParams>b__91_19",
+    "pos": 33,
+    "value": "green ",
+    "ru": "зелёный "
+  },
+  {
+    "token": 100710627,
+    "name": "Meitou.Game.Host.Photo.PhotoMode.<>c::<LookParams>b__91_19",
+    "pos": 82,
+    "value": "magenta ",
+    "ru": "пурпурный "
+  },
+  {
+    "token": 100692295,
+    "name": "Meitou.Game.Host.Photo.PhotoPanel::KeyHints",
+    "pos": 51,
+    "value": "WASD move    Q / E down, up    Right mouse look    Ctrl + left click focus    Wheel zoom    Alt + wheel fly speed    Shift fast    Ctrl slow    Z / X roll    V level    ",
+    "ru": "WASD ход    Q / E вниз / вверх    ПКМ обзор    Ctrl + ЛКМ фокус    Колесо зум    Alt + колесо скорость    Shift быстрее    Ctrl медленнее    Z / X крен    V выровнять    "
+  },
+  {
+    "token": 100692295,
+    "name": "Meitou.Game.Host.Photo.PhotoPanel::KeyHints",
+    "pos": 76,
+    "value": " pause    ",
+    "ru": " пауза    "
+  },
+  {
+    "token": 100692295,
+    "name": "Meitou.Game.Host.Photo.PhotoPanel::KeyHints",
+    "pos": 106,
+    "value": " hide    ",
+    "ru": " скрыть    "
+  },
+  {
+    "token": 100692295,
+    "name": "Meitou.Game.Host.Photo.PhotoPanel::KeyHints",
+    "pos": 131,
+    "value": " picture    ",
+    "ru": " снимок    "
+  },
+  {
+    "token": 100692295,
+    "name": "Meitou.Game.Host.Photo.PhotoPanel::KeyHints",
+    "pos": 156,
+    "value": " / Esc leave",
+    "ru": " / Esc выход"
+  },
+  {
+    "token": 100692310,
+    "name": "Meitou.Game.Host.Photo.PhotoPanel::DrawBusy",
+    "pos": 532,
+    "value": "Saving picture, ",
+    "ru": "Сохранение снимка, "
+  },
+  {
+    "token": 100667153,
+    "name": "Meitou.Game.Ui.FeedbackPanel::BindFeedbackStatus",
+    "pos": 128,
+    "value": "; ",
+    "ru": ". Уже вышла версия "
+  },
+  {
+    "token": 100666071,
+    "name": "Meitou.Game.PlayerInterface::BindStatusTexts",
+    "pos": 133,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100666899,
+    "name": "Meitou.Game.Ui.DialogueWindow::BindDialogueScreen",
+    "pos": 479,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100666950,
+    "name": "Meitou.Game.Ui.ExchangePanel::BarterRows",
+    "pos": 365,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100666955,
+    "name": "Meitou.Game.Ui.ExchangePanel::BarterTerms",
+    "pos": 756,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100666998,
+    "name": "Meitou.Game.Ui.ExchangeWindow::IncomingSummary",
+    "pos": 44,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100667293,
+    "name": "Meitou.Game.Ui.HudPanels::SpeedText",
+    "pos": 53,
+    "value": "mph",
+    "ru": "миль/ч"
+  },
+  {
+    "token": 100667293,
+    "name": "Meitou.Game.Ui.HudPanels::SpeedText",
+    "pos": 60,
+    "value": "km/h",
+    "ru": "км/ч"
+  },
+  {
+    "token": 100667304,
+    "name": "Meitou.Game.Ui.HudPanels::ExtendedLines",
+    "pos": 75,
+    "value": "mph",
+    "ru": "миль/ч"
+  },
+  {
+    "token": 100667304,
+    "name": "Meitou.Game.Ui.HudPanels::ExtendedLines",
+    "pos": 82,
+    "value": "km/h",
+    "ru": "км/ч"
+  },
+  {
+    "token": 100667546,
+    "name": "Meitou.Game.Ui.ItemComparison::Signed",
+    "pos": 110,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100667722,
+    "name": "Meitou.Game.Ui.MarketTab::BuildLines",
+    "pos": 522,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100667722,
+    "name": "Meitou.Game.Ui.MarketTab::BuildLines",
+    "pos": 599,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100668950,
+    "name": "Meitou.Game.Ui.TooltipRuntime::PriceRow",
+    "pos": 3,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100668954,
+    "name": "Meitou.Game.Ui.TooltipRuntime::AddCrossbowRows",
+    "pos": 436,
+    "value": "ft/s",
+    "ru": "фут/с"
+  },
+  {
+    "token": 100668954,
+    "name": "Meitou.Game.Ui.TooltipRuntime::AddCrossbowRows",
+    "pos": 443,
+    "value": "m/s",
+    "ru": "м/с"
+  },
+  {
+    "token": 100669082,
+    "name": "Meitou.Game.Ui.TradeWindows::AddTraderContent",
+    "pos": 69,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100669092,
+    "name": "Meitou.Game.Ui.TradeWindows::BindCharacterTradeScreen",
+    "pos": 166,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100669092,
+    "name": "Meitou.Game.Ui.TradeWindows::BindCharacterTradeScreen",
+    "pos": 334,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100669093,
+    "name": "Meitou.Game.Ui.TradeWindows::AddCharacterTradeRows",
+    "pos": 647,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100669956,
+    "name": "Meitou.Game.Ui.WeaponUnits::VelocityText",
+    "pos": 42,
+    "value": "m/s",
+    "ru": "м/с"
+  },
+  {
+    "token": 100670092,
+    "name": "Meitou.Game.Ui.WorldMap::MarketPinTooltip",
+    "pos": 189,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100670092,
+    "name": "Meitou.Game.Ui.WorldMap::MarketPinTooltip",
+    "pos": 264,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100670670,
+    "name": "Meitou.Game.Ui.Hud.CommandDock::DrawCatsClockCard",
+    "pos": 173,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100670880,
+    "name": "Meitou.Game.Ui.Hud.InspectorDock::DrawVitalsDrawerContent",
+    "pos": 680,
+    "value": "mph",
+    "ru": "миль/ч"
+  },
+  {
+    "token": 100670880,
+    "name": "Meitou.Game.Ui.Hud.InspectorDock::DrawVitalsDrawerContent",
+    "pos": 687,
+    "value": "km/h",
+    "ru": "км/ч"
+  },
+  {
+    "token": 100670888,
+    "name": "Meitou.Game.Ui.Hud.InspectorDock::DrawAdvancedStatsButton",
+    "pos": 159,
+    "value": "mph",
+    "ru": "миль/ч"
+  },
+  {
+    "token": 100670888,
+    "name": "Meitou.Game.Ui.Hud.InspectorDock::DrawAdvancedStatsButton",
+    "pos": 166,
+    "value": "km/h",
+    "ru": "км/ч"
+  },
+  {
+    "token": 100670907,
+    "name": "Meitou.Game.Ui.Hud.MarketShopDialog::DrawOrderRow",
+    "pos": 197,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100671400,
+    "name": "Meitou.Game.Ui.Hud.OverviewExchangePanel::DrawMoneyBar",
+    "pos": 104,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100671408,
+    "name": "Meitou.Game.Ui.Hud.OverviewExchangePanel::BuildSummaryEntries",
+    "pos": 121,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100671408,
+    "name": "Meitou.Game.Ui.Hud.OverviewExchangePanel::BuildSummaryEntries",
+    "pos": 601,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100672000,
+    "name": "Meitou.Game.Title.FrontendScreens::AddStartLines",
+    "pos": 181,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100672001,
+    "name": "Meitou.Game.Title.FrontendScreens::AddSlotInfo",
+    "pos": 152,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100672019,
+    "name": "Meitou.Game.Title.MeitouCustomStartPanel::FormatCash",
+    "pos": 0,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100672120,
+    "name": "Meitou.Game.Title.MeitouLoadDialog::FundsText",
+    "pos": 0,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100672167,
+    "name": "Meitou.Game.Title.MeitouNewGameDialog::StartSummary",
+    "pos": 56,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100672170,
+    "name": "Meitou.Game.Title.MeitouNewGameDialog::DrawStartDetail",
+    "pos": 324,
+    "value": "c.",
+    "ru": "кр. "
+  },
+  {
+    "token": 100702017,
+    "name": "Meitou.Game.Settings.GamePages.<>c::<InterfaceRows>b__102_11",
+    "pos": 8,
+    "value": "mph",
+    "ru": "миль/ч"
+  },
+  {
+    "token": 100702017,
+    "name": "Meitou.Game.Settings.GamePages.<>c::<InterfaceRows>b__102_11",
+    "pos": 16,
+    "value": "km/h",
+    "ru": "км/ч"
+  },
+  {
+    "token": 100666952,
+    "name": "Meitou.Game.Ui.ExchangePanel::ShopRows",
+    "pos": 325,
+    "value": ": c.",
+    "ru": ": кр. "
+  },
+  {
+    "token": 100666955,
+    "name": "Meitou.Game.Ui.ExchangePanel::BarterTerms",
+    "pos": 224,
+    "value": ": c.",
+    "ru": ": кр. "
+  },
+  {
+    "token": 100671058,
+    "name": "Meitou.Game.Ui.Hud.MeitouDialogueWindow::DrawPlayerMeta",
+    "pos": 107,
+    "value": " c.",
+    "ru": " кр. "
+  },
+  {
+    "token": 100671514,
+    "name": "Meitou.Game.Ui.Hud.OverviewMarketTab::OrderTooltip",
+    "pos": 190,
+    "value": ": c.",
+    "ru": ": кр. "
+  },
+  {
+    "token": 100689892,
+    "name": "Meitou.Game.Host.SplashWindow::Run",
+    "pos": 26,
+    "value": "Mailart Rubberstamp",
+    "ru": "Segoe UI"
+  },
+  {
+    "token": 100690561,
+    "name": "Meitou.Game.Host.WarmProgress::Frame",
+    "pos": 101,
+    "value": "the view",
+    "ru": "сцена"
+  },
+  {
+    "token": 100690561,
+    "name": "Meitou.Game.Host.WarmProgress::Frame",
+    "pos": 126,
+    "value": "shaders",
+    "ru": "шейдеры"
+  },
+  {
+    "token": 100690565,
+    "name": "Meitou.Game.Host.WarmProgress::.cctor",
+    "pos": 8,
+    "value": "terrain",
+    "ru": "рельеф"
+  },
+  {
+    "token": 100690565,
+    "name": "Meitou.Game.Host.WarmProgress::.cctor",
+    "pos": 34,
+    "value": "buildings",
+    "ru": "здания"
+  },
+  {
+    "token": 100690565,
+    "name": "Meitou.Game.Host.WarmProgress::.cctor",
+    "pos": 60,
+    "value": "foliage",
+    "ru": "растительность"
+  },
+  {
+    "token": 100690565,
+    "name": "Meitou.Game.Host.WarmProgress::.cctor",
+    "pos": 86,
+    "value": "characters",
+    "ru": "персонажи"
+  },
+  {
+    "token": 100690565,
+    "name": "Meitou.Game.Host.WarmProgress::.cctor",
+    "pos": 112,
+    "value": "people",
+    "ru": "население"
+  }
+]

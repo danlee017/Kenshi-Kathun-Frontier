@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The headless world: the systems, navigation (Navigation/), saving and the tick clocks (Session/). It references no window, GPU,
+       audio or UI code, so it runs in tests, tools and a future server without the game (docs/engine.md). -->
+  <ItemGroup>
+    <Using Include="Meitou.Localisation" />
+    <Using Include="CoreMathSharp" />
+    <Using Include="Meitou.Data.SimRotation" Alias="SimRotation" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Meitou.Core\Meitou.Core.csproj" />
+    <ProjectReference Include="..\Meitou.Data\Meitou.Data.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The code-mod registry owns each character setup inside its existing handler fault boundary. -->
+    <InternalsVisibleTo Include="MeitouClient" />
+    <InternalsVisibleTo Include="Meitou.Tests" />
+    <InternalsVisibleTo Include="meitou-tools" />
+    <InternalsVisibleTo Include="meitou-benchmarks" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="BepuPhysics" Version="2.4.0" />
+    <PackageReference Include="DotRecast.Core" Version="2026.3.1" />
+    <PackageReference Include="DotRecast.Recast" Version="2026.3.1" />
+    <!-- The UDP replication transport (Replication/Transport/Udp*): reliable ordered channels over UDP; MIT, THIRD_PARTY_NOTICES.md. -->
+    <PackageReference Include="LiteNetLib" Version="2.1.5" />
+    <PackageReference Include="ZstdNet" Version="1.6.0" />
+  </ItemGroup>
+</Project>

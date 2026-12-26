@@ -1,0 +1,101 @@
+{
+  "package": "Kenshi Kathun Frontier RU2",
+  "revision": 2,
+  "locale": "ru_RU",
+  "format": "FCS 17 translation + interface localization data",
+  "testedClient": "Meitou 0.47.1",
+  "sourceClientSha256": "D61AC13AE3CCC588706EE7CBBDA22B9DC1F0BCCA9D5EA4BE5A2331F0B08B545F",
+  "loadAfter": "ru_RU.translation",
+  "requiredInputs": [
+    {
+      "file": "gamedata.base",
+      "sha256": "EA6130F4B0D973862D4DD84E26F1B2FC6202212C64A61F267FC6F151F07319D4"
+    },
+    {
+      "file": "Newwworld.mod",
+      "sha256": "34BF2754933BAC39870DCB09B826E1AE0AB896B23092C2FFB99918CFE4FFD211"
+    },
+    {
+      "file": "Dialogue.mod",
+      "sha256": "323E129649994C05E02CB93FA2E258BAF31EADA53487DB790767D1AC6EA20FA1"
+    },
+    {
+      "file": "rebirth.mod",
+      "sha256": "23B4A8CC214BADBB04C3E28C1A082F20E759C96510CC2A7FFD6FF2663E849689"
+    },
+    {
+      "file": "UnknownRegionsAdventures.mod",
+      "sha256": "B40A00F00F69D9A0A28CFF2DC30AD51EA5B052B70EF41DE9BC29B46932F624FC"
+    },
+    {
+      "file": "ComDroid.mod",
+      "sha256": "4793140527C821ECA3F77B883126DCAD7637D38D91E89582FB510EF4C264FAE1"
+    },
+    {
+      "file": "RecruitPrisonersSW.mod",
+      "sha256": "1A2FD72124101B3E7C699E665F23A6401DF6CEC35EA85C6C0A3C82C6173BF3BE"
+    },
+    {
+      "file": "LocalTurretNormal.mod",
+      "sha256": "F7812959AB6288AC97E76DDA8F6163C30E03CD91CE1E85F217623F8AE007BB39"
+    },
+    {
+      "file": "LocalMoves.mod",
+      "sha256": "F32CE497D3D5C71EAA4D6E7638E2C94C0B74755B023969A8CAAE1886CA18EC9D"
+    },
+    {
+      "file": "ru_RU.translation",
+      "sha256": "917C905FCB6ED2160AA686DD9B8CA194A8CE2DC9BA646BD92ACDD70B2B10DA84"
+    }
+  ],
+  "records": 8841,
+  "fields": 16177,
+  "lines": 9627,
+  "measure": "7684 fields in original personal translation, 15916 in Frontier RU1, 16177 here",
+  "files": {
+    "Kathun.ru_RU.translation": {
+      "bytes": 2365517,
+      "sha256": "A17A49DBCB98F1A262BD7C795A33CD56F3A34E90384F9361F04C2028447462E0"
+    },
+    "Names/display.json": {
+      "bytes": 57711,
+      "sha256": "1A9EA1A678DA819FC8FAF449DCF515F4EAE8D2507C77DAE8E6F1BAC3894CB1A3"
+    },
+    "Names/role_names.json": {
+      "bytes": 6647,
+      "sha256": "87C5EF4E038A0EBAEE79705CFCB2E0A5F7316F8F83F1AC8CF05083AF90FC749F"
+    },
+    "Interface/groups.json": {
+      "bytes": 42052,
+      "sha256": "7EA91E18DD118B9676BD5AC87C2C910A045092DCF4EFDE5FBC62152995DA82C7"
+    },
+    "Interface/messages.json": {
+      "bytes": 4010,
+      "sha256": "83866AC38F5C0DE695A4785B407ECC1869C9A40CAA5E116AAE095CCE45204141"
+    },
+    "Interface/client.json": {
+      "bytes": 33804,
+      "sha256": "92CF54E0DB95FD1EEC49267C71AE273E2E87D40FC61A5F03BF4C4D9CDC219013"
+    },
+    "Documents/Declaration.ru.txt": {
+      "bytes": 6911,
+      "sha256": "8227440C37BA6A9BC7F2DCC01ED82CDC1D1D2065E32CBDC83B94B4296AE61B2A"
+    },
+    "Interface/meitou.po": {
+      "bytes": 20367,
+      "sha256": "DE31049A735B12FBBC4FB21784F5A4FC6B58A1B8BF61ADDF4698E3CD5B2ACEA3"
+    },
+    "Interface/Skills.ru.po": {
+      "bytes": 11054,
+      "sha256": "6DB2809AC27EE3F05BC44D8E737CA2B9235DEF9C6F284146EA5749924AF4DFF4"
+    },
+    "Interface/notifications.json": {
+      "bytes": 3111,
+      "sha256": "1E6217C1B1B27D9DCD1A4FB2D72EDCA28C73A492D8BC27036C10D4FD6ED95A1C"
+    },
+    "README.md": {
+      "bytes": 3934,
+      "sha256": "1DB0E19F7649391F64D79E7F659A13372AD47085A8183C96E5FC60B1BCCC96C6"
+    }
+  }
+}

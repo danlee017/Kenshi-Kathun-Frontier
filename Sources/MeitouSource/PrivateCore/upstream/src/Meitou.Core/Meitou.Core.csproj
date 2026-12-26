@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- The launcher references this and is published Native AOT: trim/AOT analyzer warnings here are build errors. -->
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The C library's environment (Libc), which the FSR 4 library's variable goes through too. -->
+    <InternalsVisibleTo Include="MeitouClient" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Meitou's own texts per language (docs/formats/localisation.md), read by the game and the launcher. -->
+    <EmbeddedResource Include="Localisation/locale/*.po" LogicalName="Meitou.locale.%(Filename).po" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,204 @@
+msgid "Lockpicking has a -10 point skill penalty when trying to unlock your own cage."
+msgstr "При попытке открыть свою клетку действует штраф -10 к взлому."
+
+msgid "Getting beaten up improves your defensive combat skills pretty rapidly."
+msgstr "Чем чаще вас бьют, тем быстрее вы учитесь защищаться."
+
+msgid "Fighting stronger opponents will improve your combat skills significantly faster.  Fighting weaklings won't teach you much."
+msgstr "В бою с сильным противником навыки растут куда быстрее. У слабаков многому не научишься."
+
+msgid "Some technology can only be obtained by finding the blueprints.  Some of these can be found in shops, while others are looted from tough enemies."
+msgstr "Для некоторых технологий нужны чертежи. Одни продаются в лавках, другие придётся отобрать у сильных врагов."
+
+msgid "If your whole squad is taken down, any survivors will play dead until the enemy is out of range.  You can force them to get up anyway by giving them an order, which will also improve their Toughness stat."
+msgstr "Если весь отряд повержен, уцелевшие притворятся мёртвыми, пока враг не отойдёт. Отдайте приказ, чтобы поднять их раньше. Так вы повысите их крепость."
+
+msgid "Too many corpses left lying around will attract predators."
+msgstr "Скопление трупов привлекает хищников."
+
+msgid "If you are in disguise, you are more likely to be discovered by someone else of that same faction."
+msgstr "В чужой форме вас легче всего разоблачат те, кто сам её носит."
+
+msgid "Slave shackles can be removed by picking the lock, or finding a saw"
+msgstr "Замок рабских кандалов можно взломать, а сами кандалы — распилить."
+
+msgid "Escaped slaves should avoid most other towns and factions until the heat dies down."
+msgstr "Пока шум не утихнет, беглым рабам лучше избегать большинства городов и фракций."
+
+msgid "Getting defeated in battle isn't always the end.  There's a chance someone in your squad will recover in time to save the others."
+msgstr "Проигранный бой — ещё не конец. Кто-нибудь из отряда может вовремя прийти в себя и спасти остальных."
+
+msgid "You can set a character to BLOCK only, in this mode he won't attempt to make any attacks, but will gain +20 to his melee defence skill.  It's a good way to buy time when you are outmatched."
+msgstr "В режиме «Блок» персонаж не атакует, зато получает +20 к защите в ближнем бою. Так можно выиграть время, если враг сильнее."
+
+msgid "Pressing the MEDIC button will order the selected characters to automatically heal all of their squad. If you shift-click the button he will be assigned to a permanent medic role."
+msgstr "Нажмите «Медик», и выбранные бойцы окажут помощь всему отряду. Нажмите с зажатой SHIFT, чтобы сделать это постоянной задачей."
+
+msgid "If a slaver strips all your gear he will probably put it all in storage somewhere. Maybe you can get it back."
+msgstr "Работорговец наверняка спрятал отнятые у вас вещи на складе. Возможно, удастся их вернуть."
+
+msgid "If a slaver shaves your hair off you can get it restored by visiting a plastic surgeon.  These guys can usually be found hanging around in bars."
+msgstr "Работорговец обрил вас наголо? Вернуть причёску поможет пластический хирург. Ищите его в барах."
+
+msgid "Turrets get range, accuracy and damage bonuses based on their height above the target.  Build them on top of hills and walls."
+msgstr "Чем выше турель над целью, тем дальше и точнее она стреляет и тем больше наносит урона. Ставьте турели на холмах и стенах."
+
+msgid "If a character has a bounty on his head you can turn him in at a police station for a reward."
+msgstr "За голову беглеца назначена награда? Сдайте его в полицию и получите деньги."
+
+msgid "A heavy inventory will slow you down, but is a good way to train your strength."
+msgstr "Тяжёлый груз замедляет вас, зато помогает нарастить силу."
+
+msgid "You can construct buildings via the Build button, which is in the upper right of the GUI. Your character will need building materials in his inventory to complete the construction."
+msgstr "Чтобы начать стройку, нажмите «Строить» вверху справа. Для завершения работ у строителя в инвентаре должны быть стройматериалы."
+
+msgid "You can purchase empty or destroyed buildings in towns.  Click on the door of the building and a BUY button will appear in the bottom left of the screen if it is for sale."
+msgstr "В городе можно купить пустой или разрушенный дом. Нажмите на дверь. Если дом продаётся, внизу слева появится кнопка «Купить»."
+
+msgid "Backpacks are a good way to carry more stuff, but the larger ones will hinder you in combat."
+msgstr "В рюкзаке можно унести больше вещей, но большие рюкзаки мешают в бою."
+
+msgid "Stealing, picking locks, looting bodies in town, these are all crimes that will get a bounty put on your head if you are spotted."
+msgstr "Если в городе вас заметят за кражей, взломом замка или обыском тела, за вашу голову назначат награду."
+
+msgid "If your character has a bounty on his head then he should avoid going to towns with a police presence. It takes time for someone to recognise you though, so if you have to go in- avoid attention and get out fast."
+msgstr "Вас разыскивают? Избегайте городов с полицией. Если зайти всё же нужно, не привлекайте внимания и уходите, пока вас не узнали."
+
+msgid "The bigger your bounty, the more people are going to recognise you. Police and bounty hunters are the sharpest spotters, while civilians will only recognise the most infamous of criminals"
+msgstr "Чем выше награда за вашу голову, тем больше людей узнают вас в лицо. Зорче всех полиция и охотники за головами. Горожане узнают лишь отъявленных преступников."
+
+msgid "If someone has a bounty on their head you can freely attack them without any trouble from the police"
+msgstr "Если за чью-то голову назначена награда, на этого человека можно напасть. Полиция не вмешается."
+
+msgid "Your chance of successfully stealing from a shop container is based on your Thievery skill, but also the distance of the shopkeeper."
+msgstr "Успех кражи из хранилища в лавке зависит от навыка воровства и расстояния до торговца."
+
+msgid "When sneaking, the distance at which people can hear you depends on your skill.  Characters are more sensitive to sound when sleeping."
+msgstr "Чем лучше вы крадётесь, тем ближе можно подойти, прежде чем вас услышат. Во сне люди чутче реагируют на звуки."
+
+msgid "Be careful about selling stolen or looted items. Shopkeepers won't care if you sell them loot from their enemies, but don't try to sell them back their own items."
+msgstr "Осторожнее со сбытом краденого и трофеев. Торговец охотно купит вещи своих врагов, но не пытайтесь продать ему его же товар."
+
+msgid "If you loot a major faction then wear their uniform it can make a good disguise, but don't be surprised if one of them notices and gets mad."
+msgstr "Форма крупной фракции — хорошая маскировка. Но если вас разоблачит кто-то из её бойцов, он вряд ли обрадуется."
+
+msgid "Hold SHIFT when you right-click a move order while a character is in combat mode and he will maneuver carefully to that position while still fighting and protecting himself."
+msgstr "В бою зажмите SHIFT и щёлкните правой кнопкой по месту назначения. Боец осторожно двинется туда, продолжая атаковать и защищаться."
+
+msgid "If you set up base too near to other outposts, cannibal villages or bandit camps, be prepared for the consequences."
+msgstr "Решили строить базу у чужого аванпоста, деревни людоедов или лагеря бандитов? Будьте готовы к последствиям."
+
+msgid "Be wary of whose territory you are building in.  It will draw their attention."
+msgstr "Узнайте, на чьей земле строите. Стройка привлечёт внимание хозяев."
+
+msgid "Mounted T-21 turrets can be built anywhere out in the wilds."
+msgstr "Стационарные турели T-21 можно ставить где угодно в глуши."
+
+msgid "It's generally a bad idea for aliens to venture into Empire territory.  Learn the ways of the world if you want to survive."
+msgstr "Инопланетянам лучше не соваться на территорию Империи. Хотите выжить — изучайте местные порядки."
+
+msgid "You need to eat to survive.  Your character simply needs food in his inventory in order to stay fed.  Food in a backpack will be shared among the squad members."
+msgstr "Без еды не выжить. Держите припасы в инвентаре, и персонаж сам поест. Едой из рюкзака он поделится со всем отрядом."
+
+msgid "Slaves are kept fed up to a bare minimum, enough to keep them working, but low enough to stop them escaping."
+msgstr "Рабов кормят впроголодь, чтобы сил хватало на работу, но не на побег."
+
+msgid "If you hold down SHIFT when clicking to give an order, the character will consider it a permanent job."
+msgstr "Отдайте приказ с зажатой SHIFT, чтобы назначить постоянную задачу."
+
+msgid "You can shift-click when looting an animal to set a permanent job. The character's job will be to gather skins and meat from the surrounding area."
+msgstr "При обыске туши зажмите SHIFT и щёлкните по ней. Персонаж будет постоянно собирать мясо и шкуры в округе."
+
+msgid "If a character keeps food in his backpack then it will be automatically shared with the rest of the squad."
+msgstr "Едой из рюкзака персонаж автоматически делится со всем отрядом."
+
+msgid "Town guards will investigate buildings with their doors left open at night."
+msgstr "Ночью стражники проверяют дома с открытыми дверями."
+
+msgid "Go to bars to find new characters to recruit, you can also find bodyguards to hire and other interesting individuals"
+msgstr "Загляните в бар. Там можно пополнить отряд, нанять телохранителей и встретить интересных людей."
+
+msgid "If you use large weapons indoors you will suffer a skill penalty.  Characters will automatically switch to their secondary weapon if they need to."
+msgstr "В помещении крупное оружие даёт штраф к навыку. При необходимости бойцы сами сменят его на запасное."
+
+msgid "Heavy weapons require two hands to fight with.  If a character has one arm disabled he will switch to using his secondary weapon if he has one."
+msgstr "Для тяжёлого оружия нужны обе руки. Если одна рука не действует, боец по возможности перейдёт на запасное оружие."
+
+msgid "The Martial Arts skill unlocks better attacks as you progress"
+msgstr "Осваивая боевые искусства, вы учитесь более мощным приёмам."
+
+msgid "Striking metal surfaces with your bare hands (armour, robots, swords etc) causes damage to your hands (unless you are a Droid).  A martial artist can condition themselves to the point that it's no longer a problem."
+msgstr "Удары голыми руками по металлу (броне, дроидам, мечам) травмируют кисти (если вы не дроид). Мастера боевых искусств могут так закалить руки, что это перестанет им мешать."
+
+msgid "Your Martial art skill is reduced when you are encumbered, but fighting like this increases your strength."
+msgstr "Перегруз снижает навык боевых искусств, зато бой с тяжёлой ношей развивает силу."
+
+msgid "Martial artists have been known to wear heavy gear in order to intentionally make battles harder for themselves."
+msgstr "Мастера боевых искусств порой надевают тяжёлое снаряжение, чтобы намеренно усложнить себе бой."
+
+msgid "Martial arts are about pitching the body against the enemy.  Unarmed damage is based on strength and toughness."
+msgstr "В боевых искусствах ваше тело — оружие. Урон без оружия зависит от силы и крепости."
+
+msgid "If you close the door of a building then it's harder for anyone to hear what's going on inside."
+msgstr "За закрытой дверью труднее расслышать, что происходит внутри дома."
+
+msgid "Dust storms limit visibility and hearing range and are a great time for stealthy activities."
+msgstr "В пыльную бурю хуже видно и слышно. Самое время действовать скрытно."
+
+msgid "Heavy rain provides a small penalty to visibility and hearing range, so is better for sneaking around."
+msgstr "Ливень немного ухудшает видимость и заглушает звуки. Под его шум легче подкрасться."
+
+msgid "Certain gear can protect you from the weather.  Goggles and masks are good in dust storms, other gear can protect you from gas, heat or acid."
+msgstr "От непогоды спасает снаряжение. В пыльную бурю помогут очки и маски. Есть и защита от газа, жары и кислоты."
+
+msgid "Working in the dark is less efficient. Build some lights in your base."
+msgstr "В темноте работа идёт медленнее. Осветите базу."
+
+msgid "If you want to go exploring, it's safe to leave your base unattended and come back to it later."
+msgstr "Можно спокойно оставить базу без присмотра, отправиться в поход и вернуться позже."
+
+msgid "You can click and drag the jobs in your job list to change the order of priority."
+msgstr "Перетаскивайте задачи в списке, чтобы изменить их приоритет."
+
+msgid "If you don't have a backpack, you can feed your animals by dropping some food on the floor nearby."
+msgstr "Нет рюкзака? Чтобы накормить животных, бросьте еду на землю рядом с ними."
+
+msgid "Droids accumulate permanent damage over time, which lowers their max HP.  This can be repaired at a Repair Bed."
+msgstr "Износ снижает максимальное здоровье дроидов. Устранить его можно на ремонтной кровати."
+
+msgid "If a limb is hit with a sharp weapon and it has less than -100 health then it will be severed.  This is a permanent loss, you will have to find a cybernetic replacement."
+msgstr "Удар острым оружием отсечёт конечность, если её здоровье ниже -100. Обратно она не отрастёт. Придётся искать кибернетический протез."
+
+msgid "You can build a tent out of fabrics to protect yourself from acid rain out in the wilds"
+msgstr "Из ткани можно соорудить палатку и укрыться от кислотного дождя вдали от городов."
+
+msgid "The Hivers make cheap prosthetic limbs, in case you find yourself desperate"
+msgstr "На крайний случай у Роя есть дешёвые протезы."
+
+msgid "Amputated limbs are a favorite treat for Bonedogs.  Younger dogs get overexcited and will run off with their prize."
+msgstr "Отсечённые конечности — любимое лакомство костепсов. Щенки так радуются добыче, что убегают вместе с ней."
+
+msgid "You can build a Furnace to dispose of severed limbs you have lying around your base.  Set a character to work at the furnace and they will clean the place up for you.  Or you could just keep dogs."
+msgstr "Чтобы избавиться от разбросанных по базе конечностей, постройте печь и назначьте к ней работника. Он сам всё уберёт. А можно просто завести собак."
+
+msgid "If you are standing in the darkness, any NPCs standing in a lit area won't be able to see you.  If it's the other way around however, you can be seen from a mile away.  Beware enemies who are also lurking in the darkness."
+msgstr "Из освещённого места вас не увидят в темноте. А вот если вы на свету, из темноты вас видно за версту. Остерегайтесь врагов, которые тоже прячутся во мраке."
+
+msgid "Joining a faction and fighting in the Galactic Civil War is risky if you're undergeared and underleveled. Be prepared."
+msgstr "Прежде чем выбрать сторону в Галактической гражданской войне, подготовьтесь. Без навыков и снаряжения вы рискуете."
+
+msgid "Crystal caves may contain rare treasure..."
+msgstr "В пещерах кристаллов ищите редкие клады..."
+
+msgid "Adjust character texture quality."
+msgstr "Выберите качество текстур персонажей."
+
+msgid "Adjust terrain texture quality."
+msgstr "Выберите качество текстур ландшафта."
+
+msgid "Adjust object & foliage texture quality."
+msgstr "Выберите качество текстур объектов и растительности."
+
+msgid "Anti-aliasing/upscaling"
+msgstr "Сглаживание и масштабирование"
+

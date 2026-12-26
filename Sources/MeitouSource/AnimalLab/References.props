@@ -1,0 +1,11 @@
+<Project><ItemGroup>
+  <Reference Include="Meitou.Core" HintPath="$(MSBuildThisFileDirectory)../Workspace/Meitou/Meitou-0.47.1-win-x64/Meitou.Core.dll" Private="$(CopyLabReferences)"/>
+  <Reference Include="Meitou.Data" HintPath="$(MSBuildThisFileDirectory)../Workspace/Meitou/Meitou-0.47.1-win-x64/Meitou.Data.dll" Private="$(CopyLabReferences)"/>
+  <Reference Include="CoreMathSharp" HintPath="$(MSBuildThisFileDirectory)../Workspace/Meitou/Meitou-0.47.1-win-x64/CoreMathSharp.dll" Private="$(CopyLabReferences)"/>
+  <Reference Include="BepuPhysics" HintPath="$(MSBuildThisFileDirectory)../Workspace/Meitou/Meitou-0.47.1-win-x64/BepuPhysics.dll" Private="$(CopyLabReferences)"/>
+  <Reference Include="BepuUtilities" HintPath="$(MSBuildThisFileDirectory)../Workspace/Meitou/Meitou-0.47.1-win-x64/BepuUtilities.dll" Private="$(CopyLabReferences)"/>
+  <Reference Include="DotRecast.Core" HintPath="$(MSBuildThisFileDirectory)../Workspace/Meitou/Meitou-0.47.1-win-x64/DotRecast.Core.dll" Private="$(CopyLabReferences)"/>
+  <Reference Include="DotRecast.Recast" HintPath="$(MSBuildThisFileDirectory)../Workspace/Meitou/Meitou-0.47.1-win-x64/DotRecast.Recast.dll" Private="$(CopyLabReferences)"/>
+  <Reference Include="LiteNetLib" HintPath="$(MSBuildThisFileDirectory)../Workspace/Meitou/Meitou-0.47.1-win-x64/LiteNetLib.dll" Private="$(CopyLabReferences)"/>
+  <Reference Include="ZstdNet" HintPath="$(MSBuildThisFileDirectory)../Workspace/Meitou/Meitou-0.47.1-win-x64/ZstdNet.dll" Private="$(CopyLabReferences)"/>
+</ItemGroup></Project>

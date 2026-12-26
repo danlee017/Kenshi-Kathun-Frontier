@@ -1,0 +1,73 @@
+namespace Meitou.Simulation.Population;
+
+/// <summary>
+/// The population's faction information for the UI: the upcoming events of the factions' campaigns.
+/// </summary>
+public sealed partial class PopulationSystem
+{
+    /// <summary>
+    /// Upcoming Events (<c>FUN_1407f2ef0</c> per faction's <c>FactionWarMgr</c>, <c>FUN_1407ac9c0</c>): for a faction with running or queued
+    /// campaigns a "-{name}-" heading; per running campaign against the player's faction that is not ending, its name, "Target:" with the target's
+    /// faction and name (??? when gone) and a spacer; per queued one (no player filter) its display name and the time until it starts. Both name a
+    /// campaign by its <c>display name</c> (the running one by CampaignInstance slot 8, <c>FUN_1409d4af0</c>), not its record name.
+    /// </summary>
+    public List<FactionInfoLine> UpcomingEvents(World world, Func<int, string?> factionName) =>
+        UpcomingEvents(world, factionName, _data.PlayerFactionOf(world));
+
+    /// <summary>
+    /// <see cref="UpcomingEvents(World, Func{int, string?})"/> for the human faction <paramref name="player"/> (the player's faction of the seat that
+    /// opens the panel); negative: none, so no running campaign is listed. In a world of several human factions (clans) a queued campaign aimed at
+    /// another of them is left out, and a faction with nothing listed has no heading (engine rule: the original has one player, so all of its
+    /// campaigns against a human aim at that player).
+    /// </summary>
+    public List<FactionInfoLine> UpcomingEvents(World world, Func<int, string?> factionName, int player)
+    {
+        var lines = new List<FactionInfoLine>();
+        bool clans = world.Players.Factions.Count > 1;
+        foreach (var war in Wars)
+        {
+            if (war.Actives.Count == 0 && war.Requests.Count == 0) continue;
+
+            int heading = lines.Count;
+            lines.Add(new(FactionInfoKind.Heading, "-" + (factionName(war.Faction) ?? "") + "-"));
+            AddRunningEvents(world, factionName, player, war, lines);
+            AddQueuedEvents(world, player, clans, war, lines);
+
+            if (clans && lines.Count == heading + 1) lines.RemoveAt(heading);
+        }
+
+        return lines;
+    }
+
+    /// <summary>
+    /// The running campaigns of <paramref name="war"/> against <paramref name="player"/> that are not ending: name, target and a spacer each.
+    /// </summary>
+    void AddRunningEvents(World world, Func<int, string?> factionName, int player, WarManager war, List<FactionInfoLine> lines)
+    {
+        foreach (var inst in war.Actives)
+        {
+            // Phase 2 is Meitou's ending phase (the original's RETREATING and VICTORY are left out).
+            if (inst.Phase == 2 || player < 0 || inst.Enemy != player) continue;
+
+            lines.Add(new(FactionInfoKind.Name, CampaignOf(inst.CampaignId) is { } running ? Shown(running) : inst.CampaignId));
+            string where = Exists(world, inst.Target) ? ShownNameOf(world, inst.Target) : "???";
+            lines.Add(new(FactionInfoKind.Detail, "Target:", (factionName(inst.Enemy) ?? "") + "- " + where));
+            lines.Add(new(FactionInfoKind.Spacer, ""));
+        }
+    }
+
+    /// <summary>
+    /// The queued campaigns of <paramref name="war"/> with the time until each starts; with <paramref name="clans"/> not those aimed at a human
+    /// faction other than <paramref name="player"/>.
+    /// </summary>
+    void AddQueuedEvents(World world, int player, bool clans, WarManager war, List<FactionInfoLine> lines)
+    {
+        foreach (var request in war.Requests)
+        {
+            if (clans && request.Enemy != player && _data.IsPlayerFaction(world, request.Enemy)) continue;
+
+            string name = CampaignOf(request.CampaignId) is { } queued ? Shown(queued) : request.CampaignId;
+            lines.Add(new(FactionInfoKind.Queued, name, "", request.Due - world.GameHours));
+        }
+    }
+}

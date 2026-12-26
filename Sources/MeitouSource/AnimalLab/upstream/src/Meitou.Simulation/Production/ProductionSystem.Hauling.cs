@@ -1,0 +1,833 @@
+using System.Numerics;
+using Meitou.Data.Gameplay.Ai;
+using Meitou.Simulation.Construction;
+using Meitou.Simulation.Items;
+using Meitou.Simulation.Towns;
+
+namespace Meitou.Simulation.Production;
+
+/// <summary>
+/// Hauling (docs/simulation.md "Production"; the original's Task_EmptyMachine / Task_FillMachine in docs/game/buildings-production.md "Hauling"):
+/// with Settings.AutoHaul an operator at its machine fills empty inputs with what it carries, takes a full output, carries the output to the nearest
+/// storage or machine that takes it (StorageFor) and fetches an empty input's item from the nearest storage or producer output holding it
+/// (NearestSource); a "Hauling to" job's hauler also tops up an input with room. The trip is CharacterCold.HaulSite / HaulFetch; Schedule walks
+/// there, and the operator walks back to its machine once the items have moved.
+/// </summary>
+public sealed partial class ProductionSystem
+{
+    /// <summary>
+    /// The storage or machine with inputs a hauling operator takes its output to (or, fetching, the storage, producer or bench); one that is gone
+    /// ends the trip.
+    /// </summary>
+    (BuildSite Site, Machine Machine)? Hauling(World world, CharacterCold cold)
+    {
+        if (cold.HaulSite is not { } id) return null;
+        if (Site(world, id) is { Complete: true, Hibernated: false } site && world.Machines.Find(id) is { } m
+            && (m.Storage is not null || (cold.HaulFetch is not null ? m.Output is not null || m.Craft is not null : m.Inputs.Length > 0)))
+            return (site, m);
+
+        cold.HaulSite = null;
+        cold.HaulFetch = null;
+        return null;
+    }
+
+    /// <summary>
+    /// What an operator standing at <paramref name="at"/> by its machine does before working; true when it set off for a storage or a machine that
+    /// takes its output. <paramref name="autoHaul"/> (row 152, whose plan is 93 at a storage, docs/game/ai-tasks.md "Finished tests") takes an output
+    /// that holds any, not only a full one, takes any carried output there and fetches no input (its 124 companion's work).
+    /// <paramref name="fillOnly"/> (a "Hauling to" hauler at a machine it fills, <see cref="FillsInputs"/>) takes none of the machine's output.
+    /// </summary>
+    bool StartHaul(World world, CharacterCold cold, Vector3 at, BuildSite site, Machine m, bool autoHaul = false, bool fillOnly = false)
+    {
+        if (cold.Inventory is not { } inv) return false;
+
+        // A bench's leftover ingredients in a drawn section are taken before it is filled (row 87 needs !169, which row 92 gives).
+        bool changed = Array.Exists(m.Inputs, i => i.Invalid) && TakeRidOf(world, cold, inv, at, m);
+        changed |= PutCarried(inv, m);
+
+        // When the worker already carries output that a storage or machine takes (152, or a full machine/bench), deliver what is already carried
+        // before taking more from the machine: otherwise, delivering to a machine with less room than TakeCount takes more on every trip until the
+        // worker's inventory fills (#1812). A non-full manual machine still skips stray carried output (#388).
+        var reach = RunningJobReach(cold);
+        bool full = m.Output is { Full: true } || m.Craft is { } c && CraftFull(c);
+        if ((full || autoHaul) && OutputStorage(world, site, m, cold, at, reach) is { } carriedInto)
+        {
+            if (changed) world.Machines.Touch();
+            return Go(cold, carriedInto, null);
+        }
+
+        // Read before the take, which can empty a bench's output; the trip is for this item, not for another craft the worker carries (#3291).
+        string? made = m.Output?.Recipe.Item ?? (m.Craft is { Done: [var first, ..] } ? first.Record : null);
+        bool took = !fillOnly && TakeFullOutput(world, cold, inv, at, site, m, autoHaul, reach);
+        took |= !fillOnly && TakeFullBench(world, cold, inv, at, site, m, reach);
+        changed |= took;
+        if (changed) world.Machines.Touch();
+
+        // The carried output goes to the storage once a full output was taken: if nothing was taken and full/autoHaul held, OutputStorage already
+        // returned null above; a non-full manual machine skips stray carried output (#388).
+        bool unload = took || full || autoHaul;
+        if (took && OutputStorage(world, site, m, cold, at, reach, made) is { } into) return Go(cold, into, null);
+
+        if (autoHaul || m.Craft is { Queue.Count: 0 }) return false;
+
+        return FetchInput(world, cold, inv, at, site, m, unload, reach);
+    }
+
+    /// <summary>
+    /// An operator's take of its machine's output (row 92): a full one (with <paramref name="autoHaul"/> any) only when some storage or machine
+    /// takes it, and only as much as that target wants (<see cref="TakeCount"/>); without one the machine stays full, unless the operator carries
+    /// it (<see cref="CarriesUnstored"/>: all of it that fits, and it works on). Whoever owns the machine, the take is no theft and marks
+    /// nothing (<b>Verified</b>, <c>FUN_14033cd10</c>: <c>FUN_14074ab30</c> takes a unit out, <c>FUN_1405cb400</c> puts it into the character; only
+    /// the inventory window's moves ask <c>isStealing</c>). True when any moved.
+    /// </summary>
+    bool TakeFullOutput(World world, CharacterCold cold, Inventory inv, Vector3 at, BuildSite site, Machine m, bool autoHaul,
+        Player.HaulReach? reach = null)
+    {
+        if (m.Output is not { Count: > 0 } output || !(output.Full || autoHaul)) return false;
+        if (_items.Create(output.Recipe.Item, 1) is not { } unit) return false;
+
+        int before = output.Count;
+        var target = StorageFor(world, site, unit, cold, at, reach);
+        if (target is not null) TakeOutput(m, unit.Record, TakeCount(world, cold, at, m, unit, target, before), inv);
+        else if (!autoHaul && CarriesUnstored(world, cold, unit, m)) TakeOutput(m, unit.Record, before, inv);
+
+        return output.Count != before;
+    }
+
+    /// <summary>
+    /// An operator's take at a bench full on its first craft: with a storage that takes the first finished item (#762) that item up to the target's
+    /// count (<see cref="TakeCount"/>), and the leftovers of its unused sections with it (<see cref="TakeRidOf"/>); with none it keeps what it takes
+    /// (<see cref="TakeToPack"/>). True when anything moved.
+    /// </summary>
+    bool TakeFullBench(World world, CharacterCold cold, Inventory inv, Vector3 at, BuildSite site, Machine m, Player.HaulReach? reach = null)
+    {
+        if (m.Craft is not { Done: [var done, ..] } craft || !CraftFull(craft)) return false;
+        if (StorageFor(world, site, done, cold, at, reach) is not { } target) return TakeToPack(world, cold, inv, at, m, craft);
+
+        int count = TakeCount(world, cold, at, m, done, target, DoneCount(craft, done.Record));
+        if (TakeListed(world, inv, m, null, done.Record, count) == 0) return false;
+
+        TakeRidOf(world, cold, inv, at, m);
+        return true;
+    }
+
+    /// <summary>
+    /// Row 92 at a full bench whose finished item no storage takes (<c>Task_EmptyMachine</c>, <c>FUN_14033cd10</c>, <b>Verified</b>: a bench alone,
+    /// class 6, gives a unit nobody wants): the operator takes one after another into its own inventory (<see cref="TakeWanted"/>) until the bench
+    /// has room, and works on. True when anything moved, a leftover included.
+    /// </summary>
+    bool TakeToPack(World world, CharacterCold cold, Inventory inv, Vector3 at, Machine m, CraftState craft)
+    {
+        bool took = false;
+        while (CraftFull(craft) && FitsPack(craft, inv) && TakeWanted(world, cold, inv, at, m, RidOf(m)) > 0) took = true;
+
+        return took;
+    }
+
+    /// <summary>
+    /// Whether row 92 can run at a full bench with no storage (<b>Verified</b>): its desire (<c>FUN_1405a6860</c>, 0.1 at a bench no storage serves,
+    /// where any other machine's is 0) needs room for the first finished item, and its state 82 (<c>FUN_14059bd80</c>) room for the item the bench
+    /// makes now (slot <c>0x550</c> <c>FUN_1402b5610</c>).
+    /// </summary>
+    bool FitsPack(CraftState craft, Inventory inv) =>
+        craft is { Done: [var done, ..], Queue: [var job, ..] } && inv.HasRoomFor(done)
+            && (job.Option.Item == done.Record || CanFit(inv, job.Option.Item));
+
+    /// <summary>
+    /// The fill finder's walk (<see cref="Machine.FillOrder"/>): the first input in list order with a source decides, of the empty ones or, for a
+    /// "Hauling to" hauler (<see cref="HaulsTo"/>) at a machine with none empty, of those with room. An operator fetches only for an empty one
+    /// (engine choice: the original's operate job fetches nothing). Without room for a unit of it, carried output goes to a storage first (unless
+    /// <paramref name="unloaded"/>: <see cref="StartHaul"/> tried that) so the fetch picks something up instead of looping empty-handed. True when
+    /// the character set off.
+    /// </summary>
+    bool FetchInput(World world, CharacterCold cold, Inventory inv, Vector3 at, BuildSite site, Machine m, bool unloaded,
+        Player.HaulReach? reach = null)
+    {
+        bool unstocked = !HaulsTo(cold) || m.HasUnstockedInput;
+        foreach (var input in m.Inputs)
+        {
+            if (!Refills(input, unstocked) || NearestSource(world, site, input.Item, cold, reach) is not { } from) continue;
+            if (CanFit(inv, input.Item)) return Go(cold, from, input.Item);
+            if (unloaded) continue;
+
+            unloaded = true;
+            if (OutputStorage(world, site, m, cold, at, reach) is { } into) return Go(cold, into, null);
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Whether a fetch for <paramref name="input"/> is one of the fill finder's (<see cref="Machine.InFillOrder"/>) that the fill then puts in
+    /// (<see cref="PutCarried"/>): an input that draws its item and, when not <paramref name="unstocked"/>, has room beside its leftovers.
+    /// </summary>
+    static bool Refills(InputSlot input, bool unstocked) =>
+        input.Rate > 0 && Machine.InFillOrder(input, unstocked) && (unstocked || input.FillRoom > 0);
+
+    /// <summary>
+    /// Whether one unit of <paramref name="record"/> fits in <paramref name="inv"/> (main grid or worn backpack, state 82).
+    /// </summary>
+    bool CanFit(Inventory inv, string record) => _items.Create(record, 1) is { } unit && inv.HasRoomFor(unit);
+
+    /// <summary>
+    /// A storage or machine that takes something <paramref name="cold"/> carries of what <paramref name="m"/> makes: with <paramref name="taken"/>
+    /// that item, which it has just taken out of the machine; else the machine's current output (<see cref="IsOutput"/>), else a material
+    /// (<see cref="IsDitchable"/>) the machine can make. The original's finder looks for a storage for these with the machine as its target
+    /// (<c>FUN_1405a59a0</c>, <b>Verified</b>), and for the bench's leftovers and materials the machine does not make, left out here (engine
+    /// choice); a repair kit or a weapon the player gave the operator starts no trip while the bench makes something else (#3291). Null when nothing
+    /// of it fits any target.
+    /// </summary>
+    string? OutputStorage(World world, BuildSite site, Machine m, CharacterCold cold, Vector3? at = null, Player.HaulReach? reach = null,
+        string? taken = null)
+    {
+        if (cold.Inventory is not { } inv) return null;
+
+        // One walk, as an operator at a full bench asks this on every step it stands there; the output wins wherever it lies in the inventory.
+        string? material = null;
+        bool fed = false;
+        foreach (var item in inv.Searched(carriedBags: false))
+        {
+            bool ditched = taken is null && material is null && IsDitchable(item, ref fed);
+            if (IsLoose(item) && (taken is null ? IsOutput(m, item.Record) : item.Record == taken))
+            {
+                if (StorageFor(world, site, item, cold, at, reach) is { } into) return into;
+            }
+            else if (ditched && IsCarriedMade(item, m)) material = StorageFor(world, site, item, cold, at, reach);
+        }
+
+        return material;
+    }
+
+    /// <summary>
+    /// Puts the carried items the machine's inputs take into them, up to each input's room; with <paramref name="madeBy"/> only what that machine
+    /// makes (a haul trip's delivery). True when something moved.
+    /// </summary>
+    static bool PutCarried(Inventory inv, Machine m, Machine? madeBy = null)
+    {
+        bool changed = false;
+        foreach (var input in m.Inputs)
+        {
+            int room = input.FillRoom;
+            if (room <= 0 || madeBy is not null && !Makes(madeBy, input.Item)) continue;
+            foreach (var item in Carried(inv, input.Item).ToList())
+            {
+                int n = Math.Min(room, item.Quantity);
+                input.Count += n;
+                room -= n;
+                item.Quantity -= n;
+                if (item.Quantity == 0) inv.Remove(item);
+                changed = true;
+                if (room == 0) break;
+            }
+        }
+
+        return changed;
+    }
+
+    /// <summary>
+    /// Row 152's desire x finder (<c>FUN_14060fd80</c>, <b>Verified</b>): AI slot 21's desire (<see cref="Ai.RowDesires"/>; 1 in a world without the AI
+    /// system), when above 0, times <see cref="AutoHaulFinder"/>. The order step pops a 152 order and the job pass skips a 152 job at 0 or less
+    /// (docs/game/ai-tasks.md "Finished tests", "Perma-jobs").
+    /// </summary>
+    internal float AutoHaulScore(World world, int slot, CharacterCold cold, string site, Player.HaulReach? reach = null)
+    {
+        float desire = world.SystemOf<Ai.AiSystem>() is { } ai ? ai.Rows.ForSite(world, slot, TaskType.OperateAutomaticMachinery, site) : 1;
+
+        return desire > 0 ? desire * AutoHaulFinder(world, cold, site, reach) : desire;
+    }
+
+    /// <summary>
+    /// Row 152's finder (the ditch finder <c>FUN_1405a59a0</c> through the stub <c>FUN_1405a70a0</c>, <b>Verified</b>), which weighs the 152 order's
+    /// desire: 1 when a storage or machine of the character's takes the machine's output item (<see cref="StorageFor"/>) and the output holds some or
+    /// the character carries some; else 0, so always 0 at a machine with no output (a fuel generator) (docs/game/ai-tasks.md "Finished tests").
+    /// Narrower than the original's, which also counts the carried materials (<see cref="IsDitchable"/>).
+    /// </summary>
+    internal float AutoHaulFinder(World world, CharacterCold cold, string siteId, Player.HaulReach? reach = null)
+    {
+        if (Site(world, siteId) is not { Complete: true } site || world.Machines.Find(siteId) is not { Output: { } output } m) return 0;
+        if (output.Count == 0 && !CarriesOutputOf(cold, m)) return 0;
+        if (_items.Create(output.Recipe.Item, 1) is not { } one) return 0;
+
+        return StorageFor(world, site, one, cold, reach: reach) is not null ? 1 : 0;
+    }
+
+    /// <summary>
+    /// Starts a haul trip to <paramref name="storage"/>, fetching <paramref name="fetch"/> (null: delivering); always true.
+    /// </summary>
+    static bool Go(CharacterCold cold, string storage, string? fetch)
+    {
+        cold.HaulSite = storage;
+        cold.HaulFetch = fetch;
+        return true;
+    }
+
+    /// <summary>
+    /// At the storage, where the character stands at <paramref name="at"/>: puts the carried output in (a machine target: into its inputs,
+    /// <see cref="PutCarried"/>), or fetches (a "Hauling to" hauler, <see cref="HaulsTo"/>, and any at an automatic machine as an NPC worker's fetch
+    /// does, <see cref="FetchTownWants"/>; an operator what it went for, <see cref="FetchAt"/>); then the trip ends.
+    /// </summary>
+    void HaulAt(World world, CharacterCold cold, Vector3 at, Machine machine, Machine store)
+    {
+        var inv = cold.Inventory;
+        if (inv is not null && cold.HaulFetch is { } want)
+        {
+            if (machine.Data.IsAutomatic || HaulsTo(cold)) FetchTownWants(world, cold, at, machine, store, want, inv);
+            else FetchAt(world, machine, store, want, inv);
+        }
+        else if (inv is not null && store.Storage is null) PutCarried(inv, store, machine);
+        else if (inv is not null && store.Storage is { } into)
+        {
+            foreach (var item in CarriedMade(inv, machine).ToList())
+            {
+                if (!store.Data.Accepts(item.Record, item.Type)) continue;
+                inv.Remove(item);
+                if (into.Add(item)) continue;
+
+                // What the storage has no room for stays with the character.
+                if (!inv.Add(item)) world.GroundItems.Drop(item, store.Position, 0);
+                break;
+            }
+        }
+
+        cold.HaulSite = null;
+        cold.HaulFetch = null;
+        world.Machines.Touch();
+    }
+
+    /// <summary>
+    /// An operator's Auto haul fetch: the record it went for (<paramref name="want"/>), out of a storage's main grid, a producer's output (a
+    /// well) or a bench's listed items (<see cref="RidOf"/>), up to the room the machine's inputs of it have. Engine choice: the original's operate job fetches no inputs at all (docs/game/
+    /// buildings-production.md "Hauling"), so Auto haul has no original take to follow, and the original's take (<see cref="FetchTownWants"/>)
+    /// hands over another record than the one looked for whenever the storage lists one the town wants first (#1230).
+    /// </summary>
+    void FetchAt(World world, Machine machine, Machine store, string want, Inventory inv)
+    {
+        int room = InputRoom(machine, want);
+        if (room <= 0) return;
+
+        if (store.Data.IsStorage)
+        {
+            if (store.Storage is { } storage) TakeStored(storage, inv, want, room);
+            return;
+        }
+
+        if (store.Craft is not null && RidOf(store).Find(e => e.Item == want) is { Item: not null } entry)
+        {
+            TakeListed(world, inv, store, entry.Slot, want, room);
+            return;
+        }
+
+        TakeOutput(store, want, room, inv);
+    }
+
+    /// <summary>
+    /// A "Hauling to" (124) hauler's fetch for any machine it fills, an automatic one or one worked by hand (row 92 before 94,
+    /// <c>Task_EmptyMachine</c> with flag 0, which does not ask the machine the fetch is for, <see cref="FillDemand"/>, <b>Verified</b>): out of a
+    /// producer's output (a well) what the town wants of it (<see cref="FillDemand.Count"/>), out of a bench its list's take
+    /// (<see cref="TakeWanted"/>), else the storage's first record the town wants, up to that count; not bounded by the machine's room, so what is
+    /// left over fills the hauler's next machines. Engine choice: for a <paramref name="machine"/> worked by hand a storage gives the record
+    /// the trip is for, where the original's can hand over another one, trip after trip, until the pack has no room for the right one (#1230).
+    /// </summary>
+    void FetchTownWants(World world, CharacterCold cold, Vector3 at, Machine machine, Machine store, string want, Inventory inv)
+    {
+        if (store.Data.IsStorage)
+        {
+            string? only = machine.Data.IsAutomatic ? null : want;
+            if (store.Storage is { } storage) FillDemand.TakeStored(world, _towns, cold, at, storage, store.Site, store.Data.Id, inv, only);
+            return;
+        }
+
+        if (store.Craft is not null)
+        {
+            TakeWanted(world, cold, inv, at, store, RidOf(store));
+            return;
+        }
+
+        if (store.Output?.Recipe.Item != want || _items.Create(want, 1) is not { } unit) return;
+
+        TakeOutput(store, want, FillDemand.Count(world, _towns, cold, at, unit, store.Site, store.Data.Id), inv);
+    }
+
+    /// <summary>
+    /// The units of <paramref name="record"/> the operator's fill would put into the machine's inputs (<see cref="InputSlot.FillRoom"/>).
+    /// </summary>
+    static int InputRoom(Machine m, string record)
+    {
+        int room = 0;
+        foreach (var input in m.Inputs)
+        {
+            if (input.Item == record) room += input.FillRoom;
+        }
+
+        return room;
+    }
+
+    /// <summary>
+    /// How many units of <paramref name="unit"/>'s record a player's row 92 takes out of <paramref name="source"/> for the storage or machine
+    /// <paramref name="target"/> it carries them to (<c>Task_EmptyMachine</c>'s slot 5, <see cref="FillDemand"/>): for a storage
+    /// <see cref="StorageLoad"/> of the <paramref name="available"/> units, as the original's count returns 5 at the first storage of its candidates
+    /// that takes the item, and the target is one of them; for a machine its inputs' room for the item, or what the town wants
+    /// (<see cref="FillDemand.Count"/>) when that is more.
+    /// </summary>
+    int TakeCount(World world, CharacterCold cold, Vector3 at, Machine source, ItemInstance unit, string target, int available)
+    {
+        if (world.Machines.Find(target) is not { } into) return 0;
+        if (into.Data.IsStorage) return StorageLoad(world, into, unit.Record, available);
+
+        int town = FillDemand.Count(world, _towns, cold, at, unit, source.Site, source.Data.Id);
+        return Math.Max(town, InputRoom(into, unit.Record));
+    }
+
+    /// <summary>
+    /// How many units of <paramref name="record"/> a player's take carries to the storage <paramref name="store"/>: the original's 5
+    /// (<see cref="FillDemand.ElsewhereCount"/>); with <see cref="World.FullHaulLoads"/> (Meitou) as many of the <paramref name="available"/> units
+    /// as the storage has room for, and never fewer than 5. The carrier's own room bounds the take (<see cref="Placed(Inventory, ItemInstance)"/>).
+    /// </summary>
+    int StorageLoad(World world, Machine store, string record, int available)
+    {
+        if (!world.FullHaulLoads || available <= FillDemand.ElsewhereCount || store.Storage is not { } grid) return FillDemand.ElsewhereCount;
+        if (_items.Create(record, available) is not { } load) return FillDemand.ElsewhereCount;
+
+        return Math.Max(FillDemand.ElsewhereCount, Placed(grid.Copy(), load));
+    }
+
+    /// <summary>
+    /// The units of <paramref name="record"/> among a bench's finished items.
+    /// </summary>
+    static int DoneCount(CraftState craft, string record)
+    {
+        int count = 0;
+        foreach (var done in craft.Done)
+        {
+            if (done.Record == record) count += done.Quantity;
+        }
+
+        return count;
+    }
+
+    /// <summary>
+    /// Takes up to <paramref name="limit"/> units of <paramref name="want"/> out of a producer's output into <paramref name="inv"/>.
+    /// </summary>
+    void TakeOutput(Machine store, string want, int limit, Inventory inv)
+    {
+        if (store.Output is not { } from || from.Recipe.Item != want) return;
+
+        int take = Math.Min(limit, from.Count);
+        if (take > 0 && _items.Create(want, take) is { } made) from.Count -= Placed(inv, made);
+    }
+
+    /// <summary>
+    /// Puts an item into an inventory; the units placed (<see cref="Inventory.Add"/> leaves the quantity as it was when all fit).
+    /// </summary>
+    internal static int Placed(Inventory into, ItemInstance item)
+    {
+        int before = item.Quantity;
+        return into.Add(item) ? before : before - item.Quantity;
+    }
+
+    /// <summary>
+    /// <see cref="Placed(Inventory, ItemInstance)"/> for a right click's take out of a machine: with <paramref name="bagFirst"/> (the bag window
+    /// open) the units go into the worn bag first, as the original's move into a character does (<c>FUN_14070dcd0</c>; a container holding items
+    /// never, <see cref="InventoryCommands.FitsInBag"/>), what is left as <see cref="Inventory.Add"/> places it (#1481).
+    /// </summary>
+    internal static int Placed(Inventory into, ItemInstance item, bool bagFirst)
+    {
+        int before = item.Quantity;
+        var bag = bagFirst && InventoryCommands.FitsInBag(item) ? into.Backpack?.Contents : null;
+        if (bag is not null && bag.AddTo("backpack_content", item)) return before;
+
+        return before - item.Quantity + Placed(into, item);
+    }
+
+    /// <summary>
+    /// A fetch's take at a storage, the player's haul and an NPC worker's (<see cref="Kidnap.TownDutySystem"/>): up to <paramref name="room"/> units
+    /// of <paramref name="want"/> out of the storage's main grid into <paramref name="into"/>, what finds no room going back; the units moved.
+    /// </summary>
+    internal static int TakeStored(Inventory storage, Inventory into, string want, int room)
+    {
+        int moved = 0;
+        foreach (var item in storage.Items.Where(i => i.Record == want && i.Section == "main").ToList())
+        {
+            if (room <= 0) break;
+
+            int n = Math.Min(room, item.Quantity);
+            var moving = n == item.Quantity ? item : item.WithQuantity(n);
+            if (ReferenceEquals(moving, item)) storage.Items.Remove(item);
+            else item.Quantity -= n;
+
+            // What the character has no room for goes back.
+            int placed = Placed(into, moving);
+            if (placed < n) storage.Add(moving);
+
+            room -= placed;
+            moved += placed;
+            if (placed == 0) break;
+        }
+
+        return moved;
+    }
+
+    /// <summary>
+    /// The loose stacks of an ITEM in a character's main grid and backpack.
+    /// </summary>
+    static IEnumerable<ItemInstance> Carried(Inventory inv, string record) =>
+        inv.Searched(carriedBags: false).Where(i => IsCarried(i, record));
+
+    /// <summary>
+    /// Whether a character carries a loose stack of an ITEM (<see cref="Carried"/>) in its main grid or backpack.
+    /// </summary>
+    static bool CarriesLoose(Inventory inv, string record)
+    {
+        foreach (var i in inv.Searched(carriedBags: false))
+        {
+            if (IsCarried(i, record)) return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Whether <paramref name="i"/> is a loose stack of <paramref name="record"/> of a character's main grid or backpack (<see cref="IsLoose"/>).
+    /// </summary>
+    static bool IsCarried(ItemInstance i, string record) => i.Record == record && IsLoose(i);
+
+    /// <summary>
+    /// Whether <paramref name="i"/> is a loose stack of a character's main grid or backpack: not locked on and no container.
+    /// </summary>
+    static bool IsLoose(ItemInstance i) => i.Section is "main" or "backpack_content" && !i.LockedOn && i.Contents is null;
+
+    /// <summary>
+    /// The loose stacks in a character's main grid and backpack of what machine <paramref name="m"/> makes (<see cref="Makes"/>).
+    /// </summary>
+    static IEnumerable<ItemInstance> CarriedMade(Inventory inv, Machine m) =>
+        inv.Searched(carriedBags: false).Where(i => IsCarriedMade(i, m));
+
+    /// <summary>
+    /// Whether <paramref name="i"/> is a loose stack (<see cref="IsLoose"/>) of what machine <paramref name="m"/> makes (<see cref="Makes"/>).
+    /// </summary>
+    static bool IsCarriedMade(ItemInstance i, Machine m) => IsLoose(i) && Makes(m, i.Record);
+
+    /// <summary>
+    /// Whether machine <paramref name="m"/> makes <paramref name="record"/>: its output's item, or one of its bench's crafts.
+    /// </summary>
+    static bool Makes(Machine m, string record)
+    {
+        if (m.Output?.Recipe.Item == record) return true;
+        if (m.Data.Craft is not { } craft) return false;
+
+        foreach (var o in craft.Options)
+        {
+            if (o.Item == record) return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Whether <paramref name="record"/> is what machine <paramref name="m"/> puts out now: its output's item, or at a bench the item of its first
+    /// craft (<c>CraftingBuilding</c> slot <c>0x550</c> <c>FUN_1402b5610</c>, <b>Verified</b>) or its first finished item (<see cref="RidOf"/>).
+    /// </summary>
+    static bool IsOutput(Machine m, string record)
+    {
+        if (m.Output?.Recipe.Item == record) return true;
+        if (m.Craft is not { } craft) return false;
+
+        return craft.Queue is [var job, ..] && job.Option.Item == record || craft.Done is [var done, ..] && done.Record == record;
+    }
+
+    /// <summary>
+    /// Whether a bench's output takes no more of its first craft (<see cref="OutputFull"/>).
+    /// </summary>
+    static bool CraftFull(CraftState state) => state.Queue.Count > 0 && OutputFull(state, state.Queue[0].Option);
+
+    /// <summary>
+    /// A bench's <c>CraftingBuilding::getItemsWeWantRidOf</c> (<c>FUN_1402b5450</c>, <b>Verified</b>): its output's first finished item, then each
+    /// section's first item of another record than its ingredient (a leftover, <see cref="InputSlot.Strays"/>; any item of an unused section),
+    /// each with the section it lies in (null: the output).
+    /// </summary>
+    static List<(InputSlot? Slot, string Item)> RidOf(Machine m)
+    {
+        var listed = new List<(InputSlot? Slot, string Item)>();
+        if (m.Craft is { Done: [var first, ..] }) listed.Add((null, first.Record));
+        foreach (var input in m.Inputs)
+        {
+            if (input.Strays is [var stray, ..]) listed.Add((input, stray.Item));
+        }
+
+        return listed;
+    }
+
+    /// <summary>
+    /// Whether a bench is a source of <paramref name="record"/> for the fill finder (<c>FUN_14059d000</c>, <b>Verified</b>): its list
+    /// (<see cref="RidOf"/>) names it while its output holds an item (<c>CraftingBuilding</c> slot <c>0x558</c> <c>FUN_1402b5140</c>, the
+    /// <c>out</c> section's units), so leftovers alone make no source.
+    /// </summary>
+    static bool BenchOffers(Machine m, string record) => m.Craft is { Done.Count: > 0 } && RidOf(m).Exists(e => e.Item == record);
+
+    /// <summary>
+    /// An operator's row 92 at its bench while the bench lists a leftover: <see cref="TakeWanted"/> over its whole list. True when any moved.
+    /// </summary>
+    bool TakeRidOf(World world, CharacterCold cold, Inventory inv, Vector3 at, Machine m)
+    {
+        var listed = RidOf(m);
+        if (!listed.Exists(e => e.Slot is not null)) return false;
+
+        return TakeWanted(world, cold, inv, at, m, listed) > 0;
+    }
+
+    /// <summary>
+    /// <c>Task_EmptyMachine</c> with flag 0 (row 92, <c>FUN_14033cd10</c>, <b>Verified</b>) at a bench: of its listed records (<see cref="RidOf"/>) the
+    /// first the town wants (<see cref="FillDemand.Count"/>) is taken up to that count, else, as at any bench (class 6), 1 of the last the character
+    /// has room for; a unit at a time while there is room. Returns the units moved.
+    /// </summary>
+    int TakeWanted(World world, CharacterCold cold, Inventory inv, Vector3 at, Machine m, List<(InputSlot? Slot, string Item)> listed)
+    {
+        foreach (var (slot, item) in listed)
+        {
+            if (_items.Create(item, 1) is not { } one) continue;
+
+            int wanted = FillDemand.Count(world, _towns, cold, at, one, m.Site, m.Data.Id);
+            if (wanted > 0) return TakeListed(world, inv, m, slot, item, wanted);
+        }
+
+        var last = listed.LastOrDefault(e => CanFit(inv, e.Item));
+        return last.Item is null ? 0 : TakeListed(world, inv, m, last.Slot, last.Item, 1);
+    }
+
+    /// <summary>
+    /// Moves up to <paramref name="count"/> units of <paramref name="item"/> out of a bench a unit at a time while the inventory has room: from
+    /// <paramref name="slot"/>'s leftovers, or with none from its finished items (each unit keeps its quality and model). Returns the units moved.
+    /// </summary>
+    int TakeListed(World world, Inventory inv, Machine m, InputSlot? slot, string item, int count)
+    {
+        int moved = 0;
+        while (moved < count && NextUnit(m, slot, item) is { } unit && inv.HasRoomFor(unit) && inv.Add(unit))
+        {
+            if (slot is not null) slot.TakeStray(item, 1);
+            else TakeDoneUnit(m.Craft!, item);
+            moved++;
+        }
+
+        if (moved > 0) world.Machines.Touch();
+
+        return moved;
+    }
+
+    /// <summary>
+    /// One unit of <paramref name="item"/> as the bench would hand it out from <paramref name="slot"/> (null: its finished items); null with none.
+    /// </summary>
+    ItemInstance? NextUnit(Machine m, InputSlot? slot, string item)
+    {
+        if (slot is not null) return slot.Strays.Exists(s => s.Item == item) ? _items.Create(item, 1) : null;
+
+        return m.Craft?.Done.Find(d => d.Record == item) is { } done ? done.WithQuantity(1) : null;
+    }
+
+    /// <summary>
+    /// Takes one unit off the first finished stack of <paramref name="item"/>, dropping the stack once empty.
+    /// </summary>
+    static void TakeDoneUnit(CraftState craft, string item)
+    {
+        if (craft.Done.Find(d => d.Record == item) is not { } done) return;
+
+        done.Quantity--;
+        if (done.Quantity <= 0) craft.Done.Remove(done);
+    }
+
+    /// <summary>
+    /// Whether <paramref name="from"/>'s output holds something <paramref name="store"/> takes and has room for and <paramref name="inv"/> has room
+    /// to carry: its output slot's item, or while a bench's output holds an item an entry of its list (<see cref="BenchOffers"/>), the take
+    /// <see cref="HaulOffer"/> picks.
+    /// </summary>
+    bool Offers(Machine from, Machine store, Inventory inv)
+    {
+        if (from.Output is { Count: > 0 } output && HaulCarries(store, inv, output.Recipe.Item)) return true;
+
+        return from.Craft is { Done.Count: > 0 } && HaulOffer(from, store, inv).Item is not null;
+    }
+
+    /// <summary>
+    /// The entry of a bench's list (<see cref="RidOf"/>) a "Hauling to" job takes for <paramref name="store"/>: the first it can carry there
+    /// (<see cref="HaulCarries"/>); none (a null item) without one.
+    /// </summary>
+    (InputSlot? Slot, string Item) HaulOffer(Machine from, Machine store, Inventory inv) => RidOf(from).Find(e => HaulCarries(store, inv, e.Item));
+
+    /// <summary>
+    /// Whether a unit of <paramref name="record"/> is one <paramref name="store"/> accepts and has room for and <paramref name="inv"/> has room to
+    /// carry.
+    /// </summary>
+    bool HaulCarries(Machine store, Inventory inv, string record) =>
+        _items.Create(record, 1) is { } unit && store.Data.Accepts(unit.Record, unit.Type) && store.Storage is { } grid && Fits(grid, unit)
+            && inv.HasRoomFor(unit);
+
+    /// <summary>
+    /// Where <paramref name="site"/>'s output <paramref name="item"/> goes (the per-item storage finder <c>FUN_14059acd0</c>, <b>Verified</b>): the
+    /// nearest building <paramref name="by"/> uses within <see cref="InFinderRange"/> whose slot <c>0x4a0</c> takes it (<see cref="TakesOutput"/>),
+    /// a storage or a machine, so a miner's stone goes into a stone processor nearer than any storage (#1406). Measured from the operator's spot
+    /// <paramref name="at"/>, as the finder measures from the character; without one (a job's look from afar) from the machine.
+    /// </summary>
+    string? StorageFor(World world, BuildSite site, ItemInstance item, CharacterCold by, Vector3? at = null, Player.HaulReach? reach = null)
+    {
+        string? own = world.Machines.Find(site.Id)?.Data.Id;
+        return NearestStorage(world, site, at ?? site.Position, by, item.Record, s => TakesOutput(s, own, item), reach);
+    }
+
+    /// <summary>
+    /// A candidate of the per-item storage finder that takes <paramref name="item"/> (slot <c>0x4a0</c>, <b>Verified</b>): a function 2 storage that
+    /// accepts it and has room (<c>StorageBuilding</c>, <c>FUN_1402988c0</c>; a function 13 one fails the finder's vfunc <c>0x2f8</c> cast,
+    /// <see cref="MachineData.IsStorageBuilding"/>), or a machine of the finder's mask (<see cref="FillSources.InMask"/>) not of the
+    /// served machine's record <paramref name="own"/> (the finder skips that record, vfunc <c>0x18</c>) whose input of it has room
+    /// (<see cref="InputTakes"/>).
+    /// </summary>
+    static bool TakesOutput(Machine m, string? own, ItemInstance item)
+    {
+        if (!m.IsPutTarget) return false;
+        if (m.Data.IsStorage) return m.Storage is { } grid && m.Data.Accepts(item.Record, item.Type) && Fits(grid, item);
+
+        return m.Data.Id != own && InputTakes(m, item.Record);
+    }
+
+    /// <summary>
+    /// A machine's slot <c>0x4a0</c> (<c>ProductionBuilding::canHaveSomeOfThese</c>, <c>FUN_1402989b0</c>, <b>Verified</b>): its first input of
+    /// <paramref name="record"/> holds less than its capacity; a crafting bench's (<c>FUN_140298a80</c>) only while a craft is queued. Meitou's fill
+    /// puts nothing into an input that draws nothing (<see cref="InputSlot.FillRoom"/>), so such an input takes nothing here either.
+    /// </summary>
+    static bool InputTakes(Machine m, string record)
+    {
+        if (m.Craft is { Queue.Count: 0 }) return false;
+
+        int at = Array.FindIndex(m.Inputs, i => i.Takes(record));
+        return at >= 0 && m.Inputs[at].FillRoom > 0;
+    }
+
+    /// <summary>
+    /// Whether some of an item fits the storage's grid: a stack it may join with room, or a free cell (<see cref="Inventory.HasRoomIn"/>, the
+    /// stacking rule the put itself follows, <see cref="Inventory.SameStack"/>), so a storage chosen for an item always takes some of it.
+    /// </summary>
+    static bool Fits(Inventory storage, ItemInstance item) => storage.HasRoomIn("main", item);
+
+    /// <summary>
+    /// Where an input's item is fetched from (the fill finder <c>FUN_14059d9b0</c> -> <c>FUN_14059d000</c>, <b>Verified</b>): the player's nearest
+    /// complete function 2 storage holding it in its main grid (the finder's vfunc <c>0x2f8</c> cast drops a function 13 one), else its nearest
+    /// machine whose output holds it (a well's water; a bench whose list names it,
+    /// <see cref="BenchOffers"/>; the split is the building's
+    /// vfunc <c>0x3b0</c>, null for a <c>StorageBuilding</c>), each within <see cref="ConstructionSystem.SourceRangeSquared"/> (3D, inclusive) of
+    /// the machine (ties: the lower site id); no building of the machine's own record (vfunc <c>0x18</c>, the record, against the excluded target's).
+    /// The finder measures from the character, who stands at the machine when it fetches (#963: a well 3000 or more away was missed). A producer
+    /// counts with any of the item in its output, the one the fetcher operates too (the finder has no operator test: a miner with a processor job
+    /// above the mine's takes its first stone over, #1652). A storage is taken only when the storage filters let <paramref name="fetcher"/> take the item from it (<see cref="IStorageFilter"/>); of those, the one
+    /// of the highest take priority (<see cref="IStoragePriority"/>, engine API), the nearest among equals. Another faction's public storage or
+    /// producer only as the fetcher's faction's Haul to storage takes it (<see cref="Player.PlayerRoster.StoreReachOf"/>).
+    /// </summary>
+    string? NearestSource(World world, BuildSite from, string record, CharacterCold fetcher, Player.HaulReach? overrideReach = null)
+    {
+        string? own = world.Machines.Find(from.Id)?.Data.Id;
+        var reach = world.Players.StoreReachOf(world, fetcher, overrideReach);
+        bool Fetchable(BuildSite s, Machine m) => s.Id != from.Id && m.Data.Id != own && InSourceRange(s.Position, from.Position);
+        StoragePriority Stored(BuildSite s, Machine m) => m.Data.IsStorageBuilding && Fetchable(s, m) && m.Storage is { } st && StorageHolds(st, record)
+            ? world.StorageRank(fetcher, s.Id, StorageUse.Take, record)
+            : StoragePriority.Forbidden;
+        bool Made(BuildSite s, Machine m) =>
+            !m.Data.IsStorage && Fetchable(s, m) && (OutputHolds(m, record) || BenchOffers(m, record)) && world.Players.MayPick(fetcher, s, reach);
+
+        return BestStore(world, fetcher, from.Position, Stored, overrideReach)
+            ?? NearestSite(world, fetcher, from.Position, float.MaxValue,
+                _sourcesInReach.Near(world, SiteStamp(world), world.Machines.Suppliers, from.Position), IsMaker, Made);
+    }
+
+    /// <summary>
+    /// A storage's inventory holding <paramref name="record"/> in its main grid.
+    /// </summary>
+    internal static bool StorageHolds(Inventory storage, string record)
+    {
+        foreach (var i in storage.Items)
+            if (i.Record == record && i.Quantity > 0 && i.Section == "main") return true;
+
+        return false;
+    }
+
+    /// <summary>
+    /// A producer whose output holds <paramref name="record"/>.
+    /// </summary>
+    static bool OutputHolds(Machine m, string record) => m.Output is { Count: > 0 } o && o.Recipe.Item == record;
+
+    /// <summary>
+    /// The nearest complete building <paramref name="by"/> uses (<see cref="StoresFor"/>) within <see cref="InFinderRange"/> of <paramref name="at"/>,
+    /// other than the machine <paramref name="from"/>, that passes <paramref name="ok"/> and the storage filters for putting <paramref name="record"/>
+    /// in (<see cref="IStorageFilter"/>; ties: the lower site id); of those, the one of the highest put priority (<see cref="IStoragePriority"/>,
+    /// engine API), the nearest among equals. The original's per-item storage finder (<c>FUN_14059acd0</c>) measures from the character (#965: a
+    /// storage 3000 or more away was missed). It walks the registry's put targets (<see cref="MachineRegistry.PutTargets"/>), which hold every
+    /// machine <paramref name="ok"/> passes (<see cref="TakesOutput"/>).
+    /// </summary>
+    string? NearestStorage(World world, BuildSite from, Vector3 at, CharacterCold by, string record, Func<Machine, bool> ok,
+        Player.HaulReach? overrideReach = null)
+    {
+        string? best = null;
+        float bestGap = float.MaxValue;
+        var bestRank = StoragePriority.Forbidden;
+        var reach = world.Players.StoreReachOf(world, by, overrideReach);
+        var targets = _putTargetsInReach.Near(world, SiteStamp(world), world.Machines.PutTargets, at);
+        for (int k = 0; k < targets.Count; k++)
+        {
+            var s = targets[k];
+            if (s.Site == from.Id || Site(world, s) is not { Complete: true } site || !StoresFor(world, by, site, reach)) continue;
+
+            float gap = Gap(site.Position, at);
+            bool nearer = gap < bestGap || gap == bestGap && string.CompareOrdinal(s.Site, best) < 0;
+            if (!nearer && !world.StorageMayOutrank(bestRank)) continue;
+            if (!InFinderRange(site.Position, at) || !ok(s)) continue;
+
+            var rank = world.StorageRank(by, s.Site, StorageUse.Put, record);
+            if (rank == StoragePriority.Forbidden || rank < bestRank || rank == bestRank && !nearer) continue;
+
+            (best, bestGap, bestRank) = (s.Site, gap, rank);
+        }
+
+        return best;
+    }
+
+    /// <summary>
+    /// The storage finder's owner test (<c>FUN_14059acd0</c>, <b>Verified</b>): a storage of the character's own faction, or, for one with a human
+    /// faction (<c>FUN_140856bc0</c>, <see cref="Player.PlayerRoster.WithWhom"/>), of that faction. <b>Engine</b>: also a storage marked for public
+    /// use that <paramref name="reach"/> (the faction's Haul to storage, <see cref="Player.PlayerRoster.StoreReachOf"/>) takes.
+    /// </summary>
+    static bool StoresFor(World world, CharacterCold by, BuildSite storage, Player.StoreReach reach) =>
+        reach.TakesPublic(storage)
+        || storage.Owner == by.Faction
+        || world.Players.IsHuman(storage.Owner) && world.Players.WithWhom(world, by)?.Index == storage.Owner;
+
+    /// <summary>
+    /// Whether two points are within the squared 3D distance the original's storage and fill finders take in the default ROAM_FAR range mode
+    /// (<see cref="ConstructionSystem.SourceRangeSquared"/>, about 6517; docs/game/buildings-production.md "Material delivery").
+    /// </summary>
+    static bool InFinderRange(Vector3 a, Vector3 b) => Vector3.DistanceSquared(a, b) < ConstructionSystem.SourceRangeSquared;
+
+    /// <summary>
+    /// Whether two points are within the source finder's range (<c>FUN_14059d000</c> keeps a building at the bound: <c>&lt;=</c>).
+    /// </summary>
+    static bool InSourceRange(Vector3 a, Vector3 b) => Vector3.DistanceSquared(a, b) <= ConstructionSystem.SourceRangeSquared;
+
+    /// <summary>
+    /// Applies a storage panel's priority (<see cref="SetStoragePriority"/>) to a complete storage of the player's faction; an unknown level is
+    /// ignored.
+    /// </summary>
+    void SetStoragePriority(World world, SetStoragePriority set)
+    {
+        if (!Enum.IsDefined(set.Level) || !Enum.IsDefined(set.Use)) return;
+        if (world.Machines.Find(set.Site) is not { Data.IsStorage: true, Storage: not null } storage) return;
+        if (Site(world, set.Site) is not { Complete: true } site || site.Owner != world.Players.FactionIndexOf(set)) return;
+
+        world.Machines.SetPriority(storage, set.Use, set.Level);
+    }
+
+    /// <summary>
+    /// Applies a storage panel's shop stock toggle (<see cref="SetStorageShopStock"/>) to a complete storage of the player's faction.
+    /// </summary>
+    void SetStorageShopStock(World world, SetStorageShopStock set)
+    {
+        if (world.Machines.Find(set.Site) is not { Data.IsStorage: true, Storage: not null } storage) return;
+        if (Site(world, set.Site) is not { Complete: true } site || site.Owner != world.Players.FactionIndexOf(set)) return;
+
+        world.Machines.SetShopStock(storage, set.ShopStock);
+    }
+}

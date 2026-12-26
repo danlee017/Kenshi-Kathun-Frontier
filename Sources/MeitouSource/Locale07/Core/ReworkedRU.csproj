@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <AssemblyName>Meitou.Core</AssemblyName>
+    <RootNamespace>Meitou.Core</RootNamespace>
+    <Version>0.47.1</Version>
+    <FileVersion>0.47.1.5</FileVersion>
+    <InformationalVersion>0.47.1-frontier.ru2.rc9+8b7f38c</InformationalVersion>
+    <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../PrivateCore/upstream/src/Meitou.Core/**/*.cs" Exclude="../../PrivateCore/upstream/src/Meitou.Core/Content/GameInstall.cs;../../PrivateCore/upstream/src/Meitou.Core/Content/DataFolder.cs;../../PrivateCore/upstream/src/Meitou.Core/Content/ReKenshiFile.cs;../../PrivateCore/upstream/src/Meitou.Core/Localisation/GameLanguage.cs;../../PrivateCore/upstream/src/Meitou.Core/Localisation/Loc.cs"/>
+    <Compile Include="../../PrivateCore/source/DataFolder.cs;../../PrivateCore/source/GameInstall.cs"/>
+    <Compile Include="KathunScope.cs;GameLanguage.cs;Loc.cs;FrontierText.cs;../../PrivateCore/plus/BankAudit.cs;../../PrivateCore/plus/ReKenshiFile.cs"/>
+    <InternalsVisibleTo Include="MeitouClient"/>
+    <EmbeddedResource Include="../../PrivateCore/upstream/src/Meitou.Core/Localisation/locale/*.po" LogicalName="Meitou.locale.%(Filename).po"/>
+    <EmbeddedResource Include="../../RU2/Interface/Skills.ru.po" WithCulture="false" LogicalName="PersonalSkills.po"/>
+    <EmbeddedResource Include="../../RU2/Names/display.json;../../RU2/Names/role_names.json;../../RU2/Interface/groups.json;../../RU2/Interface/messages.json" WithCulture="false" LogicalName="Frontier.%(Filename).json"/>
+  </ItemGroup>
+</Project>

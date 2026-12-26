@@ -1,0 +1,217 @@
+{
+  "version": "0.7.0-rc.9",
+  "status": "Unofficial release candidate with Frontier RU2. See NOTICES.md for third-party rights.",
+  "os": "Windows 10/11 x64, .NET Framework 4.7.2+",
+  "runtime": "Microsoft.WindowsDesktop.App 10.0 x64 (installed or private Microsoft runtime 10.0.16)",
+  "launcherSHA256": "85a59461c5345d742b3c5d96ba2bff41fdc40c594df00f1446d8525c3c8d8111",
+  "artifacts": {
+    "С чего начать.txt": "8a6eda49c9a8b1e3a805a8e1939fd170ab3dcc8ec146915eba3c787acab7e0a1",
+    "Frontier Client.exe": "463456258b7dd95f6462fd9750c944118fffe02d2e618f20a2a5549e59d39b75",
+    "Launcher/KenshiViewer.deps.json": "bfa9cfab138393fb622b94b46670a40c40cb35710966dbf5d812a78b28a7e4c3",
+    "Launcher/KenshiViewer.dll": "85a59461c5345d742b3c5d96ba2bff41fdc40c594df00f1446d8525c3c8d8111",
+    "Launcher/KenshiViewer.exe": "127f7f25e19ef0a8fbc884053f467f83bf6efb3d4811a013d4add7e10350cd3f",
+    "Launcher/KenshiViewer.runtimeconfig.json": "96bc2946dff8790400d652ec7f8de7bb043e954980d59470c112788b68a1fbd3",
+    "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "NOTICES.md": "3629197a54091a723acf087c61ef983e571b7e21c267386bc02a6d09e2143392",
+    "README.md": "effaf99bbad298f8b6fdf2bff7180420bbb5a30eb5717de57cc7dc43005de999",
+    "Sources/Assets/Frontier.ico": "dc72cf47bd2c3d9ab256401bd3e901b2fa37ca095e636fb7c36101a34068f648",
+    "Sources/Assets/Frontier.png": "048d1b36968eedf45fb72b0ed7d8a5b60f44df8d1e8c6c7f06db04b74f0f0f57",
+    "Sources/Assets/Mark.png": "2984799128c68895ce27792a9c988106fc6013af363d9458faf11cc006dacd14",
+    "Sources/Assets/Mark.ps1": "5fe53ac05754b60e75b25dfd4e1a8cd1c96923657a731b6c115822b0615a3d8e",
+    "Sources/Bootstrap/Prepare.cs": "157a78d84e063a05cd0089ced31d43a272899a740a8e086da44558f3d1c6ef79",
+    "Sources/Build.ps1": "7bb865844f9580da95ca4262333a62447180b157865b2d0776206c6d168b4525",
+    "Sources/Content.cs": "697e51729bea9e47e03c61bbfe5145bad219901f9b9af2b7ab84dc711fcf862c",
+    "Sources/Content.tsv": "01666601dc976dc20cda9bdce972466239be98c02dcc0d26132b060560018ffa",
+    "Sources/DisplaySettings.cs": "53a086890f64f3fbd8ee9c3f2742dce2809bb4edb23f78d2107ffe513ee656f5",
+    "Sources/Dotnet/LICENSE.txt": "7f6839a61ce892b79c6549e2dc5a81fdbd240a0b260f8881216b45b7fda8b45d",
+    "Sources/Dotnet/ThirdPartyNotices.txt": "deb4427a295e1ed474b0d81c5a0d972c1b550b9a715cda939cdfa9236b1b418f",
+    "Sources/Frontier.cs": "7a21b3002740dd85aa3f2e35be6d7d882521d08ca0a3d2a08f027c0d766829d9",
+    "Sources/Frontier.manifest": "42456f3b32de409b29448d3a2ec9483bad9e98ba0e47bf67a12fe67052bb6d62",
+    "Sources/KenshiViewer.csproj": "c449304328adc24a3cbe5b22cfa24b4f91224e0aa36dc25b88feb4a8ae84970d",
+    "Sources/MainWindow.cs": "58420493f74678bc702b364a5693ae462f28f4b3c81f933203ca0fa64312a3f3",
+    "Sources/MainWindow.xaml": "652a19236f0081c5e6f1363abc957ec9aff4bf0b122fb2b6be8bedb3a77ff841",
+    "Sources/Meitou/FrontierRU2.cs": "ce81eb083ebe7d4cbe00e77f58efe5db6169b588addc4410be949848f95a4f19",
+    "Sources/Meitou/MeitouClient.cs": "55b2304bbc49733c59f800314a41fa5f8f75d0a2a2ad34a65679674a01e6e543",
+    "Sources/Meitou/MeitouRelease.cs": "a5c0e42b3f14176095d791d018be086bee9e1e44260fb7a02cb3d46b1b16deca",
+    "Sources/MeitouSource/SHA256SUMS.txt": "9978ef2ff8847ba8dd4f94396bcbd450e5459c4cc046fc38dce3373b7ae9299b",
+    "Sources/ModArchives.cs": "002cbb17be00c41f168a1c9acd8ddc00fea49c842cf9544c310983d443dea4d0",
+    "Sources/Mods/LocalFix.cs": "749b03a387811bbf03ef75251b1207a4c16cdcbbce529394d676f9697fdcd074",
+    "Sources/Profiles.cs": "ab8e6e5a49907e1839f6c6f966e26ecefb2d68bdbd73f3efc7cbb8aa1c842058",
+    "Sources/ScreenDialog.cs": "8713dc8f5d8c454a7cd5c09cdd7b59016ce4bd7f55d60cf21afe067b98479129",
+    "Sources/Setup.cs": "c868e747eb17d8c1890277494313b98683aed505bf3e979e49f8e4353e25c848",
+    "Sources/Sources.cs": "2a6f35a49cb1b50fc5495594d3123d5d0481ad2ca1534f716147b88d547d2c19",
+    "Sources/Theme.xaml": "8e8a2e174240a3897d32a59d5411c9221d61324bfb0d5d6d9f6358abc2bb0208"
+  },
+  "embedded": {
+    "Content": "01666601dc976dc20cda9bdce972466239be98c02dcc0d26132b060560018ffa",
+    "CorePatch": "c0c2d81bb6bfda742e41baf0b269b3ae6a1ebda33caba3bf05b8447a8726112d",
+    "SimulationPatch": "9c66327d23391486c5684b892d83d109f6aeb94fad6eb938fbea0bdb619bc958",
+    "RU2Host": "86300eddfdf87a6dfe3e705eb65ea5dc54aabf93ecfdb5e89e51ce805c1d10b2",
+    "RU2Tool": "2adc910aa2f51e45e3fcafac80a1c85673728d4a600ba545b755ff85b828f16d",
+    "RU2Dictionary": "a17a49dbcb98f1a262bd7c795a33cd56f3a34e90384f9361f04c2028447462e0",
+    "RU2Interface": "de31049a735b12fbbc4fb21784f5a4fc6b58a1b8bf61addf4698e3cd5b2acea3"
+  },
+  "meitou": {
+    "directory": "Viewer05/Workspace/Meitou/Reworked05",
+    "order": [
+      "UnknownRegionsAdventures.mod",
+      "ComDroid.mod",
+      "RecruitPrisonersSW.mod",
+      "LocalTurretNormal.mod",
+      "LocalMoves.mod"
+    ],
+    "steamRequired": false,
+    "contentIndex": "Sources/Content.tsv (M)",
+    "scope": "Pinned local data, no store client required. GOG not tested.",
+    "upstream": "8b7f38c2a76755ebafa74a0a595fff2e6a778463",
+    "source": "Sources/MeitouSource",
+    "license": "GPL-3.0-or-later with upstream exception",
+    "bin": "Play/Meitou-0.47.1-frontier-ru2",
+    "display": {
+      "source": "settings-schema.json",
+      "sha256": "c1e8b212372814430a76ba6469ea34bfd26a9c4b1138edc3ed9fecc448717ac2",
+      "settingsVersion": 12,
+      "schemaGameVersion": "v0.47.0",
+      "profileConfig": "Play/home/meitou.user.json",
+      "backup": "Play/home/backups",
+      "modeOverride": false,
+      "uiOverride": false
+    },
+    "translation": {
+      "label": "Frontier RU2",
+      "source": "Sources/MeitouSource/RU2/manifest.json",
+      "target": "Play/FrontierRU2",
+      "archiveSHA256": "c686ade5cfa6b933e08c4debb1ee58599b258a7915d1ee1970f612213e4870b3",
+      "clientSHA256": "c527e13aab6ac96834a9751b0a090c56421c3bc79c5de54b536020534bb67603",
+      "records": 8841,
+      "fields": 16177,
+      "skillKeys": 78,
+      "clientChanges": 187,
+      "provided": true,
+      "origin": "Frontier RU2, included with the approval of Dantos50 for his contribution. No endorsement by third parties is asserted."
+    }
+  },
+  "classic": {
+    "directory": "Viewer05/Workspace/Classic/ClassicRE07",
+    "order": [
+      "KenshiExtensionPlugin.mod",
+      "UnknownRegionsAdventures.mod",
+      "ComDroid.mod",
+      "RecruitPrisonersSW.mod",
+      "LocalTurretNormal.mod"
+    ],
+    "steamRequired": true,
+    "contentIndex": "Sources/Content.tsv (C)",
+    "scope": "External RE07 and compatible Steam 1.0.65 required. No GOG.",
+    "exeSHA256": "504b362cde850d56afb1cea6f5b7b0ee014d9dd7b47e188599d91c804502cd3e",
+    "externalModule": "Downloads/RE07/RE_Kenshi.dll",
+    "externalModuleSHA256": "77731a4caa5bb74cfbd1c4c8ebf08cec5bff0ff87b5f548c982fa7edd27e7e37",
+    "provided": false,
+    "externalModuleSource": "Manual file picker or local Downloads/RE07/RE_Kenshi.dll",
+    "display": "In Kenshi only"
+  },
+  "inputs": [
+    {
+      "name": "Project Kathun",
+      "id": "2840444811",
+      "file": "UnknownRegionsAdventures.mod",
+      "revision": "7917638167739710456",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2840444811",
+      "provided": false,
+      "classicOnly": false
+    },
+    {
+      "name": "Commando Droid",
+      "id": "3009349156",
+      "file": "ComDroid.mod",
+      "revision": "3094976932470278881",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3009349156",
+      "provided": false,
+      "classicOnly": false
+    },
+    {
+      "name": "Project Kathun Reworked",
+      "id": "3027579385",
+      "file": "RecruitPrisonersSW.mod",
+      "revision": "5779507352207285685",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3027579385",
+      "provided": false,
+      "classicOnly": false
+    },
+    {
+      "name": "Kenshi Extension Plugin",
+      "id": "3638161797",
+      "file": "KenshiExtensionPlugin.mod",
+      "revision": "315586619670972065",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3638161797",
+      "provided": false,
+      "classicOnly": true
+    }
+  ],
+  "deps": [
+    {
+      "repo": "VlcekM/MeitouClient",
+      "version": "0.47.1",
+      "asset": "Meitou-0.47.1-win-x64.zip",
+      "sha256": "52e33d5cceddf39bbef60448e243447342a03907c8cecfa45e174b453622d0ed",
+      "release": "https://github.com/VlcekM/MeitouClient/releases/tag/v0.47.1",
+      "verification": "https://github.com/VlcekM/MeitouClient/releases/expanded_assets/v0.47.1",
+      "automatic": true
+    },
+    {
+      "repo": "BFrizzleFoShizzle/RE_Kenshi",
+      "version": "0.3.5",
+      "asset": "RE_Kenshi_v0.3.5.zip",
+      "sha256": "291bbe13f83ab849a5227400e715cab574b088c688856457a4b69a9afc089260",
+      "release": "https://github.com/BFrizzleFoShizzle/RE_Kenshi/releases/tag/v0.3.5",
+      "verification": "https://github.com/BFrizzleFoShizzle/RE_Kenshi/releases/expanded_assets/v0.3.5",
+      "automatic": false
+    },
+    {
+      "repo": "BFrizzleFoShizzle/KenshiLib",
+      "version": "0.5.0",
+      "asset": "KenshiLib_v0.5.0.zip",
+      "sha256": "ad4534e92a3a244cf25d724d6a695d42ef8770e4b7a1f91ed53affcac171d0c4",
+      "release": "https://github.com/BFrizzleFoShizzle/KenshiLib/releases/tag/v0.5.0",
+      "verification": "https://github.com/BFrizzleFoShizzle/KenshiLib/releases/expanded_assets/v0.5.0",
+      "automatic": false
+    },
+    {
+      "repo": "Lucius64/KenshiExtensionPlugin",
+      "version": "0.17.3",
+      "asset": "KenshiExtensionPlugin.zip",
+      "sha256": "efc6e5e17303f42b1259d65613b351bcfd2a6c157f0f665d6cc560e4c772736c",
+      "release": "https://github.com/Lucius64/KenshiExtensionPlugin/releases/tag/v0.17.3",
+      "verification": "https://github.com/Lucius64/KenshiExtensionPlugin/releases/expanded_assets/v0.17.3",
+      "automatic": false
+    }
+  ],
+  "runtimeArchives": [
+    {
+      "name": "dotnet-runtime-10.0.16-win-x64.zip",
+      "rid": "win-x64",
+      "url": "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.16/dotnet-runtime-10.0.16-win-x64.zip",
+      "hash": "49d59abed15d08c1369a9b8b4441dc472ef95a915d38c0c1090d0b2d6b5fa9e430cf4e6a410629afeab54dac4b3b0d102ebcdc07ae3930f5954dcf8fe0c30858",
+      "bytes": 36983775
+    },
+    {
+      "name": "windowsdesktop-runtime-10.0.16-win-x64.zip",
+      "rid": "win-x64",
+      "url": "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/10.0.16/windowsdesktop-runtime-10.0.16-win-x64.zip",
+      "hash": "081637c3a6da892d79d44b7590bbfb5d773788999b91b56dc3a944bc292f5c52a158861b3d71f685037702604aec89e48b2d938407d44b582eb80513de361a76",
+      "bytes": 39173088
+    }
+  ],
+  "runtimeIndexSHA256": "b3ec4cda549da81295ff82f2630c476f6552b89ed64e5f7eaf11dec54ac457aa",
+  "packagingRevision": 2,
+  "brand": {
+    "collection": "Kenshi: Kathun Frontier",
+    "client": "Frontier Client",
+    "author": "Сборка и клиент от Dantos50",
+    "channel": "https://www.youtube.com/@dantos50"
+  },
+  "entry": "Frontier Client.exe",
+  "repository": "https://github.com/danlee017/Kenshi-Kathun-Frontier",
+  "releaseTag": "v0.7.0-rc.9",
+  "asset": "Kenshi-Kathun-Frontier-0.7.0-rc.9-win-x64.zip"
+}

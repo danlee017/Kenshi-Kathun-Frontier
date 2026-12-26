@@ -1,0 +1,25 @@
+# Generated output, game profiles and developer-local inputs
+**/.build/
+**/bin/
+**/obj/
+**/Workspace/
+**/ViewerPack/
+**/Downloads/
+**/LocalMods/
+**/Runtime-*/
+**/Viewer05/
+/Launcher/
+/out/
+/empty-feed/
+*.exe
+*.dll
+*.pdb
+*.zip
+*.zip.sha256
+*.log
+*.user
+*.suo
+.env*
+*.key
+*.pem
+*.pfx
