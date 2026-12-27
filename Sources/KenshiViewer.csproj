@@ -11,7 +11,7 @@
     <UseWPF>true</UseWPF>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>0.7.0-rc.10</Version>
+    <Version>0.7.0-rc.12</Version>
     <DebugType>none</DebugType>
     <Product>Frontier Client</Product>
     <AssemblyTitle>Frontier Client</AssemblyTitle>
@@ -21,6 +21,7 @@
     <Compile Include="*.cs;Mods\*.cs;Meitou\*.cs"/>
     <Page Include="*.xaml" />
     <Resource Include="Assets\Frontier.png;Assets\Frontier.ico;Assets\Mark.png" />
+    <EmbeddedResource Include="FrontierProfile\build\FrontierProfile.dll" LogicalName="FrontierProfile"/>
     <EmbeddedResource Include="Content.tsv" LogicalName="Content"/>
     <EmbeddedResource Include="MeitouSource\Locale07\Core\bin\Release\net11.0\Meitou.Core.dll" LogicalName="CorePatch"/>
     <EmbeddedResource Include="MeitouSource\Animal07\bin\Release\net11.0\Meitou.Simulation.dll" LogicalName="SimulationPatch"/>
@@ -28,5 +29,7 @@
     <EmbeddedResource Include="MeitouSource\RU2Tool\bin\Release\net11.0\win-x64\FrontierRU2.dll" LogicalName="RU2Tool"/>
     <EmbeddedResource Include="MeitouSource\RU2\Kathun.ru_RU.translation" LogicalName="RU2Dictionary" WithCulture="false"/>
     <EmbeddedResource Include="MeitouSource\RU2\Interface\meitou.po" LogicalName="RU2Interface"/>
+    <EmbeddedResource Include="MeitouSource\RU2\Interface\Skills.ru.po" LogicalName="RU2Skills" WithCulture="false"/>
+    <EmbeddedResource Include="MeitouSource\RU2\Interface\messages.json" LogicalName="RU2Messages" WithCulture="false"/>
   </ItemGroup>
 </Project>

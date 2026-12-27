@@ -13,11 +13,11 @@ namespace Viewer;
 internal sealed partial class MainWindow : Window
 {
     readonly string app;
-    readonly TextBox re=new(),module=new(),client=new();
+    readonly TextBox reZip=new(),client=new();
     readonly Dictionary<bool,Setup> drafts=[];
     readonly Dictionary<string,TextBox> manual=[];
     readonly Dictionary<string,FrameworkElement> modRows=[];
-    FrameworkElement extra=null!,moduleRow=null!,clientRow=null!;
+    FrameworkElement reRow=null!,clientRow=null!;
     string[] libraries=[];
     bool isClassic,loading,closing,running;
     CancellationTokenSource? op;
@@ -48,6 +48,7 @@ internal sealed partial class MainWindow : Window
         offline.Click+=(_,_)=>Refresh();
         MakeInputs();
         meitou.Click+=(_,_)=>Switch(false);
+        classic.Click+=(_,_)=>Switch(true);
         files.Click+=(_,_)=>OpenSheet(paths,files);
         manage.Click+=(_,_)=>OpenSheet(maintenance,manage);
         about.Click+=(_,_)=>OpenSheet(credits,about);
@@ -69,7 +70,7 @@ internal sealed partial class MainWindow : Window
         play.Click+=(_,_)=>Run("play");
         install.Click+=(_,_)=>Run("install");
         repair.Click+=(_,_)=>Run("install");
-        verify.Click+=(_,_)=>Run("verify");
+        verify.Click+=(_,_)=>Run(isClassic && install.Visibility==Visibility.Visible?"check":"verify");
         reserve.Click+=(_,_)=>Run("archive");
         restore.Click+=(_,_)=>Run("restore");
         cancel.Click+=(_,_)=>{op?.Cancel();cancel.IsEnabled=false;Set("Отменяю операцию…");};
@@ -96,8 +97,6 @@ internal sealed partial class MainWindow : Window
         Log("Папка клиента  —  "+app);
         libraries=Sources.Roots();
         Switch(false,true);
-        if(Directory.Exists(Path.Combine(app,@"Viewer05\Workspace\Classic\ClassicRE07")))
-            Set("Classic пока недоступен. Выбран Meitou. Профиль и сохранения Classic остаются на месте. "+status.Text);
     }
 
     void Fit(double width,double height)
@@ -132,6 +131,7 @@ internal sealed partial class MainWindow : Window
         pathLine.Height=low?36:43;
         recommended.Visibility=ShowIf(width>=990);
         meitouHint.Text=slim?"Перевод RU2. Без Steam.":"Перевод RU2. Запуск без Steam.";
+        classicHint.Text=slim?"Steam  •  RE 0.3.5":"Steam  •  RE 0.3.5  •  RU2";
         events.Height=Math.Clamp((ActualHeight>0?ActualHeight:Height)-258,126,460);
         foreach(var b in new[]{meitou,classic}) b.Padding=low?new(10,6,9,7):new(14,11,13,12);
     }
@@ -193,9 +193,9 @@ internal sealed partial class MainWindow : Window
         if(previous?.IsVisible!=true || !previous.Focus())files.Focus();
     }
 
-    InputOptions Selection()=>new(!isClassic && offline.IsChecked==true,
+    InputOptions Selection()=>new(offline.IsChecked==true,
         manual.Where(pair=>Sources.Needs(isClassic).Any(p=>p.Folder==pair.Key)).ToDictionary(p=>p.Key,p=>p.Value.Text.Trim()),
-        Path.Combine(app,"LocalMods"),isClassic?"":client.Text.Trim(),isClassic?module.Text.Trim():"");
+        Path.Combine(app,"LocalMods"),isClassic?"":client.Text.Trim(),isClassic?reZip.Text.Trim():"");
 
     void Watch(TextBox input)
     {
@@ -266,8 +266,7 @@ internal sealed partial class MainWindow : Window
             modRows.Add(p.Folder,SourceLine(p.Name,"Path"+p.Id,input,true,"ZIP (*.zip)|*.zip",p.Folder+".mod"));
         }
         clientRow=SourceLine("MeitouClient 0.47.1","Client",client,false,"Meitou 0.47.1 (*.zip)|*.zip","Пусто — скачать с GitHub или взять ZIP из Downloads.");
-        extra=SourceLine("Папка RE_Kenshi","RE",re,true,null,"Каталог RE_Kenshi 0.3.5 и KenshiLib 0.5.0, если отличается от папки игры.");
-        moduleRow=SourceLine("Модуль RE07","Module",module,false,"RE07 (RE_Kenshi.dll)|RE_Kenshi.dll",@"Профильная DLL из Downloads\RE07 или с вашего диска.");
+        reRow=SourceLine("RE_Kenshi 0.3.5","ReArchive",reZip,false,"RE_Kenshi 0.3.5 loose (*.zip)|*.zip","Пусто — скачать с GitHub или взять "+ClassicRelease.ZipName+" из Downloads.");
     }
     void Switch(bool classicMode,bool first=false)
     {
@@ -275,15 +274,14 @@ internal sealed partial class MainWindow : Window
         loading=true;
         try
         {
-            if(!first) drafts[isClassic]=new(game.Text.Trim(),re.Text.Trim(),Selection());
+            if(!first) drafts[isClassic]=new(game.Text.Trim(),Selection());
             isClassic=classicMode;
             if(!drafts.TryGetValue(isClassic,out var setup))
                 setup=new Profiles(app,isClassic).Previous()??Setup.FromEnvironment(app,isClassic);
             if(setup is {Game:not null,Inputs:{ModPaths:not null}})
             {
                 game.Text=setup.Game;
-                re.Text=setup.Extensions??"";
-                module.Text=setup.Inputs.Module??"";
+                reZip.Text=setup.Inputs.ReArchive??"";
                 client.Text=setup.Inputs.Client??"";
                 offline.IsChecked=setup.Inputs.Offline;
                 foreach(var field in manual)
@@ -348,7 +346,7 @@ internal sealed partial class MainWindow : Window
 
     void Notice(string title,string text,string color="Mint",string? link=null,Action? action=null)
     {
-        signal.Text=isClassic?"CLASSIC  /  RE + KEP":"MEITOU  /  RU2";
+        signal.Text=isClassic?"CLASSIC  /  RU2":"MEITOU  /  RU2";
         lamp.Fill=signal.Foreground=Tone(color);
         headline.Text=title;
         status.Text=text;
@@ -378,18 +376,18 @@ internal sealed partial class MainWindow : Window
     {
         if(loading) return;
         Identity(meitou,meitouRing,meitouDot,!isClassic,"Meitou, рекомендуется");
-        Identity(classic,classicRing,classicDot,isClassic,"Classic, в разработке, пока недоступен");
-        offline.Visibility=clientRow.Visibility=ShowIf(!isClassic);
-        moduleRow.Visibility=extra.Visibility=ShowIf(isClassic);
+        Identity(classic,classicRing,classicDot,isClassic,"Classic, Frontier RU2 для Steam, RE_Kenshi 0.3.5 и KEP");
+        clientRow.Visibility=ShowIf(!isClassic);
+        reRow.Visibility=ShowIf(isClassic);
         modRows[Sources.Packages[^1].Folder].Visibility=ShowIf(isClassic);
         display.Visibility=play.Visibility=cancel.Visibility=history.Visibility=Visibility.Collapsed;
         install.Visibility=Visibility.Visible;
         install.IsEnabled=repair.IsEnabled=play.IsEnabled=display.IsEnabled=verify.IsEnabled=reserve.IsEnabled=restore.IsEnabled=false;
         placeholder.Visibility=ShowIf(string.IsNullOrWhiteSpace(game.Text));
         filesHint.Text="Пустое поле включает автопоиск. В папке или ZIP нужен файл .mod."+
-            (isClassic?"":" В режиме «Без сети» укажите и архив Meitou.");
+            (isClassic?" Без сети укажите четыре мода и ZIP версии 0.3.5 loose. Для игры нужен Steam.":" В режиме «Без сети» укажите и архив Meitou.");
         info.Text=isClassic?
-            "Для Classic нужны Steam, версия 1.0.65 из RE_Kenshi 0.3.5, KenshiLib 0.5.0, KEP и отдельная профильная DLL RE07. Если её нет, выберите Meitou.":
+            "Подходят Steam 1.0.65 и 1.0.68. RE_Kenshi 0.3.5 загрузим с GitHub. Для 1.0.68 подготовим совместимую копию 1.0.65. KEP 0.17.3 берём из Workshop или ZIP автора.":
             "Укажите только то, что не нашлось автоматически. Без сети лаунчер использует локальные файлы и не ищет моды в Steam.";
         links.Children.Clear();
         var inputs=Selection();
@@ -431,6 +429,8 @@ internal sealed partial class MainWindow : Window
             play.Visibility=ShowIf(ready);
             install.Visibility=ShowIf(!ready);
             play.IsEnabled=verify.IsEnabled=reserve.IsEnabled=ready;
+            verify.Content=isClassic && !ready?"Проверить источники":"Проверить";
+            if(isClassic && !ready) verify.IsEnabled=true;
             display.Visibility=ShowIf(display.IsEnabled=ready && !isClassic);
             var saved=ready?Array.Empty<string>():pfn.History;
             copies.ItemsSource=saved;
@@ -438,10 +438,8 @@ internal sealed partial class MainWindow : Window
             history.Visibility=ShowIf(restore.IsEnabled=saved.Length>0);
             backupHint.Text=ready?"«В резерв» перенесёт всю редакцию вместе с сохранениями. Вернуть копию можно, когда нет активного профиля.":
                 saved.Length>0?"Выберите профиль, который хотите вернуть вместе с его сохранениями.":"Резервных копий этой редакции пока нет.";
-            string moduleFile=inputs.Module.Length>0?inputs.Module:Path.Combine(app,@"Downloads\RE07\RE_Kenshi.dll");
-            string reFolder=re.Text.Trim().Length>0?re.Text.Trim():path;
-            bool haveClient=inputs.Client.Length>0?File.Exists(inputs.Client):!inputs.Offline || File.Exists(Path.Combine(app,"Downloads",MeitouRelease.Folder+".zip")) ||
-                (ready && File.Exists(Path.Combine(pfn.Root,"Play",MeitouRelease.Folder+".zip")));
+            bool haveClient=isClassic || (inputs.Client.Length>0?File.Exists(inputs.Client):!inputs.Offline || File.Exists(Path.Combine(app,"Downloads",MeitouRelease.Folder+".zip")) ||
+                (ready && File.Exists(Path.Combine(pfn.Root,"Play",MeitouRelease.Folder+".zip"))));
             string? problem=null;
             string title="Можно установить",link="Файлы и пути  →";
             Action resolveProblem=()=>OpenSheet(paths,files);
@@ -456,19 +454,11 @@ internal sealed partial class MainWindow : Window
                 title="Нужна Steam-версия";problem="Выберите Meitou для этой установки или укажите Steam-версию Kenshi.";
                 link="Выбрать Meitou  →"; resolveProblem=()=>Switch(false);
             }
-            else if(isClassic && (!File.Exists(moduleFile) || new FileInfo(moduleFile).Length!=1443328 || Guard.Hash(Guard.Local(moduleFile))!=Viewer.Content.ExtensionHash))
+            else if(isClassic && !ready && ClassicProblem(inputs) is string issue)
             {
-                title="Нужен модуль RE07";
-                problem=(File.Exists(moduleFile)?"Эта DLL не подходит. ":"")+"Укажите профильную RE07 для Steam 1.0.65. Без неё выберите Meitou.";
-                link="Указать RE07  →";resolveProblem=()=>OpenSheet(paths,files,module);
-            }
-            else if(isClassic && (!Path.IsPathFullyQualified(reFolder) || !File.Exists(Sources.ClassicExe(reFolder)) ||
-                    !File.Exists(Path.Combine(reFolder,"KenshiLib.dll")) || !File.Exists(Path.Combine(reFolder,"CompressToolsLib.dll")) ||
-                    !File.Exists(Path.Combine(reFolder,@"RE_Kenshi\RVAs\Steam_1.0.65.br"))))
-            {
-                title="Нужен комплект RE_Kenshi";
-                problem="Укажите папку с RE_Kenshi 0.3.5, Steam EXE 1.0.65 и KenshiLib 0.5.0 или выберите Meitou.";
-                link="Указать папку  →";resolveProblem=()=>OpenSheet(paths,files,re);
+                title="Нужен официальный ZIP RE_Kenshi";
+                problem=issue;
+                link="Указать ZIP  →";resolveProblem=()=>OpenSheet(paths,files,reZip);
             }
             else if(space<20L*1024*1024*1024 && !ready)
             {
@@ -494,11 +484,13 @@ internal sealed partial class MainWindow : Window
                 panelHint.Text=problem==null?"Пути выбраны. Содержимое проверим при установке.":
                     title is "Нужны моды" or "Нужен мод"?"Не найдены "+string.Join(", ",missing.Select(p=>p.Name)):title+".";
             diagnostic.Text=ready?"Проверка сверит файлы. Восстановление вернёт недостающие ресурсы или создаст новую копию."+
-                (available?"":" Для восстановления нужны источники. "+problem):"Профиль ещё не установлен. Здесь можно будет проверить файлы, восстановить их и убрать профиль в резерв.";
+                (available?"":" Для восстановления нужны источники. "+problem):isClassic?
+                "До установки можно сверить версию Steam, моды, русскую локаль и местный ZIP без копирования игры.":
+                "Профиль ещё не установлен. Здесь можно будет проверить файлы, восстановить их и убрать профиль в резерв.";
             if(ready)
-                Notice("Готово к игре",isClassic?"Запустите Steam и войдите в аккаунт. Файлы Classic проверим перед запуском.":"Meitou 0.47.1 с переводом RU2. Настройки экрана можно изменить до входа в игру.","Mint","Проверить файлы  →",()=>Run("verify"));
+                Notice(isClassic?"Профиль Classic установлен":"Готово к игре",isClassic?"Войдите в Steam. Перед запуском проверим RE_Kenshi 0.3.5, KEP, перевод RU2 и отдельные папки сохранений.":"Meitou 0.47.1 с переводом RU2. Настройки экрана можно изменить до входа в игру.","Mint","Проверить файлы  →",()=>Run("verify"));
             else if(!available) Notice(title,problem!,"Warn",link,resolveProblem);
-            else Notice(title,isClassic?"Проверим RE07, KEP и файлы Steam 1.0.65. Подготовим отдельную копию Kenshi.":
+            else Notice(title,isClassic?"Установим RE_Kenshi 0.3.5, KEP 0.17.3 и RU2 в отдельную копию. Для Steam 1.0.68 применим средство совместимости автора RE.":
                 inputs.Offline?"Проверим локальные файлы и установим Meitou 0.47.1 с переводом RU2 без подключения к сети.":
                 inputs.Client.Length>0||File.Exists(Path.Combine(app,"Downloads",MeitouRelease.Folder+".zip"))?
                     "Проверим моды и установим Meitou 0.47.1 из местного ZIP. Перевод RU2 включится автоматически.":
@@ -512,6 +504,20 @@ internal sealed partial class MainWindow : Window
             Set(ex.Message,true);
         }
     }
+    string? ClassicProblem(InputOptions inputs)
+    {
+        try
+        {
+            // Do the expensive checks off the UI thread during source verification or install.
+            ClassicRelease.SelectArchive(app,inputs,false);
+            return null;
+        }
+        catch(Exception ex) when(ex is InvalidDataException or IOException or ArgumentException or UnauthorizedAccessException)
+        {
+            return ex.Message;
+        }
+    }
+
     async void Run(string action)
     {
         if(op!=null) return;
@@ -524,7 +530,7 @@ internal sealed partial class MainWindow : Window
                 var question=action switch{
                     "archive"=>"Переместить профиль вместе с сохранениями в Viewer05\\Workspace\\Backup?",
                     "restore"=>"Вернуть копию "+Path.GetFileName(chosen)+" вместе с её сохранениями?",
-                    _=>"Вернуть недостающие ресурсы? Если пропусков нет, будет создана новая копия с вашими сохранениями. Для Meitou также перенесём настройки. Предыдущая останется в Viewer05\\Workspace\\Backup."};
+                    _=>"Вернуть недостающие ресурсы? Если пропусков нет, создадим новую копию с сохранениями и совместимыми настройками. Предыдущая останется в Viewer05\\Workspace\\Backup."};
                 if(MessageBox.Show(this,question,Title,MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)!=MessageBoxResult.Yes) return;
             }
             CloseSheet();
@@ -533,9 +539,9 @@ internal sealed partial class MainWindow : Window
             form.IsEnabled=footer.IsEnabled=false;
             install.Visibility=play.Visibility=storage.Visibility=Visibility.Collapsed;
             busy.Visibility=Visibility.Visible;busy.IsIndeterminate=true;
-            bool interruptible=action is "install" or "verify" or "play";
+            bool interruptible=action is "install" or "check" or "verify" or "play";
             cancel.Visibility=interruptible?Visibility.Visible:Visibility.Collapsed;cancel.IsEnabled=true;
-            string source=game.Text.Trim(),ext=re.Text.Trim();
+            string source=game.Text.Trim();
             Notice(action switch{"install"=>p.Installed?"Восстановление":"Установка","archive"=>"В резерв","restore"=>"Возврат копии","play"=>"Запуск игры",_=>"Проверка файлов"},"Проверяю файлы…");
             Log(headline.Text+"   •   "+p.Root);
             if(action=="install") Log("Источник Kenshi  —  "+source);
@@ -559,12 +565,14 @@ internal sealed partial class MainWindow : Window
             await Task.Run(async ()=>{
                 switch(action)
                 {
-                    case "install":await p.Install(source,ext,selectedInputs,progress,token,confirmDownload:()=>Dispatcher.Invoke(()=>
+                    case "install":await p.Install(source,selectedInputs,progress,token,confirmDownload:()=>Dispatcher.Invoke(()=>
                         !token.IsCancellationRequested && MessageBox.Show(this,
+                            p.Classic?"Скачать официальный RE_Kenshi 0.3.5 loose с GitHub (BFrizzleFoShizzle/RE_Kenshi, 21 МиБ)?\n\nПроверим SHA-256. Для Steam 1.0.68 запустим средство совместимости из архива только на копии. Исходная Kenshi останется без изменений. Свой ZIP можно выбрать в «Файлы и пути».":
                             "Скачать Meitou 0.47.1 для Windows x64 с GitHub (VlcekM/MeitouClient, 124 МиБ)?\n\nПроверим SHA-256 и установим клиент в отдельную папку. Чтобы выбрать свой ZIP в «Файлы и пути», нажмите «Нет».",
                             Title,MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)==MessageBoxResult.Yes));break;
                     case "archive":p.Archive();break;
                     case "restore":p.Restore(chosen);break;
+                    case "check":await p.Install(source,selectedInputs,progress,token,checkSources:true);break;
                     case "verify":p.Check(token,progress:progress);break;
                     case "play":
                         exitCode=p.Play(progress,token,()=>Dispatcher.Invoke(()=>{
@@ -579,7 +587,7 @@ internal sealed partial class MainWindow : Window
             });
             Refresh();
             Set(action switch{"install"=>isClassic?"Готово. Для запуска нажмите «Играть».":"Готово. Откройте «Экран и графика» или нажмите «Играть».","archive"=>"Копия сохранена в Viewer05\\Workspace\\Backup. Выберите копию и нажмите «Вернуть».",
-                "restore"=>"Профиль возвращён. Перед запуском проверим файлы.","verify"=>"Файлы и пути проверены.","play"=>exitCode==1?"Classic • сеанс завершён, интерфейс закрыт. Код игры 0x00000001.":"Игра закрыта штатно.",_=>""});
+                "restore"=>"Профиль возвращён. Перед запуском проверим файлы.","check"=>"Основные зависимости Classic проверены. Остальные файлы сверим при копировании.","verify"=>"Файлы и пути проверены.","play"=>exitCode==1?"Classic • сеанс завершён, интерфейс закрыт. Код игры 0x00000001.":"Игра закрыта штатно.",_=>""});
         }
         catch(OperationCanceledException){Refresh();Set("Отменено. Можно повторить действие.");}
         catch(Exception ex)
@@ -605,9 +613,10 @@ internal sealed partial class MainWindow : Window
         try
         {
             using var mutex=new Mutex(true,@"Local\KenshiStarWarsEdition_ViewerRC1",out var first);
-            if(args is [("--install" or "--verify" or "--repair") and var action, ("classic" or "meitou") and var edition])
+            if(args is [("--install" or "--verify" or "--repair" or "--check") and var action, ("classic" or "meitou") and var edition])
             {
                 Console.OutputEncoding=new System.Text.UTF8Encoding(false);
+                if(action=="--check" && edition!="classic") return 2;
                 if(!first){Console.Error.WriteLine("Лаунчер уже открыт.");return 1;}
                 return Setup.Run(Guard.Local(Path.Combine(AppContext.BaseDirectory,"..")),action[2..],edition=="classic");
             }
@@ -615,6 +624,11 @@ internal sealed partial class MainWindow : Window
             if(!first){MessageBox.Show("Лаунчер уже открыт.");return 1;}
             return new Application().Run(new MainWindow(Path.Combine(AppContext.BaseDirectory,"..")));
         }
-        catch(Exception ex){MessageBox.Show(ex.Message,Brand.Name);return 1;}
+        catch(Exception ex)
+        {
+            if(args.Length>0) Console.Error.WriteLine(ex.Message);
+            else MessageBox.Show(ex.Message,Brand.Name);
+            return 1;
+        }
     }
 }

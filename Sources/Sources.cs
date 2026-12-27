@@ -7,8 +7,8 @@ using System.Text.RegularExpressions;
 namespace Viewer;
 
 internal record Package(string Name,string Id,string Folder,string Revision);
-internal sealed record InputOptions(bool Offline,Dictionary<string,string> ModPaths,string LocalMods,string Client="",string Module="");
-internal sealed record Sources(string Game,string Extensions,Dictionary<string,string> Mods,string? AssetExe,string Platform)
+internal sealed record InputOptions(bool Offline,Dictionary<string,string> ModPaths,string LocalMods,string Client="",string ReArchive="");
+internal sealed record Sources(string Game,Dictionary<string,string> Mods,string? AssetExe,string Platform)
 {
     internal static readonly Package[] Packages = [
         new("Project Kathun","2840444811","UnknownRegionsAdventures","7917638167739710456"),
@@ -17,26 +17,31 @@ internal sealed record Sources(string Game,string Extensions,Dictionary<string,s
         new("Kenshi Extension Plugin","3638161797","KenshiExtensionPlugin","315586619670972065")];
     internal static IEnumerable<Package> Needs(bool classic) => Packages.Take(classic?4:3);
 
-    internal static IEnumerable<string> Libraries()
+    internal static string[] Roots()
     {
+        var roots=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach(string key in new[]{@"HKEY_CURRENT_USER\Software\Valve\Steam",@"HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Valve\Steam",@"HKEY_LOCAL_MACHINE\SOFTWARE\Valve\Steam"})
         {
-            if(Registry.GetValue(key,key.StartsWith("HKEY_CURRENT")?"SteamPath":"InstallPath",null) is not string path ||
-               !Path.IsPathFullyQualified(path) || path.StartsWith(@"\\")) continue;
-            var apps=Path.GetFullPath(Path.Combine(path,"steamapps"));
-            yield return apps;
-            string file=Path.Combine(apps,"libraryfolders.vdf");
-            if(!File.Exists(Guard.Local(file))) continue;
-            foreach(Match m in Regex.Matches(File.ReadAllText(file),"\"path\"\\s+\"([^\"]+)\""))
+            // Unreadable HKCU or an invalid library must not hide a valid machine-wide install.
+            try
             {
-                string p=m.Groups[1].Value.Replace(@"\\",@"\");
-                if(Path.IsPathFullyQualified(p) && !p.StartsWith(@"\\")) yield return Path.GetFullPath(Path.Combine(p,"steamapps"));
+                if(Registry.GetValue(key,key.StartsWith("HKEY_CURRENT")?"SteamPath":"InstallPath",null) is not string path) continue;
+                var apps=Guard.Local(Path.Combine(path,"steamapps"));
+                if(!roots.Add(apps)) continue;
+                string file=Guard.Local(Path.Combine(apps,"libraryfolders.vdf"));
+                if(!File.Exists(file)) continue;
+                foreach(Match m in Regex.Matches(File.ReadAllText(file),"\"path\"\\s+\"([^\"]+)\""))
+                {
+                    string p=m.Groups[1].Value.Replace(@"\\",@"\");
+                    try { roots.Add(Guard.Local(Path.Combine(p,"steamapps"))); }
+                    catch(Exception e) when(PathError(e)) { }
+                }
             }
+            catch(Exception e) when(PathError(e)) { }
         }
+        return roots.ToArray();
     }
 
-    internal const string Steam68="A596AB4E407C67B58599C54FFB32DC1BF2B64510CDEBD3FA9359EF05A576AEB1";
-    internal const string Steam65="504B362CDE850D56AFB1CEA6F5B7B0EE014D9DD7B47E188599D91C804502CD3E";
     internal const string GogName="kenshi_GOG_x64.exe", SteamName="kenshi_x64.exe";
     internal static string GameFolder(string raw)
     {
@@ -107,13 +112,6 @@ internal sealed record Sources(string Game,string Extensions,Dictionary<string,s
                 Add(Path.Combine(drive.Name,rel));
         return found.ToArray();
     }
-    internal static string[] Roots()
-    {
-        var roots=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        try { foreach(var path in Libraries()) roots.Add(Guard.Local(path)); }
-        catch(Exception e) when(PathError(e)) { }
-        return roots.ToArray();
-    }
     internal static bool IsZip(string path)=>path.EndsWith(".zip",StringComparison.OrdinalIgnoreCase) && File.Exists(path);
     internal static string? FindMod(IEnumerable<string> roots,Package p,string game,InputOptions options)
     {
@@ -157,10 +155,10 @@ internal sealed record Sources(string Game,string Extensions,Dictionary<string,s
         long length=new FileInfo(file).Length;
         if(length<=0 || length>256L*1024*1024) throw new InvalidDataException("Проверьте размер "+name);
         var hash=Guard.Hash(file);
-        if(name==SteamName && hash==Steam68) return (name,"Steam 1.0.68");
-        if(name==SteamName && hash==Steam65) return (name,"Steam 1.0.65");
+        if(name==SteamName && hash==ClassicRelease.Steam68) return (name,"Steam 1.0.68");
+        if(name==SteamName && hash==ClassicRelease.Steam65) return (name,"Steam 1.0.65");
         string label=name==GogName?"GOG • версия не проверена":"Сборка не распознана";
-        if(classic) throw new InvalidDataException(label+". Classic поддерживает только проверенный комплект Steam с RE07 1.0.65. Выберите Meitou.");
+        if(classic) throw new InvalidDataException(label+". Classic поддерживает только оригинальные Steam 1.0.65 и 1.0.68. Выберите Meitou.");
         using var stream=File.OpenRead(file);
         try
         {
@@ -172,23 +170,10 @@ internal sealed record Sources(string Game,string Extensions,Dictionary<string,s
         return (name,label);
     }
 
-    internal static string ClassicExe(string re)
-    {
-        string nested=Path.Combine(re,"RE_Kenshi",SteamName);
-        return Guard.Local(File.Exists(nested)?nested:Path.Combine(re,"RE_Kenshi.exe"));
-    }
-
-    internal static Sources Find(string requested,string? ext,bool classic,InputOptions options)
+    internal static Sources Find(string requested,bool classic,InputOptions options)
     {
         string game=GameFolder(requested);
         var identity=Identify(game,classic);
-        string re=classic && !string.IsNullOrWhiteSpace(ext)?Guard.Local(ext):game;
-        if(classic)
-        {
-            string file=ClassicExe(re);
-            if(!File.Exists(file) || Guard.Hash(file)!=Steam65)
-                throw new InvalidDataException("Classic требует готовый Steam EXE 1.0.65 из RE_Kenshi 0.3.5. Укажите его каталог или выберите Meitou.");
-        }
         string[] roots=options.Offline?[]:Roots();
         var mods=new Dictionary<string,string>();
         var missing=new List<string>();
@@ -199,7 +184,7 @@ internal sealed record Sources(string Game,string Extensions,Dictionary<string,s
             mods.Add(p.Folder,dir);
         }
         if(missing.Count>0) throw new InvalidDataException("Нет локальных файлов — "+string.Join(", ",missing)+". Выберите папки модов или ZIP в разделе «Файлы и пути».");
-        return new(game,re,mods,identity.File,identity.Label);
+        return new(game,mods,identity.File,identity.Label);
     }
     internal string Resolve(string rel)
     {
@@ -210,8 +195,7 @@ internal sealed record Sources(string Game,string Extensions,Dictionary<string,s
             if(parts.Length==3 && Mods.TryGetValue(parts[1],out var folder)) return Path.Combine(folder,parts[2]);
             throw new InvalidDataException("Нет источника для "+rel);
         }
-        if(rel=="RE_Kenshi.exe") return ClassicExe(Extensions);
-        return Path.Combine(rel is "KenshiLib.dll" or "CompressToolsLib.dll" || rel.StartsWith(@"RE_Kenshi\")?Extensions:Game,rel);
+        return Path.Combine(Game,rel);
     }
 }
 

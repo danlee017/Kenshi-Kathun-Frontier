@@ -1,0 +1,18 @@
+LIBRARY KenshiLib.dll
+EXPORTS
+??1BinaryVersion@KenshiLib@@QEAA@XZ
+?AddHook@KenshiLib@@YA?AW4HookStatus@1@PEAX0PEAPEAX@Z
+?GetKenshiVersion@KenshiLib@@YA?AVBinaryVersion@1@XZ
+?GetPlatform@BinaryVersion@KenshiLib@@QEAA?AW4KenshiPlatform@12@XZ
+?GetRealAddress@KenshiLib@@YA_JPEAX@Z
+?GetVersion@BinaryVersion@KenshiLib@@QEAA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+?Init@KenshiLib@@YA_NXZ
+?_DESTRUCTOR@GameWorld@@QEAAXXZ
+?getSingleton@SaveManager@@SAPEAV1@XZ
+?gui@@3PEAVForgottenGUI@@EA DATA
+?initModsList@GameWorld@@QEAAXXZ
+?initialisationGameData@GameWorld@@QEAA_NXZ
+?initialisePaths@SaveManager@@QEAAXXZ
+?ou@@3PEAVGameWorld@@EA DATA
+?scanGames@SaveManager@@QEAAHAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAV?$lektor@USaveInfo@@@@_N@Z
+?update@SplashScreen@@QEAAXXZ

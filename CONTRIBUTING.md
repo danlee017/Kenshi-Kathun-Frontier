@@ -4,7 +4,7 @@
 
 Поищите похожую тему в [Issues](https://github.com/danlee017/Kenshi-Kathun-Frontier/issues). Если её нет, [откройте новую](https://github.com/danlee017/Kenshi-Kathun-Frontier/issues/new). В заголовке укажите, где и что сломалось. Например, «Meitou — после сохранения настроек сбрасывается разрешение».
 
-- Укажите версию Frontier Client, Windows, Kenshi и выбранный режим (в RC10 доступен только Meitou). Для проблем с модами добавьте их версии и источник установки.
+- Укажите версию Frontier Client, Windows, Kenshi и выбранный режим (Classic или Meitou). Для проблем с модами добавьте их версии и источник установки.
 - Опишите шаги, ожидаемый результат и то, что произошло. Приложите короткий фрагмент из «Журнала» или снимок экрана. Скройте имена пользователей, личные пути и ключи доступа.
 - Для ошибки в RU2 укажите экран или реплику, контекст, текущий текст и предлагаемый вариант. Если известен идентификатор записи, добавьте его. Для такой правки достаточно обращения в Issues.
 
@@ -19,14 +19,18 @@
 | --- | --- |
 | Запуск и подготовка .NET | [Bootstrap/Prepare.cs](Sources/Bootstrap/Prepare.cs) |
 | Окно клиента и установка | [MainWindow.xaml](Sources/MainWindow.xaml), [MainWindow.cs](Sources/MainWindow.cs), [Setup.cs](Sources/Setup.cs) |
+| Установка Classic и изоляция | [Загрузчик](Sources/ClassicRelease.cs), [FrontierProfile](Sources/FrontierProfile/README.md) |
+| Перевод Classic | [Словарь](Sources/ClassicRussian.cs), [интерфейс и шрифты](Sources/ClassicInterface.cs) |
 | Подготовка Meitou, Core и Simulation | [Интеграция](Sources/Meitou), [изменения модулей](Sources/MeitouSource/README.md) |
 | Перевод RU2 | [Словарь, имена и интерфейс](Sources/MeitouSource/RU2/README.md), [помощник RU2Tool](Sources/MeitouSource/RU2Tool) |
 
 ## Проверить сборку
 
-Для сборки под Windows x64 нужны PowerShell 7.2+, SDK .NET 11.0.101 и 10.0.404 x64 и [официальный архив Meitou 0.47.1](https://github.com/VlcekM/MeitouClient/releases/tag/v0.47.1). Игровые данные для компиляции не требуются. Работайте в чистой копии вне папки игры и действующих профилей. Сохраните структуру `Sources` для обоих этапов.
+Используйте [чистую копию исходников RC12](https://github.com/danlee017/Kenshi-Kathun-Frontier/archive/refs/tags/v0.7.0-rc.12.zip) вне папок игры и профилей на Windows x64. Сохраните структуру каталогов и окончания строк. Потребуются PowerShell 7.2+, SDK .NET 11.0.101 и 10.0.404 x64, [официальный ZIP Meitou 0.47.1](https://github.com/VlcekM/MeitouClient/releases/tag/v0.47.1) и [набор для сборки FrontierProfile](Sources/FrontierProfile/README.md). Для компиляции файлы установленной игры не нужны.
 
-Выполните команды в PowerShell из корня копии. Для своих изменений оставьте их как есть. Чтобы сверить **неизменённый RC10**, распакуйте [архив исходников выпуска](https://github.com/danlee017/Kenshi-Kathun-Frontier/releases/download/v0.7.0-rc.10/Kenshi-Kathun-Frontier-0.7.0-rc.10-source.zip) в пустую папку вне Git-репозитория и добавьте `-VerifyRelease` к первой команде `pwsh`.
+1. Прочитайте [инструкцию Meitou](Sources/MeitouSource/README.md). Для проверки неизменённых модулей добавьте `-VerifyRelease` к команде сборки Meitou.
+2. Соберите [FrontierProfile](Sources/FrontierProfile/README.md) в каталоге `Sources\FrontierProfile`. Сверьте его SHA-256 с `embedded.FrontierProfile` в манифесте. Оставьте DLL в `Sources\FrontierProfile\build`.
+3. Из корня исходников выполните следующие команды для Meitou и клиента.
 
 ```powershell
 $zip = Read-Host 'Полный путь к Meitou-0.47.1-win-x64.zip'
@@ -40,12 +44,10 @@ pwsh -NoProfile -File .\Sources\Build.ps1 -Sdk $sdk10 -Feed $feed -OutDir "$PWD\
 if ($LASTEXITCODE) { throw 'Не удалось собрать Frontier Client' }
 ```
 
-Ключ `-VerifyRelease` проверяет четыре файла модулей и RU2Tool. Для чистой сборки RC10 сравните SHA-256 пяти файлов из `out` с разделом `artifacts` в [MANIFEST.json](MANIFEST.json). Манифест описывает опубликованный комплект. Его запись `README.md` соответствует [RC10.md](RC10.md) в репозитории.
+Параметр `-VerifyRelease` сверяет четыре компонента Meitou и RU2Tool. Пять выходных файлов в `out` можно сравнить с таблицей `artifacts` в [MANIFEST.json](MANIFEST.json). Эта таблица описывает содержимое **опубликованного клиентского ZIP**. Исходники `Sources` совпадают с ZIP побайтно. Публичные инструкции, уведомления и манифест в репозитории учитывают позднейшее разрешение на выпуск.
 
-Папка `out` содержит только файлы запуска. Для игры скачайте [полный комплект RC10](https://github.com/danlee017/Kenshi-Kathun-Frontier/releases/tag/v0.7.0-rc.10). Для проверки установщика следуйте разделу «Автономная проверка установки» в [инструкции Meitou](Sources/MeitouSource/README.md). Используйте отдельную пустую папку. Выпущенный клиент проверяет хеши компонентов и может отклонить изменённую сборку. Не отключайте эти проверки.
+Папка `out` содержит только файлы запуска. Для игры используйте [готовый RC12](https://github.com/danlee017/Kenshi-Kathun-Frontier/releases/tag/v0.7.0-rc.12). Выпущенный клиент проверяет контрольные суммы комплекта и может отклонить изменённую сборку. Не отключайте проверки.
 
-## Что оставить за пределами PR
-
-Не добавляйте игру, моды Workshop, готовые Meitou и RE07, музыку, шрифты, сборки, сохранения, журналы и личные настройки. Перед отправкой проверьте список файлов в **Files changed**.
+Не добавляйте игру, моды Workshop, готовые Meitou, RE_Kenshi и KEP, музыку, шрифты, сборки, сохранения, журналы и личные настройки. Перед отправкой проверьте список файлов в **Files changed**.
 
 Сохраняйте авторство, [GPL-3.0-or-later](LICENSE), [дополнительное разрешение Meitou](Sources/MeitouSource/LICENSE-EXCEPTION.md) и [уведомления о сторонних материалах](NOTICES.md). Лицензия на код не даёт прав на чужие тексты и ресурсы. Для новых материалов укажите источник и основание для распространения.
