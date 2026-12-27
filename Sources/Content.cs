@@ -10,23 +10,14 @@ internal static class Content
     internal const string Marker=".kse-viewer";
     internal const string Owner="Kathun Frontier RC9";
     internal const string Order="KenshiExtensionPlugin.mod\r\nUnknownRegionsAdventures.mod\r\nComDroid.mod\r\nRecruitPrisonersSW.mod\r\nLocalTurretNormal.mod\r\n";
-    const string Plugins="# Defines plugins to load\r\n\r\n# Define plugin folder\r\nPluginFolder=.\\\r\n\r\n# Define plugins\r\nPlugin=RenderSystem_Direct3D11_x64\r\nPlugin=Plugin_ParticleUniverse_x64\r\nPlugin=Plugin_Terrain_x64\nPlugin=RE_Kenshi\n";
+    const string Plugins="PluginFolder=.\\\r\nPlugin=FrontierProfile\r\nPlugin=RenderSystem_Direct3D11_x64\r\nPlugin=Plugin_ParticleUniverse_x64\r\nPlugin=Plugin_Terrain_x64\r\n";
+    const string KepRegistration=@"mods\KenshiExtensionPlugin\RE_Kenshi.json";
+    const string KepJson="""{"PreloadPlugins":["kep-core-preload-x64.dll"],"Plugins":["plugin/KenshiExtensionPlugin.dll"]}""";
     const string Droid=@"mods\ComDroid\ComDroid.mod", Layout=@"data\gui\layout\Kenshi_InventoryAnimalWindow.layout";
     const string Turret=@"mods\LocalTurretNormal\LocalTurretNormal.mod", Moves=@"mods\LocalMoves\LocalMoves.mod";
-    internal const string ExtensionHash="77731A4CAA5BB74CFBD1C4C8EBF08CEC5BFF0FF87B5F548C982FA7EDD27E7E37";
-    internal static byte[] ReadExtension(string app,string module="")
-    {
-        string path=Guard.Local(string.IsNullOrWhiteSpace(module)?Path.Combine(app,"Downloads","RE07","RE_Kenshi.dll"):module);
-        if(!File.Exists(path)) throw new InvalidDataException(@"Для Classic нужна отдельная проверенная RE07 в Downloads\RE07. Обычная RE_Kenshi не подходит. Выберите Meitou.");
-        using var stream=File.OpenRead(path);
-        Guard.SingleLink(stream.SafeFileHandle,path);
-        if(stream.Length!=1443328) throw new InvalidDataException("Неверный размер RE07. Выберите Meitou.");
-        byte[] data=new byte[1443328];
-        stream.ReadExactly(data);
-        Assert(Hash(data)==ExtensionHash,"RE07 • нужна проверенная DLL профиля. Выберите Meitou.");
-        return data;
-    }
+    const string KepMod=@"mods\KenshiExtensionPlugin\KenshiExtensionPlugin.mod";
     const string Settings=@"mods\KenshiExtensionPlugin\plugin\kep_settings.json";
+    const string KepCore=@"mods\KenshiExtensionPlugin\kep_core_settings.json";
     record Entry(string Modes,string Name,long Size,string Hash,long Size2,string? Alt)
     {
         internal bool Accept(long size,string hash)=>(size==Size && hash==Hash) || (size==Size2 && hash==Alt);
@@ -52,7 +43,9 @@ internal static class Content
         if(archives.Contains(@"mods\UnknownRegionsAdventures\Weapons\ranged\BlasterRifles_normal2.dds"))
             throw new InvalidDataException("В Kathun появилась новая текстура турели. Требуется проверка совместимости.");
         foreach(var e in Entries(classic).Where(e=>e.Name is @"data\gamedata.base" or @"data\Newwworld.mod" or @"data\Dialogue.mod" or @"data\rebirth.mod" or Layout
-            or @"locale\en_GB\LC_MESSAGES\main.pot" or "KenshiLib.dll" or "CompressToolsLib.dll" or @"RE_Kenshi\RVAs\Steam_1.0.65.br" ||
+            or @"locale\en_GB\LC_MESSAGES\main.pot" ||
+            classic && (
+                e.Name is @"locale\ru_RU\ru_RU.translation" or @"locale\ru_RU\LC_MESSAGES\main.mo" or "steam_api64.dll" or "steam_appid.txt") ||
             e.Name.StartsWith(@"mods\KenshiExtensionPlugin\",StringComparison.Ordinal) && e.Name.EndsWith(".dll",StringComparison.OrdinalIgnoreCase) ||
             e.Name.StartsWith(@"mods\",StringComparison.Ordinal) && e.Name.EndsWith(".mod",StringComparison.OrdinalIgnoreCase)))
         {
@@ -88,14 +81,14 @@ internal static class Content
     internal static string[] Missing(string root,bool classic)
     {
         var game=Game(root,classic);
-        return Entries(classic).Where(e=>!Derived(e,classic) && e.Name!=Settings && !File.Exists(Path.Combine(game,e.Name)))
+        return Entries(classic).Where(e=>!Derived(e,classic) && !File.Exists(Path.Combine(game,e.Name)))
             .Select(e=>e.Name).ToArray();
     }
-    internal static void CopyGame(Sources src,string root,bool classic,ModArchives archives,string resources,byte[]? extension,IProgress<string> progress,CancellationToken cancel,string[]? missing=null)
+    internal static void CopyGame(Sources src,string root,bool classic,ModArchives archives,string resources,IProgress<string> progress,CancellationToken cancel,string[]? missing=null)
     {
         string game=Game(root,classic);
         var all=Entries(classic);
-        Assert(all.Length==(classic?18838:18672),"Content.tsv");
+        Assert(all.Length==(classic?18825:18672),"Content.tsv");
         if(missing!=null)
         {
             var filter=missing.ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -123,16 +116,23 @@ internal static class Content
             using var input=OpenFile(entry);
             var path=Path.Combine(game,entry.Name);
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            if(Derived(entry,classic) || (classic && entry.Name==Settings))
+            if(Derived(entry,classic) || entry.Name==KepMod)
             {
                 var bytes=new byte[checked((int)entry.Size)];
                 input.ReadExactly(bytes);
                 Assert(input.ReadByte()==-1 && entry.Accept(bytes.Length,Hash(bytes)),entry.Name);
-                if(entry.Name==Settings)
+                if(entry.Name==KepMod)
                 {
-                    var kep=System.Text.Json.Nodes.JsonNode.Parse(bytes)!.AsObject();
-                    kep["combat_techniques_ex"]=true;
-                    Put(Settings,JsonSerializer.SerializeToUtf8Bytes(kep));
+                    // The pinned GitHub and Workshop packages differ only in the revision
+                    // of their empty FCS header. The profile pins the Workshop revision.
+                    if(Hash(bytes)==entry.Alt)
+                    {
+                        Assert(bytes[875]==36,KepMod);
+                        bytes[875]=37;
+                        progress.Report("KEP 0.17.3 • в копии приведён номер заголовка FCS к версии Workshop.");
+                    }
+                    Assert(Hash(bytes)==entry.Hash,KepMod);
+                    Put(KepMod,bytes);
                 }
                 else Put(entry.Name,classic?LocalFix.ComDroid(bytes):LocalFix.Layout(bytes));
             }
@@ -167,14 +167,21 @@ internal static class Content
         {
             Directory.CreateDirectory(Path.Combine(game,"save"));
             Directory.CreateDirectory(Path.Combine(game,@"profile-extra\save"));
-            Text(".viewer-re07","viewer-re07-v1");
+            Text(".frontier-classic","frontier-classic-035-v1");
+            Text(KepRegistration,KepJson);
             Text("Plugins_x64.cfg",Plugins);
             Text(@"data\mods.cfg",Order);
             Text(@"data\__mods.list",string.Concat(Order.Split("\r\n",StringSplitOptions.RemoveEmptyEntries).Select(x=>Path.GetFileNameWithoutExtension(x)+"\r\n")));
+            // These are runtime preferences, absent from a clean KEP release.
+            Text(KepCore,JsonSerializer.Serialize(new{enable_kep=true,enable_patch_system=false}));
+            // The RC4/RC6 Workshop settings explicitly disabled two extensions
+            // that a fresh KEP 0.17.3 would otherwise turn on.
+            Text(Settings,JsonSerializer.Serialize(new{animal_armor=true,combat_techniques_ex=true,
+                crafting_item_extension=false,weapon_extension=false}));
             Text("settings.cfg","language=ru_RU\r\nsteam_language=english\r\nUser save location=0\r\n");
             Text("RE_Kenshi.ini",JsonSerializer.Serialize(new{CheckUpdates=false,IgnoreHash=false,AlwaysReportCrashes=false,
                 EnableEmergencySaves=false,OpenSettingOnStart=false,HeightmapMode=2,SkipSplashScreens=true}));
-            Put("RE_Kenshi.dll",extension ?? throw new InvalidDataException("Нет RE07."));
+            Put("FrontierProfile.dll",Guard.Embedded("FrontierProfile"));
         }
         else
         {
@@ -199,6 +206,20 @@ internal static class Content
         }
     }
 
+    internal static void CheckClassicComponents(string root,CancellationToken token)
+    {
+        ClassicRelease.Check(root,token);
+        foreach(var (name,expected) in new (string,byte[])[]{
+            ("FrontierProfile.dll",Guard.Embedded("FrontierProfile")), (KepRegistration,Encoding.ASCII.GetBytes(KepJson)),
+            ("Plugins_x64.cfg",Encoding.ASCII.GetBytes(Plugins)), (".frontier-classic","frontier-classic-035-v1"u8.ToArray())})
+        {
+            string path=Guard.Local(Path.Combine(root,name));
+            Assert(File.Exists(path) && Guard.Hash(path)==Hash(expected),name);
+        }
+        ClassicRussian.Check(root,token);
+        ClassicInterface.Check(root,token);
+    }
+
     internal static void Check(string root,bool classic,CancellationToken token,bool full=false,IProgress<string>? progress=null)
     {
         Guard.PlainTree(root);
@@ -221,41 +242,28 @@ internal static class Content
             if(Derived(e,classic)) continue;
             var f=new FileInfo(Path.Combine(game,e.Name));
             known.Add(e.Name);
-            if(classic && e.Name==Settings)
-            {
-                Assert(f.Exists && f.Length<64000,f.FullName);
-                using var json=JsonDocument.Parse(File.ReadAllText(f.FullName));
-                Assert(json.RootElement.TryGetProperty("animal_armor",out var armor) && armor.ValueKind==JsonValueKind.True &&
-                    json.RootElement.TryGetProperty("combat_techniques_ex",out var moves) && moves.ValueKind==JsonValueKind.True,
-                    e.Name+" (Animal Armor Slots, Special Combat Techniques)");
-                continue;
-            }
             Assert(f.Exists && (f.Length==e.Size || f.Length==e.Size2),e.Name);
             if(full || f.Extension.ToLowerInvariant() is ".dll" or ".exe" or ".mod" or ".base" or ".br" or ".json" or ".cfg" or ".mo" or ".translation" or ".txt" or ".bnk")
-                Assert(e.Accept(f.Length,Guard.Hash(f.FullName)),e.Name);
+            {
+                var sha=Guard.Hash(f.FullName);
+                Assert(e.Name==KepMod?sha==e.Hash:e.Accept(f.Length,sha),e.Name);
+            }
         }
         progress?.Report($"Сверка файлов   {entries.Length:N0} / {entries.Length:N0}    •    100%");
         Pin(Turret,Hash(LocalFix.Turret()));
         if(classic)
         {
-            Pin("RE_Kenshi.dll",ExtensionHash);
+            progress?.Report("Проверяю Classic RU2, настройки KEP и отдельные папки сохранений…");
+            CheckClassicComponents(root,token);
+            known.UnionWith([ClassicRussian.DictionaryPath,ClassicInterface.Catalog,"FrontierProfile.dll",KepRegistration]);
+            known.UnionWith(ClassicRelease.Files);
             Pin(Droid,"FF01D50A9054A31EEDB66561EFC6E52F4ECC423A0F74E23395E82E89C5ECCB3A");
-            Pin("Plugins_x64.cfg",Hash(Encoding.ASCII.GetBytes(Plugins)));
-            Pin(".viewer-re07",Hash("viewer-re07-v1"u8.ToArray()));
             byte[] order=File.ReadAllBytes(Path.Combine(game,@"data\mods.cfg"));
             Assert(order.SequenceEqual(Encoding.ASCII.GetBytes(Order)) || order.SequenceEqual(Encoding.ASCII.GetBytes(Order.Replace("\r\n","\n"))),"mods.cfg");
-            string kep=Path.Combine(game,@"mods\KenshiExtensionPlugin\kep_core_settings.json");
-            if(File.Exists(kep))
-            {
-                using var flags=JsonDocument.Parse(File.ReadAllText(kep));
-                Assert(flags.RootElement.GetProperty("enable_kep").GetBoolean() && !flags.RootElement.GetProperty("enable_patch_system").GetBoolean(),kep);
-            }
-            var cfg=File.ReadAllLines(Path.Combine(game,"settings.cfg")).Select(x=>x.Split('=',2,StringSplitOptions.TrimEntries)).Where(p=>p.Length==2).ToArray();
-            Assert(cfg.Where(x=>x[0].Equals("User save location",StringComparison.OrdinalIgnoreCase)).Select(x=>x[1]).SequenceEqual(["0"]),"User save location");
-            foreach(var pair in cfg.Where(x=>x[0].Equals("continue",StringComparison.OrdinalIgnoreCase)))
-                Assert(pair[1].IndexOfAny(Path.GetInvalidFileNameChars())<0 && !pair[1].EndsWith('.'),"continue");
-            using var re=JsonDocument.Parse(File.ReadAllText(Path.Combine(game,"RE_Kenshi.ini")));
-            Assert(!re.RootElement.GetProperty("IgnoreHash").GetBoolean(),"IgnoreHash");
+            CheckOptions(game,KepCore,["enable_kep"],["enable_patch_system"]);
+            CheckOptions(game,Settings,["animal_armor","combat_techniques_ex"],["crafting_item_extension","weapon_extension"]);
+            CheckOptions(game,"RE_Kenshi.ini",[],["IgnoreHash","CheckUpdates","AlwaysReportCrashes","EnableEmergencySaves"]);
+            CheckClassicSettings(Path.Combine(game,"settings.cfg"));
             Assert(Directory.Exists(Path.Combine(root,"save")) && Directory.Exists(Path.Combine(root,@"profile-extra\save")),"save");
         }
         else
@@ -280,6 +288,31 @@ internal static class Content
             if(Path.GetExtension(f).ToLowerInvariant() is ".mod" or ".dll" or ".exe" or ".asi" or ".br" or ".bnk" or ".mo" or ".translation" or ".bat" or ".cmd"
                 || Path.GetFileName(f).Equals("meitou.po",StringComparison.OrdinalIgnoreCase) || Path.GetFileName(f).Equals("RE_Kenshi.json",StringComparison.OrdinalIgnoreCase) || Path.GetFileName(f).Equals("meitou.json",StringComparison.OrdinalIgnoreCase))
                 throw new InvalidDataException("Неизвестный файл в изолированной копии — "+rel);
+        }
+    }
+
+    internal static void CheckClassicSettings(string path)
+    {
+        var file=new FileInfo(path);
+        Assert(file.Exists && file.Length is >0 and <=65536,path);
+        var cfg=File.ReadAllLines(path).Select(x=>x.Split('=',2,StringSplitOptions.TrimEntries)).Where(p=>p.Length==2).ToArray();
+        IEnumerable<string> Values(string key)=>cfg.Where(x=>x[0].Equals(key,StringComparison.OrdinalIgnoreCase)).Select(x=>x[1]);
+        Assert(Values("User save location").SequenceEqual(["0"]),"settings.cfg • User save location=0");
+        Assert(Values("language").SequenceEqual(["ru_RU"]),"settings.cfg • language=ru_RU");
+        foreach(string slot in Values("continue"))
+            Assert(slot.IndexOfAny(Path.GetInvalidFileNameChars())<0 && !slot.EndsWith('.'),"settings.cfg • continue");
+    }
+
+    static void CheckOptions(string root,string relative,string[] enabled,string[] disabled)
+    {
+        var file=new FileInfo(Path.Combine(root,relative));
+        Assert(file.Exists && file.Length is >0 and <65536,relative);
+        using var doc=JsonDocument.Parse(File.ReadAllBytes(file.FullName),new JsonDocumentOptions{AllowDuplicateProperties=false});
+        foreach(var key in enabled.Concat(disabled))
+        {
+            bool expected=enabled.Contains(key);
+            Assert(doc.RootElement.ValueKind==JsonValueKind.Object && doc.RootElement.TryGetProperty(key,out var option) &&
+                option.ValueKind==(expected?JsonValueKind.True:JsonValueKind.False),relative+" • "+key+"="+expected.ToString().ToLowerInvariant());
         }
     }
 }

@@ -19,8 +19,8 @@ using System.Windows.Media;
 [assembly: AssemblyTitle("Frontier Client")]
 [assembly: AssemblyProduct("Kenshi: Kathun Frontier")]
 [assembly: AssemblyCompany("Dantos50")]
-[assembly: AssemblyVersion("0.7.0.10")]
-[assembly: AssemblyInformationalVersion("0.7.0-rc.10")]
+[assembly: AssemblyVersion("0.7.0.12")]
+[assembly: AssemblyInformationalVersion("0.7.0-rc.12")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2")]
 
 internal static class Prepare
@@ -54,6 +54,9 @@ internal static class Prepare
         {
             "Frontier Client.exe", "README.md", "MANIFEST.json", "LICENSE", "NOTICES.md", "С чего начать.txt",
             "Sources/Content.tsv", "Sources/MeitouSource/LICENSE", "Sources/MeitouSource/SHA256SUMS.txt",
+            "Sources/ClassicRussian.cs", "Sources/ClassicInterface.cs", "Sources/ClassicRelease.cs",
+            "Sources/FrontierProfile/FrontierProfile.cpp", "Sources/FrontierProfile/ProfileRoot.h",
+            "Sources/FrontierProfile/KenshiLib.def", "Sources/FrontierProfile/Build.ps1",
             "Sources/Bootstrap/Prepare.cs", "Sources/Setup.cs", "Sources/MainWindow.xaml", "Sources/Theme.xaml",
             "Sources/Assets/Frontier.ico", "Sources/Assets/Mark.png", "Sources/Assets/Frontier.png"
         };
@@ -327,14 +330,11 @@ internal static class Prepare
         Console.SetError(new StreamWriter(Console.OpenStandardError(), utf8) { AutoFlush = true });
         if (args.Length != 1) return 2;
         var mode = args[0].ToLowerInvariant();
-        if (mode.EndsWith("-classic", StringComparison.Ordinal))
-        {
-            Console.Error.WriteLine("Classic в разработке и пока недоступен. Выберите Meitou.");
-            return 2;
-        }
         string command = null;
         foreach (var action in new[] { "install", "verify", "repair" })
-            if (mode == "/" + action + "-meitou") command = "--" + action + " meitou";
+        foreach (var edition in new[] { "classic", "meitou" })
+            if (mode == "/" + action + "-" + edition) command = "--" + action + " " + edition;
+        if (mode == "/check-classic") command = "--check classic";
         if (command == null && mode != "/check" && mode != "/runtime") return 2;
         try { CheckPackage(); }
         catch (Exception ex) { Console.Error.WriteLine(ex.Message); return 10; }
@@ -397,7 +397,7 @@ internal static class Prepare
             var panel = new DockPanel { Margin = new Thickness(26,20,26,22) };
             panel.Children.Add(new TextBlock
             {
-                Text = "FRONTIER CLIENT     /     RC10", Foreground = Gold, FontSize = 13, FontWeight = FontWeights.SemiBold
+                Text = "FRONTIER CLIENT     /     RC12", Foreground = Gold, FontSize = 13, FontWeight = FontWeights.SemiBold
             });
             title.Margin = new Thickness(0,8,0,6);
             panel.Children.Add(title);

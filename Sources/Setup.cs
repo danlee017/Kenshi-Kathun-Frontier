@@ -2,17 +2,17 @@ using System.IO;
 
 namespace Viewer;
 
-internal sealed record Setup(string Game,string Extensions,InputOptions Inputs)
+internal sealed record Setup(string Game,InputOptions Inputs)
 {
     internal static Setup FromEnvironment(string app,bool classic)
     {
         static string Read(string key)=>Environment.GetEnvironmentVariable(key)?.Trim()??"";
-        var offline=!classic && Read("KSE_OFFLINE")=="1";
+        var offline=Read("KSE_OFFLINE")=="1";
         var game=Read("KENSHI_PATH");
         if(game=="") game=Sources.Detect(offline).FirstOrDefault()??"";
         var paths=Sources.Needs(classic).ToDictionary(p=>p.Folder,p=>Read("KSE_MOD_"+p.Id));
-        return new(game,classic?Read("KSE_EXTENSIONS"):"",
-            new(offline,paths,Path.Combine(app,"LocalMods"),classic?"":Read("KSE_CLIENT"),classic?Read("KSE_RE07"):""));
+        return new(game,
+            new(offline,paths,Path.Combine(app,"LocalMods"),classic?"":Read("KSE_CLIENT"),classic?Read("KSE_RE_ZIP"):""));
     }
 
     sealed class Output : IProgress<string>
@@ -36,9 +36,9 @@ internal sealed record Setup(string Game,string Extensions,InputOptions Inputs)
                     throw new IOException("Нет недостающих ресурсов. Для полной переустановки откройте лаунчер.");
                 var setup=FromEnvironment(app,classic);
                 if(string.IsNullOrEmpty(setup.Game)) throw new IOException("Укажите свою папку Kenshi в KENSHI_PATH.");
-                profile.Install(setup.Game,setup.Extensions,setup.Inputs,new Output(),cts.Token,action=="repair").GetAwaiter().GetResult();
+                profile.Install(setup.Game,setup.Inputs,new Output(),cts.Token,action=="repair",checkSources:action=="check").GetAwaiter().GetResult();
             }
-            Console.WriteLine("Готово  •  "+profile.Root);
+            Console.WriteLine(action=="check"?"Проверены локальные источники Classic. Установка и загрузка из сети не выполнялись.":"Готово  •  "+profile.Root);
             return 0;
         }
         catch(OperationCanceledException){Console.Error.WriteLine("Отменено.");return 20;}

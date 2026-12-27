@@ -10,11 +10,10 @@ internal sealed class Profiles
     internal readonly bool Classic;
     internal bool Installed=>Directory.Exists(Root);
     readonly string App;
-    string Name=>Classic?"ClassicRE07":"Reworked05";
-    string Signature=>Content.Owner+" / "+Name;
+    string Name=>Classic?"Classic035":"Reworked05";
+    string Signature=>(Classic?"Kathun Frontier RC12":Content.Owner)+" / "+Name;
     public Profiles(string app,bool classic)
     {
-        if(classic) throw new NotSupportedException("Classic в разработке и пока недоступен. Выберите Meitou.");
         Classic=classic;
         App=Guard.Local(app);
         Work=Guard.Local(Path.Combine(App,"Viewer05","Workspace"));
@@ -93,22 +92,40 @@ internal sealed class Profiles
             if(Guard.Hash(file)!=Guard.Hash(dest)) throw new IOException("Не удалось сверить копию сохранения.");
         }
     }
-    internal async Task Install(string game,string extension,InputOptions inputs,IProgress<string> progress,CancellationToken token,bool missingOnly=false,Func<bool>? confirmDownload=null)
+    internal async Task Install(string game,InputOptions inputs,IProgress<string> progress,CancellationToken token,bool missingOnly=false,Func<bool>? confirmDownload=null,bool checkSources=false)
     {
         token.ThrowIfCancellationRequested();
         Idle();
-        progress.Report("Проверяю игру, зависимости и свободное место…");
-        var extensionBytes=Classic?Content.ReadExtension(App,inputs.Module):null;
-        var sources=Sources.Find(game,extension,Classic,inputs);
+        progress.Report(checkSources?"Проверяю источники Classic без установки…":"Проверяю игру, зависимости и свободное место…");
+        var sources=Sources.Find(game,Classic,inputs);
         progress.Report(sources.Platform+" • проверяю файлы "+(Classic?"Classic":"Meitou"));
         foreach(var mod in sources.Mods) progress.Report(mod.Key+"  —  "+mod.Value);
-        if(Classic) progress.Report("RE07 проверена. Проверяю Steam 1.0.65 и библиотеки в "+sources.Extensions);
-        foreach(var dir in sources.Mods.Values.Append(sources.Game).Append(sources.Extensions))
+        foreach(var dir in sources.Mods.Values.Append(sources.Game))
             if(Guard.Inside(Work,dir)||Guard.Inside(dir,Work)) throw new IOException("Распакуйте лаунчер отдельно от игры и её модов.");
-        if(Installed) { Own(Root); Guard.PlainTree(Root); }
         using var archives=new ModArchives(sources,token);
         var resources=Content.Preflight(sources,Classic,archives);
+        if(Classic) progress.Report("Сверены Steam EXE, KEP 0.17.3, моды и русская локаль.");
+        if(checkSources)
+        {
+            string? zip=ClassicRelease.SelectArchive(App,inputs,true);
+            progress.Report(zip==null?"RE_Kenshi 0.3.5 • загрузка и проверка только при установке с GitHub.":"Сверен SHA-256 архива RE_Kenshi 0.3.5 • "+zip);
+            return;
+        }
+        if(Installed) { Own(Root); Guard.PlainTree(Root); }
         var missing=Installed?Content.Missing(Root,Classic):[];
+        if(Classic && missing.Length>0)
+        {
+            try
+            {
+                Content.CheckClassicComponents(Root,token);
+            }
+            catch(InvalidDataException)
+            {
+                if(missingOnly) throw new IOException("Повреждены компоненты Classic. Откройте «Восстановить» в клиенте для полной пересборки.");
+                progress.Report("Повреждены ресурсы и компоненты Classic. Пересобираю профиль с резервной копией…");
+                missing=[];
+            }
+        }
         if(missingOnly && missing.Length==0) throw new IOException("Состав профиля изменился. Повторите проверку.");
         if(missing.Length==0 && new DriveInfo(Path.GetPathRoot(Work)!).AvailableFreeSpace<20L*1024*1024*1024)
             throw new IOException("Освободите 20 ГиБ под новую копию.");
@@ -123,7 +140,7 @@ internal sealed class Profiles
             if(missing.Length!=0)
             {
                 progress.Report($"Проверяю недостающие файлы ({missing.Length})…");
-                Content.CopyGame(sources,stage,Classic,archives,resources,extensionBytes,progress,token,missing);
+                Content.CopyGame(sources,stage,Classic,archives,resources,progress,token,missing);
                 token.ThrowIfCancellationRequested();
                 Idle();
                 Own(Root);
@@ -138,7 +155,20 @@ internal sealed class Profiles
                 Check(token,progress:progress);
                 return;
             }
-            if(!Classic)
+            if(Classic)
+            {
+                var zip=ClassicRelease.SelectArchive(App,inputs,false);
+                if(zip==null)
+                {
+                    token.ThrowIfCancellationRequested();
+                    if(confirmDownload!=null && !confirmDownload()) throw new OperationCanceledException();
+                    progress.Report("Загрузка с GitHub • BFrizzleFoShizzle/RE_Kenshi v0.3.5 • "+ClassicRelease.ZipName);
+                }
+                else progress.Report("Локальный архив RE_Kenshi 0.3.5 • "+zip);
+                await ClassicRelease.InstallAsync(stage,Path.Combine(sources.Game,Sources.SteamName),zip,progress,token).ConfigureAwait(false);
+                progress.Report("Сверены SHA-256 архива, Steam 1.0.65 в отдельной копии и компоненты RE_Kenshi 0.3.5.");
+            }
+            else
             {
                 var zip=MeitouRelease.Folder+".zip";
                 var offline=Guard.Local(inputs.Client.Length==0?Path.Combine(App,"Downloads",zip):inputs.Client);
@@ -157,13 +187,19 @@ internal sealed class Profiles
                 await MeitouClient.InstallAsync(stage,cached,progress,token).ConfigureAwait(false);
             }
             progress.Report("Копирую данные Kenshi и моды с проверкой SHA-256…");
-            Content.CopyGame(sources,stage,Classic,archives,resources,extensionBytes,progress,token);
-            if(!Classic) MeitouClient.InstallRussian(stage,progress,token);
+            Content.CopyGame(sources,stage,Classic,archives,resources,progress,token);
+            if(Classic)
+            {
+                ClassicRussian.Install(stage,progress,token);
+                ClassicInterface.Install(stage,progress,token);
+            }
+            else MeitouClient.InstallRussian(stage,progress,token);
             if(Installed)
             {
                 progress.Report("Копирую сохранения этого профиля и сверяю SHA-256…");
                 foreach(var sub in Classic?new[]{"save",@"profile-extra\save"}:new[]{@"Play\home\save"})
                     Transfer(Path.Combine(Root,sub),Path.Combine(stage,sub),token);
+                if(Classic) PreserveClassic(stage,progress);
             }
             progress.Report("Проверяю порядок модов, изоляцию и итоговые файлы…");
             Content.Check(stage,Classic,token,progress:progress);
@@ -177,8 +213,9 @@ internal sealed class Profiles
             token.ThrowIfCancellationRequested();
             File.WriteAllText(Path.Combine(stage,"installation.json"),JsonSerializer.Serialize(new{profile=Name,installedUtc=DateTime.UtcNow,
                 manifest=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Guard.Embedded("Content"))),
-                selection=new Setup(game,extension,inputs),source=sources.Platform,audioFile=Classic?null:sources.AssetExe,offline=inputs.Offline,
-                mods=Sources.Needs(Classic).Select(p=>new{p.Id,p.Name,reference=p.Revision,localZip=Sources.IsZip(sources.Mods[p.Folder])}),client=Classic?"Steam 1.0.65 + RE07":"0.47.1 Frontier RU2",
+                selection=new Setup(game,inputs),source=sources.Platform,audioFile=Classic?null:sources.AssetExe,offline=inputs.Offline,
+                mods=Sources.Needs(Classic).Select(p=>new{p.Id,p.Name,reference=p.Revision,localZip=Sources.IsZip(sources.Mods[p.Folder])}),client=Classic?"Steam 1.0.65 + RE_Kenshi 0.3.5 + KEP 0.17.3 + Frontier RU2":"0.47.1 Frontier RU2",
+                classicRelease=Classic?new{url=ClassicRelease.Url,zip=ClassicRelease.ZipHash,profile=Guard.Hash(Path.Combine(stage,"FrontierProfile.dll"))}:null,
                 module=Guard.Hash(Path.Combine(stage,Classic?"RE_Kenshi.dll":@"Play\"+MeitouRelease.BinFolder+@"\Meitou.Core.dll"))}));
             Commit(stage);
         }
@@ -192,6 +229,36 @@ internal sealed class Profiles
             }
         }
     }
+    // Keep only this profile's own game preferences. Rebuild RE and KEP settings
+    // from the recipe and leave damaged input in the archived profile.
+    void PreserveClassic(string stage,IProgress<string> progress)
+    {
+        foreach(string name in new[]{"controls.cfg","kenshi.cfg","settings.cfg"})
+        {
+            string path=Guard.Local(Path.Combine(Root,name));
+            if(!File.Exists(path)) continue;
+            using var input=File.OpenRead(path);
+            Guard.SingleLink(input.SafeFileHandle,path);
+            if(input.Length is 0 or >65536)
+            {
+                progress.Report("Неверный размер "+name+". Исходный файл останется в резервной копии.");
+                continue;
+            }
+            if(name=="settings.cfg")
+            {
+                try { Content.CheckClassicSettings(path); }
+                catch(InvalidDataException ex)
+                {
+                    progress.Report("Возвращаю безопасные настройки. Прежние останутся в резерве. "+ex.Message);
+                    continue;
+                }
+            }
+            string copy=Guard.Local(Path.Combine(stage,name));
+            File.Copy(path,copy,name=="settings.cfg");
+            if(Guard.Hash(copy)!=Guard.Hash(path)) throw new IOException("Изменились настройки "+name);
+        }
+    }
+
     internal Setup? Previous()
     {
         if(!Ready()) return null;
@@ -217,7 +284,7 @@ internal sealed class Profiles
             MeitouClient.Check(Root,token);
         }
     }
-    // RE07 appends to one log across restarts. A reused PID is insufficient.
+    // The profile log is appended across restarts. A reused PID is insufficient.
     static bool KepStarted(string log,long offset,int pid,string root)
     {
         if(!File.Exists(log)) return false;
@@ -228,11 +295,25 @@ internal sealed class Profiles
             stream.Position=offset;
             using var reader=new StreamReader(stream);
             string prefix=$@"{pid} started {root}\mods\KenshiExtensionPlugin\";
-            bool preload=false;
+            bool verified=false,official=false,filtered=false,preload=false,saves=false,fcs=false;
+            int active=0;
+            var mods=Content.Order.Split("\r\n",StringSplitOptions.RemoveEmptyEntries);
             while(reader.ReadLine() is { } line)
             {
-                if(line==prefix+"kep-core-preload-x64.dll 324a5c2626a813c03d95a507f770f1dfc1aec62c5dde6b08cfb494e582f25a9a") preload=true;
-                if(preload && line==prefix+@"plugin\KenshiExtensionPlugin.dll 74c028ae13c1d9584857e1f5c0945782c5c40989f9bbb4caa07541a1724c2e59") return true;
+                if(line.Equals($"{pid} verified {root}",StringComparison.OrdinalIgnoreCase)) verified=true;
+                if(line==$"{pid} official RE_Kenshi 0.3.5 ready") official=verified;
+                if(line.StartsWith($"{pid} before RE preload: 5 local, ",StringComparison.Ordinal)) filtered=official;
+                if(line.Equals($@"{pid} saves {root}\save\ secondary {root}\profile-extra\save\",StringComparison.OrdinalIgnoreCase)) saves=true;
+                if(line.Equals(prefix+"kep-core-preload-x64.dll 324a5c2626a813c03d95a507f770f1dfc1aec62c5dde6b08cfb494e582f25a9a",StringComparison.OrdinalIgnoreCase)) preload=filtered;
+                if(line==$"{pid} FCS selection verified") fcs=true;
+                if(line.StartsWith($"{pid} active ",StringComparison.Ordinal))
+                {
+                    if(active>=mods.Length) return false;
+                    string name=Path.GetFileNameWithoutExtension(mods[active++]);
+                    if(line!=$"{pid} active {name} mods/{name}") return false;
+                }
+                if(line.Equals(prefix+@"plugin\KenshiExtensionPlugin.dll 74c028ae13c1d9584857e1f5c0945782c5c40989f9bbb4caa07541a1724c2e59",StringComparison.OrdinalIgnoreCase))
+                    return verified && preload && saves && fcs && active==mods.Length;
             }
         }
         catch(Exception e) when(e is IOException or UnauthorizedAccessException) { return false; }
@@ -264,7 +345,8 @@ internal sealed class Profiles
         if(Classic && Process.GetProcessesByName("steam").Length==0)
             throw new IOException("Откройте Steam, войдите и снова нажмите «Играть».");
         token.ThrowIfCancellationRequested();
-        var psi=Classic?new ProcessStartInfo(Path.Combine(Root,"RE_Kenshi.exe")){WorkingDirectory=Root,UseShellExecute=false,CreateNoWindow=true}:MeitouClient.StartInfo(Root);
+        var psi=Classic?new ProcessStartInfo(Path.Combine(Root,Sources.SteamName)){WorkingDirectory=Root,UseShellExecute=false,CreateNoWindow=true}:MeitouClient.StartInfo(Root);
+        if(Classic) psi.ArgumentList.Add("--norestart");
         psi.RedirectStandardOutput=psi.RedirectStandardError=!Classic;
         var session=Guard.Local(Path.Combine(Root,"Play","Sessions",Guid.NewGuid().ToString("N")));
         if(!Classic) Directory.CreateDirectory(session);
@@ -273,7 +355,7 @@ internal sealed class Profiles
         var saveLog=Classic?Guard.Local(Path.Combine(Root,"save.log")):"";
         var guiLog=Classic?Guard.Local(Path.Combine(Root,"MyGUI.log")):"";
         long offset=Classic && File.Exists(saveLog)?new FileInfo(saveLog).Length:0;
-        var log=Classic?Guard.Local(Path.Combine(Root,"RE07.log")):"";
+        var log=Classic?Guard.Local(Path.Combine(Root,"FrontierProfile.log")):"";
         long logOffset=Classic && File.Exists(log)?new FileInfo(log).Length:0;
         progress.Report("Журнал игры • "+(Classic?log:session));
         starting();
@@ -288,7 +370,7 @@ internal sealed class Profiles
             if(Classic && !active && KepStarted(log,logOffset,proc.Id,Root))
             {
                 active=true;
-                progress.Report($"Classic   •   PID {proc.Id}   •   RE07 и KEP подключены.");
+                progress.Report($"Classic   •   PID {proc.Id}   •   RE_Kenshi 0.3.5, KEP, 5 модов и обе папки сохранений подтверждены.");
             }
         }
         if(Classic && !active) active=KepStarted(log,logOffset,proc.Id,Root);
@@ -300,7 +382,7 @@ internal sealed class Profiles
             catch(Exception e) when(e is IOException or UnauthorizedAccessException) { /* report original code below */ }
         }
         if(proc.ExitCode!=0 && !menuExit) throw new IOException($"Игра завершилась с кодом 0x{proc.ExitCode:X8}. Журнал — {(Classic?log:session)}");
-        if(Classic && !active) throw new IOException("Нет подтверждения запуска KEP. См. RE07.log в профиле.");
+        if(Classic && !active) throw new IOException("Не подтверждены RE_Kenshi 0.3.5, KEP, порядок модов или пути сохранений. Проверьте FrontierProfile.log в профиле.");
         return proc.ExitCode;
     }
 }
