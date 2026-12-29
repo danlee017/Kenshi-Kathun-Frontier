@@ -11,7 +11,7 @@
     <UseWPF>true</UseWPF>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>0.7.0-rc.12</Version>
+    <Version>0.7.0-rc.13</Version>
     <DebugType>none</DebugType>
     <Product>Frontier Client</Product>
     <AssemblyTitle>Frontier Client</AssemblyTitle>

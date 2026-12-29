@@ -72,7 +72,7 @@ internal static partial class MeitouClient
 
     internal static void InstallRussian(string stage, IProgress<string> progress, CancellationToken token)
     {
-        progress.Report("RU2 • подключаю 16 177 полей, навыки и шрифты из вашей Kenshi…");
+        progress.Report("RU2 • подключаю 16 288 полей, навыки и шрифты из вашей Kenshi…");
         RussianFiles(LocalPath(stage), true, token);
     }
 
@@ -85,7 +85,7 @@ internal static partial class MeitouClient
         const string fontHash = "A4F614A2EA9D13140EFBE4B091E44222566A8F1045FADE54A6A8B1B0EC8D7861";
         var files = new Dictionary<string, string>(StringComparer.Ordinal)
         {
-            [dictionary] = "A17A49DBCB98F1A262BD7C795A33CD56F3A34E90384F9361F04C2028447462E0",
+            [dictionary] = "5BE083FCEBBC46E674DD140DEBE8DF2D1F7A6C78825A7177BE427170BAE298D5",
             [messages] = "DE31049A735B12FBBC4FB21784F5A4FC6B58A1B8BF61ADDF4698E3CD5B2ACEA3",
             ["Ui/namesF.txt"] = "95F09EC9A2B6BEDA626F746E361A4067576D5C4AB3D280201ABEDCC5D7739842",
             ["Ui/namesM.txt"] = "45DDCAA451F0F0E9146D43B106455A11770D6EB70D7F06C156BEBC18704AA87D",

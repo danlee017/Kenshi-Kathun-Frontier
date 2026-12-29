@@ -1,4 +1,4 @@
-// Frontier Client RC9. Only the local profile, no command-line display overrides.
+// Frontier Client RC13. Only the local profile, no command-line display overrides.
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Frontier RU2, 2026-12-26. Five verified mods, separate profile. Loaded only by the separate copy of the client.
 using System.Reflection;
@@ -67,7 +67,7 @@ internal static class KathunScope
         string path = Path.Combine(new DirectoryInfo(AppContext.BaseDirectory).Parent!.FullName, "FrontierRU2", "Kathun.ru_RU.translation");
         using var stream = File.OpenRead(path);
         string digest = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(stream));
-        if (digest != "A17A49DBCB98F1A262BD7C795A33CD56F3A34E90384F9361F04C2028447462E0") throw new InvalidDataException("Invalid RU2 translation");
+        if (digest != "5BE083FCEBBC46E674DD140DEBE8DF2D1F7A6C78825A7177BE427170BAE298D5") throw new InvalidDataException("Invalid RU2 translation");
         string ui = Path.Combine(Path.GetDirectoryName(path)!, "Ui");
         var files = new Dictionary<string,string>(StringComparer.Ordinal)
         {

@@ -15,7 +15,6 @@ internal static class Content
     const string KepJson="""{"PreloadPlugins":["kep-core-preload-x64.dll"],"Plugins":["plugin/KenshiExtensionPlugin.dll"]}""";
     const string Droid=@"mods\ComDroid\ComDroid.mod", Layout=@"data\gui\layout\Kenshi_InventoryAnimalWindow.layout";
     const string Turret=@"mods\LocalTurretNormal\LocalTurretNormal.mod", Moves=@"mods\LocalMoves\LocalMoves.mod";
-    const string KepMod=@"mods\KenshiExtensionPlugin\KenshiExtensionPlugin.mod";
     const string Settings=@"mods\KenshiExtensionPlugin\plugin\kep_settings.json";
     const string KepCore=@"mods\KenshiExtensionPlugin\kep_core_settings.json";
     record Entry(string Modes,string Name,long Size,string Hash,long Size2,string? Alt)
@@ -38,7 +37,7 @@ internal static class Content
     static bool Derived(Entry e,bool classic)=>classic?e.Name==Droid:e.Name==Layout;
 
     const string ResourceHash="65DD803D64A18958EA30DDB7EC5F0512B6EF15971A5801F1B446B07B3494028A";
-    internal static string Preflight(Sources src,bool classic,ModArchives archives)
+    internal static string Preflight(Sources src,bool classic,ModArchives archives,bool pendingKep=false)
     {
         if(archives.Contains(@"mods\UnknownRegionsAdventures\Weapons\ranged\BlasterRifles_normal2.dds"))
             throw new InvalidDataException("В Kathun появилась новая текстура турели. Требуется проверка совместимости.");
@@ -47,8 +46,9 @@ internal static class Content
             classic && (
                 e.Name is @"locale\ru_RU\ru_RU.translation" or @"locale\ru_RU\LC_MESSAGES\main.mo" or "steam_api64.dll" or "steam_appid.txt") ||
             e.Name.StartsWith(@"mods\KenshiExtensionPlugin\",StringComparison.Ordinal) && e.Name.EndsWith(".dll",StringComparison.OrdinalIgnoreCase) ||
-            e.Name.StartsWith(@"mods\",StringComparison.Ordinal) && e.Name.EndsWith(".mod",StringComparison.OrdinalIgnoreCase)))
+            e.Name.StartsWith(@"mods\",StringComparison.Ordinal) && (e.Name.EndsWith(".mod",StringComparison.OrdinalIgnoreCase) || e.Name.EndsWith("editor_data_clone.xml",StringComparison.OrdinalIgnoreCase))))
         {
+            if(pendingKep && e.Name.StartsWith(@"mods\KenshiExtensionPlugin\",StringComparison.Ordinal)) continue;
             using var zipped=archives.Open(e.Name,e.Size,e.Size2);
             if(zipped!=null)
             {
@@ -66,7 +66,14 @@ internal static class Content
                 continue;
             }
             var file=new FileInfo(Guard.Local(src.Resolve(e.Name)));
-            Assert(file.Exists && (file.Length==e.Size || file.Length==e.Size2) && e.Accept(file.Length,Guard.Hash(file.FullName)),file.FullName);
+            if(!file.Exists || (file.Length!=e.Size && file.Length!=e.Size2) || !e.Accept(file.Length,Guard.Hash(file.FullName)))
+            {
+                if(e.Name.StartsWith(@"mods\KenshiExtensionPlugin\",StringComparison.Ordinal))
+                    throw new InvalidDataException("Нужен KEP "+ClassicRelease.KepTag+". Стандартная версия Workshop 0.17.3 не подходит. Нажмите «Авто» у KEP.");
+                if(e.Name.StartsWith(@"mods\RecruitPrisonersSW\",StringComparison.Ordinal))
+                    throw new InvalidDataException("Не совпадает "+file.Name+". Для RC13 нужен Project Kathun Reworked v124. Дождитесь загрузки в Steam и нажмите «Обновить».");
+                Assert(false,file.FullName);
+            }
         }
         if(classic) return "";
         string resources=Guard.Local(Path.Combine(src.Game,"resources.cfg"));
@@ -88,7 +95,7 @@ internal static class Content
     {
         string game=Game(root,classic);
         var all=Entries(classic);
-        Assert(all.Length==(classic?18825:18672),"Content.tsv");
+        Assert(all.Length==(classic?18827:18673),"Content.tsv");
         if(missing!=null)
         {
             var filter=missing.ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -116,25 +123,12 @@ internal static class Content
             using var input=OpenFile(entry);
             var path=Path.Combine(game,entry.Name);
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            if(Derived(entry,classic) || entry.Name==KepMod)
+            if(Derived(entry,classic))
             {
                 var bytes=new byte[checked((int)entry.Size)];
                 input.ReadExactly(bytes);
                 Assert(input.ReadByte()==-1 && entry.Accept(bytes.Length,Hash(bytes)),entry.Name);
-                if(entry.Name==KepMod)
-                {
-                    // The pinned GitHub and Workshop packages differ only in the revision
-                    // of their empty FCS header. The profile pins the Workshop revision.
-                    if(Hash(bytes)==entry.Alt)
-                    {
-                        Assert(bytes[875]==36,KepMod);
-                        bytes[875]=37;
-                        progress.Report("KEP 0.17.3 • в копии приведён номер заголовка FCS к версии Workshop.");
-                    }
-                    Assert(Hash(bytes)==entry.Hash,KepMod);
-                    Put(KepMod,bytes);
-                }
-                else Put(entry.Name,classic?LocalFix.ComDroid(bytes):LocalFix.Layout(bytes));
+                Put(entry.Name,classic?LocalFix.ComDroid(bytes):LocalFix.Layout(bytes));
             }
             else
             {
@@ -175,8 +169,8 @@ internal static class Content
             // These are runtime preferences, absent from a clean KEP release.
             Text(KepCore,JsonSerializer.Serialize(new{enable_kep=true,enable_patch_system=false}));
             // The RC4/RC6 Workshop settings explicitly disabled two extensions
-            // that a fresh KEP 0.17.3 would otherwise turn on.
-            Text(Settings,JsonSerializer.Serialize(new{animal_armor=true,combat_techniques_ex=true,
+            // that a fresh installation would otherwise turn on.
+            Text(Settings,JsonSerializer.Serialize(new{animal_armor=true,combat_techniques_ex=true,dialogue_condition_ex=true,dialogue_action_ex=true,
                 crafting_item_extension=false,weapon_extension=false}));
             Text("settings.cfg","language=ru_RU\r\nsteam_language=english\r\nUser save location=0\r\n");
             Text("RE_Kenshi.ini",JsonSerializer.Serialize(new{CheckUpdates=false,IgnoreHash=false,AlwaysReportCrashes=false,
@@ -243,10 +237,10 @@ internal static class Content
             var f=new FileInfo(Path.Combine(game,e.Name));
             known.Add(e.Name);
             Assert(f.Exists && (f.Length==e.Size || f.Length==e.Size2),e.Name);
-            if(full || f.Extension.ToLowerInvariant() is ".dll" or ".exe" or ".mod" or ".base" or ".br" or ".json" or ".cfg" or ".mo" or ".translation" or ".txt" or ".bnk")
+            if(full || f.Extension.ToLowerInvariant() is ".dll" or ".exe" or ".mod" or ".base" or ".br" or ".json" or ".cfg" or ".mo" or ".translation" or ".txt" or ".bnk" or ".xml" or ".def")
             {
                 var sha=Guard.Hash(f.FullName);
-                Assert(e.Name==KepMod?sha==e.Hash:e.Accept(f.Length,sha),e.Name);
+                Assert(e.Accept(f.Length,sha),e.Name);
             }
         }
         progress?.Report($"Сверка файлов   {entries.Length:N0} / {entries.Length:N0}    •    100%");
@@ -261,7 +255,7 @@ internal static class Content
             byte[] order=File.ReadAllBytes(Path.Combine(game,@"data\mods.cfg"));
             Assert(order.SequenceEqual(Encoding.ASCII.GetBytes(Order)) || order.SequenceEqual(Encoding.ASCII.GetBytes(Order.Replace("\r\n","\n"))),"mods.cfg");
             CheckOptions(game,KepCore,["enable_kep"],["enable_patch_system"]);
-            CheckOptions(game,Settings,["animal_armor","combat_techniques_ex"],["crafting_item_extension","weapon_extension"]);
+            CheckOptions(game,Settings,["animal_armor","combat_techniques_ex","dialogue_condition_ex","dialogue_action_ex"],["crafting_item_extension","weapon_extension"]);
             CheckOptions(game,"RE_Kenshi.ini",[],["IgnoreHash","CheckUpdates","AlwaysReportCrashes","EnableEmergencySaves"]);
             CheckClassicSettings(Path.Combine(game,"settings.cfg"));
             Assert(Directory.Exists(Path.Combine(root,"save")) && Directory.Exists(Path.Combine(root,@"profile-extra\save")),"save");

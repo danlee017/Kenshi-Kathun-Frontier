@@ -1,4 +1,8 @@
-# MeitouClient 0.47.1 в Frontier Client RC9
+# MeitouClient 0.47.1 в Frontier Client RC13
+
+## RC13 · 29 декабря 2026
+
+Для Reworked 124 обновлены словарь RU2 и его проверка в Core. В Simulation файл `Animal07/source/DialogueSystem.Choice.cs` добавляет отбор по точному ID персонажа и подрасы, учитывает видимых членов отряда и проверку без смены собеседника при подстановке слов. Клиент использует собственные записи FCS. Библиотеки KEP и RE в Meitou не загружаются. Ниже сохранена история предыдущих версий.
 
 Клиент и исходные модули разработали [VlcekM и участники MeitouClient](https://github.com/VlcekM/MeitouClient/tree/8b7f38c2a76755ebafa74a0a595fff2e6a778463). Зафиксированы тег [v0.47.1](https://github.com/VlcekM/MeitouClient/releases/tag/v0.47.1) и коммит `8b7f38c2a76755ebafa74a0a595fff2e6a778463`. Этот выпуск включает изменения двух библиотек и установщик перевода. Для игры достаточно открыть Frontier Client. Команды ниже предназначены для разработчиков.
 

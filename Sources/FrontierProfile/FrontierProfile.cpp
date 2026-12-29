@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Frontier Client, 2026-12-27. Standalone OGRE profile plugin, built against KenshiLib.
+// Frontier Client, 2026-12-29. Standalone OGRE profile plugin, built against KenshiLib.
 // Reuses the local Viewer's mod selection and save directory checks.
 // No RE sources or game binaries are linked here. RE owns both KEP entry points.
 // Init is an internal, version-specific host API. Needed before RE initializes
@@ -30,17 +30,17 @@ std::string root, kep;
 const char* names[] = {"KenshiExtensionPlugin", "UnknownRegionsAdventures", "ComDroid", "RecruitPrisonersSW", "LocalTurretNormal"};
 const unsigned total = sizeof(names)/sizeof(*names);
 const char* hashes[] = {
-    "8e14aec556159c3d0f6e7a743cb59b5b31f6edbf361713f0969bec07ac20a92b",
+    "d7b28d02ab4f5c24b3a701c74c35cc2bad5bcf367549ffd4cbdf31934fb4d208",
     "b40a00f00f69d9a0a28cff2dc30ad51ea5b052b70ef41de9bc29b46932f624fc",
     "ff01d50a9054a31eedb66561efc6e52f4ecc423a0f74e23395e82e89c5eccb3a",
-    "1a2fd72124101b3e7c699e665f23a6401df6cec35ea85c6c0a3c82c6173bf3be",
+    "7f7ce157273eed6868d06babbc4dab761df11cc0ddaac4b6c2b7744701080a51",
     "f7812959ab6288ac97e76dda8f6163c30e03cd91ce1e85f217623f8ae007bb39"
 };
 GameWorld* discovering = NULL;
 GameWorld* reading = NULL;
 bool filtered = false, started = false, loaded = false;
 const char* coreHash="324a5c2626a813c03d95a507f770f1dfc1aec62c5dde6b08cfb494e582f25a9a";
-const char* pluginHash="74c028ae13c1d9584857e1f5c0945782c5c40989f9bbb4caa07541a1724c2e59";
+const char* pluginHash="30d4aa00c35dbf6dd621fba4abf8c34081316481b1c9c7ffe549a079d75a8d5f";
 
 void trace(const std::string& msg) {
     std::ofstream out((root+"\\FrontierProfile.log").c_str(), std::ios::app);

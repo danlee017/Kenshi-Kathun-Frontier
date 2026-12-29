@@ -19,8 +19,8 @@ using System.Windows.Media;
 [assembly: AssemblyTitle("Frontier Client")]
 [assembly: AssemblyProduct("Kenshi: Kathun Frontier")]
 [assembly: AssemblyCompany("Dantos50")]
-[assembly: AssemblyVersion("0.7.0.12")]
-[assembly: AssemblyInformationalVersion("0.7.0-rc.12")]
+[assembly: AssemblyVersion("0.7.0.13")]
+[assembly: AssemblyInformationalVersion("0.7.0-rc.13")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2")]
 
 internal static class Prepare
@@ -397,7 +397,7 @@ internal static class Prepare
             var panel = new DockPanel { Margin = new Thickness(26,20,26,22) };
             panel.Children.Add(new TextBlock
             {
-                Text = "FRONTIER CLIENT     /     RC12", Foreground = Gold, FontSize = 13, FontWeight = FontWeights.SemiBold
+                Text = "FRONTIER CLIENT     /     RC13", Foreground = Gold, FontSize = 13, FontWeight = FontWeights.SemiBold
             });
             title.Margin = new Thickness(0,8,0,6);
             panel.Children.Add(title);

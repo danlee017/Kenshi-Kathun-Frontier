@@ -323,7 +323,8 @@ internal sealed partial class MainWindow : Window
     void ModLink(Package p,string? path,bool local,int index)
     {
         bool found=path!=null, zipped=found && Sources.IsZip(path!);
-        string label=p.Folder=="KenshiExtensionPlugin"?"KEP":p.Name;
+        bool kep=p.Folder=="KenshiExtensionPlugin";
+        string label=kep?(path==ClassicRelease.KepUrl?"KEP · GitHub":"KEP"):p.Name;
         var line=new StackPanel{Orientation=Orientation.Horizontal};
         line.Children.Add(new Shape{Data=(Geometry)FindResource(found?"Tick":"Plus"),Stretch=Stretch.Uniform,
             Stroke=Tone(found?"Mint":"Warn"),Width=13,Height=13,VerticalAlignment=VerticalAlignment.Center,StrokeThickness=1.8});
@@ -332,14 +333,14 @@ internal sealed partial class MainWindow : Window
             line.Children.Add(new Shape{Data=(Geometry)FindResource("External"),Stretch=Stretch.Uniform,Stroke=Tone("Warn"),Width=10,Height=10,Margin=new(7,0,0,0),VerticalAlignment=VerticalAlignment.Center,StrokeThickness=1.4});
         var b=new Button{Content=line,FontWeight=FontWeights.Normal,FontSize=13,Margin=new(0,2,7,3),MinHeight=33,
             Padding=new(10,4,10,4),TabIndex=7+index,Foreground=Tone(found?"White":"Warn"),
-            ToolTip=(path??"Нужен "+p.Folder+".mod")+"\n"+(local?"Выбрать локальные файлы":"Открыть страницу мода в Steam")};
+            ToolTip=(path??"Нужен "+p.Folder+".mod")+"\n"+(local?"Выбрать локальные файлы":kep?"Версия 0.18.0-beta3 на GitHub":"Открыть страницу мода в Steam")};
         b.Tag=((TextBlock)line.Children[1]).Text;
         FitMod(b,ActualWidth>0?ActualWidth:Width,ActualHeight>0?ActualHeight:Height);
         AutomationProperties.SetAutomationId(b,"Mod"+p.Id);
-        AutomationProperties.SetName(b,p.Name+(found?" найден. ":" не найден. ")+(local?"Указать файлы":"Открыть Steam Workshop"));
+        AutomationProperties.SetName(b,p.Name+(found?" найден. ":" не найден. ")+(local?"Указать файлы":kep?"Открыть GitHub":"Открыть Steam Workshop"));
         b.Click+=(_,_)=>{
             if(local) OpenSheet(paths,files,manual[p.Folder]);
-            else OpenLink("https://steamcommunity.com/sharedfiles/filedetails/?id="+p.Id);
+            else OpenLink(kep?ClassicRelease.KepPage:"https://steamcommunity.com/sharedfiles/filedetails/?id="+p.Id);
         };
         links.Children.Add(b);
     }
@@ -385,9 +386,9 @@ internal sealed partial class MainWindow : Window
         install.IsEnabled=repair.IsEnabled=play.IsEnabled=display.IsEnabled=verify.IsEnabled=reserve.IsEnabled=restore.IsEnabled=false;
         placeholder.Visibility=ShowIf(string.IsNullOrWhiteSpace(game.Text));
         filesHint.Text="Пустое поле включает автопоиск. В папке или ZIP нужен файл .mod."+
-            (isClassic?" Без сети укажите четыре мода и ZIP версии 0.3.5 loose. Для игры нужен Steam.":" В режиме «Без сети» укажите и архив Meitou.");
+            (isClassic?" Без сети укажите три мода, ZIP KEP 0.18.0-beta3 и RE_Kenshi 0.3.5 loose. Для игры нужен Steam.":" В режиме «Без сети» укажите и архив Meitou.");
         info.Text=isClassic?
-            "Подходят Steam 1.0.65 и 1.0.68. RE_Kenshi 0.3.5 загрузим с GitHub. Для 1.0.68 подготовим совместимую копию 1.0.65. KEP 0.17.3 берём из Workshop или ZIP автора.":
+            "Подходят Steam 1.0.65 и 1.0.68. RE_Kenshi 0.3.5 загрузим с GitHub. Для 1.0.68 подготовим совместимую копию 1.0.65. KEP 0.18.0-beta3 для новых диалогов берём с GitHub автора или из локального ZIP.":
             "Укажите только то, что не нашлось автоматически. Без сети лаунчер использует локальные файлы и не ищет моды в Steam.";
         links.Children.Clear();
         var inputs=Selection();
@@ -490,7 +491,7 @@ internal sealed partial class MainWindow : Window
             if(ready)
                 Notice(isClassic?"Профиль Classic установлен":"Готово к игре",isClassic?"Войдите в Steam. Перед запуском проверим RE_Kenshi 0.3.5, KEP, перевод RU2 и отдельные папки сохранений.":"Meitou 0.47.1 с переводом RU2. Настройки экрана можно изменить до входа в игру.","Mint","Проверить файлы  →",()=>Run("verify"));
             else if(!available) Notice(title,problem!,"Warn",link,resolveProblem);
-            else Notice(title,isClassic?"Установим RE_Kenshi 0.3.5, KEP 0.17.3 и RU2 в отдельную копию. Для Steam 1.0.68 применим средство совместимости автора RE.":
+            else Notice(title,isClassic?"Установим RE_Kenshi 0.3.5, KEP 0.18.0-beta3 и RU2 в отдельную копию. Для Steam 1.0.68 применим средство совместимости автора RE.":
                 inputs.Offline?"Проверим локальные файлы и установим Meitou 0.47.1 с переводом RU2 без подключения к сети.":
                 inputs.Client.Length>0||File.Exists(Path.Combine(app,"Downloads",MeitouRelease.Folder+".zip"))?
                     "Проверим моды и установим Meitou 0.47.1 из местного ZIP. Перевод RU2 включится автоматически.":
@@ -567,7 +568,7 @@ internal sealed partial class MainWindow : Window
                 {
                     case "install":await p.Install(source,selectedInputs,progress,token,confirmDownload:()=>Dispatcher.Invoke(()=>
                         !token.IsCancellationRequested && MessageBox.Show(this,
-                            p.Classic?"Скачать официальный RE_Kenshi 0.3.5 loose с GitHub (BFrizzleFoShizzle/RE_Kenshi, 21 МиБ)?\n\nПроверим SHA-256. Для Steam 1.0.68 запустим средство совместимости из архива только на копии. Исходная Kenshi останется без изменений. Свой ZIP можно выбрать в «Файлы и пути».":
+                            p.Classic?"Скачать недостающие архивы с GitHub авторов? RE_Kenshi 0.3.5 loose и KEP 0.18.0-beta3 для диалогов Reworked 124, до 23 МиБ.\n\nПроверим SHA-256. Для Steam 1.0.68 запустим средство совместимости из архива только на копии. Исходная Kenshi останется без изменений. Свой ZIP можно выбрать в «Файлы и пути».":
                             "Скачать Meitou 0.47.1 для Windows x64 с GitHub (VlcekM/MeitouClient, 124 МиБ)?\n\nПроверим SHA-256 и установим клиент в отдельную папку. Чтобы выбрать свой ZIP в «Файлы и пути», нажмите «Нет».",
                             Title,MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)==MessageBoxResult.Yes));break;
                     case "archive":p.Archive();break;

@@ -29,7 +29,7 @@ internal static class LocalFix
     public static byte[] ComDroid(byte[] original)
     {
         Verify(original, 8738, "4793140527C821ECA3F77B883126DCAD7637D38D91E89582FB510EF4C264FAE1", "ComDroid v4");
-        // Source offsets are specific to the pinned v4. Reworked v121 removes both
+        // Source offsets are specific to the pinned v4. Reworked v124 removes both
         // DodgeRight links in "animation files". Preserve all other bytes and flags.
         using var buffer = new MemoryStream(8646);
         using var writer = new BinaryWriter(buffer);
