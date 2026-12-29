@@ -23,6 +23,7 @@
 #include <wincrypt.h>
 #include <ogre/OgreWindowEventUtilities.h>
 #include "ProfileRoot.h"
+#include "SignedProfile.h"
 #pragma comment(lib, "advapi32.lib")
 
 namespace {
@@ -352,9 +353,20 @@ void validate() {
     verify(root+"\\RE_Kenshi.dll","58900f1678e4eef407fb19d12527fd8c1d3dbc5bc09903c088dc52a9134a04ee");
     verify(root+"\\CompressToolsLib.dll","94bc6d9444b9650dd57510d92981e0bef93d626796865ef69c119684430601f8");
     verify(root+"\\RE_Kenshi\\RVAs\\Steam_1.0.65.br","573c395997ed8d93dd837e27f89a440323089edd1ba93f68291631b448f9cbd0");
+    SignedProfile::Pins pins;
+    const std::string snapshot=root+"\\Frontier.fcp";
+    if(GetFileAttributesA(snapshot.c_str())!=INVALID_FILE_ATTRIBUTES) {
+        regular(snapshot);
+        require(SignedProfile::load(snapshot,pins),"invalid Frontier.fcp");
+        verify(root+"\\mods\\RecruitPrisonersSW\\editor\\editor_data_clone.xml",pins.editor.c_str());
+        verify(root+"\\mods\\LocalTurretNormal\\locale\\ru_RU\\ru_RU.translation",pins.merged.c_str());
+    } else {
+        require(GetLastError()==ERROR_FILE_NOT_FOUND,"unreadable Frontier.fcp");
+        pins.kathun=hashes[1]; pins.reworked=hashes[3];
+    }
     for(unsigned i=0;i<total;++i) {
         std::string dir=root+"\\mods\\"+names[i]+"\\";
-        verify(dir+names[i]+".mod",hashes[i]);
+        verify(dir+names[i]+".mod",i==1?pins.kathun.c_str():i==3?pins.reworked.c_str():hashes[i]);
     }
     checkRegistrations();
     verify(kep+"kep-core-preload-x64.dll",coreHash);

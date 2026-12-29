@@ -19,17 +19,17 @@ using System.Windows.Media;
 [assembly: AssemblyTitle("Frontier Client")]
 [assembly: AssemblyProduct("Kenshi: Kathun Frontier")]
 [assembly: AssemblyCompany("Dantos50")]
-[assembly: AssemblyVersion("0.7.0.13")]
-[assembly: AssemblyInformationalVersion("0.7.0-rc.13")]
+[assembly: AssemblyVersion("0.7.0.14")]
+[assembly: AssemblyInformationalVersion("0.7.0-rc.14")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2")]
 
-internal static class Prepare
+internal static partial class Prepare
 {
     const string Version = "10.0.16";
     const string TreeHash = "b3ec4cda549da81295ff82f2630c476f6552b89ed64e5f7eaf11dec54ac457aa";
     static readonly string App = AppDomain.CurrentDomain.BaseDirectory;
     static readonly string Root = Path.Combine(App, "Runtime-" + Version);
-    static readonly string Launcher = Path.Combine(App, "Launcher", "KenshiViewer.exe");
+    static string Launcher = Path.Combine(App, "Launcher", "KenshiViewer.exe");
     static readonly CancellationTokenSource Stop = new CancellationTokenSource();
     static Action<string,int> Report = (text, percent) => { if (text.Length != 0) Console.WriteLine(text); };
     static string Hex(byte[] data) => BitConverter.ToString(data).Replace("-", "").ToLowerInvariant();
@@ -53,6 +53,8 @@ internal static class Prepare
         var required = new HashSet<string>(StringComparer.Ordinal)
         {
             "Frontier Client.exe", "README.md", "MANIFEST.json", "LICENSE", "NOTICES.md", "С чего начать.txt",
+            "Sources/ClientUpdate.cs", "Sources/Bootstrap/Ticket.cs", "Sources/Bootstrap/Activate.cs", "Sources/Bootstrap/ClientIssuer.cs",
+            "Sources/Workshop.cs", "Sources/Compatibility.cs", "Sources/Issuer.cs", "Sources/FrontierProfile/SignedProfile.h", "Sources/FrontierProfile/Issuer.h",
             "Sources/Content.tsv", "Sources/MeitouSource/LICENSE", "Sources/MeitouSource/SHA256SUMS.txt",
             "Sources/ClassicRussian.cs", "Sources/ClassicInterface.cs", "Sources/ClassicRelease.cs",
             "Sources/FrontierProfile/FrontierProfile.cpp", "Sources/FrontierProfile/ProfileRoot.h",
@@ -68,6 +70,7 @@ internal static class Prepare
             while ((line = reader.ReadLine()) != null)
             {
                 pinned.Add(line.Substring(66), line.Substring(0,64));
+                Pins.Add(Path.GetFileName(line.Substring(66)),line.Substring(0,64).ToLowerInvariant());
                 required.Add(line.Substring(66));
             }
         }
@@ -303,6 +306,7 @@ internal static class Prepare
             WorkingDirectory = App, UseShellExecute = false, CreateNoWindow = true,
             RedirectStandardOutput = arguments.Length != 0, RedirectStandardError = arguments.Length != 0
         };
+        info.EnvironmentVariables["FRONTIER_SESSION"]=Session;
         info.EnvironmentVariables["DOTNET_ROOT_X64"] = runtime;
         info.EnvironmentVariables["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1";
         info.EnvironmentVariables["DOTNET_NOLOGO"] = "1";
@@ -310,13 +314,19 @@ internal static class Prepare
         {
             if (arguments.Length == 0)
             {
-                if (client.WaitForExit(700) && client.ExitCode != 0)
-                    throw new IOException("Клиент завершился при запуске. Код " + client.ExitCode +
-                        ". Проверьте .NET Desktop 10 x64 и откройте клиент повторно.");
-                return 0;
+                client.WaitForExit();
+                if(client.ExitCode!=0 && client.ExitCode!=Ticket.Restart)
+                    throw new IOException("Клиент завершился с кодом "+client.ExitCode);
+                return client.ExitCode;
             }
             var output = client.StandardOutput.BaseStream.CopyToAsync(Console.OpenStandardOutput());
             var errors = client.StandardError.BaseStream.CopyToAsync(Console.OpenStandardError());
+            if(arguments.StartsWith("--probe ") && !client.WaitForExit(30000))
+            {
+                client.Kill();
+                client.WaitForExit();
+                throw new TimeoutException("Время самопроверки истекло.");
+            }
             client.WaitForExit();
             Task.WaitAll(output, errors);
             return client.ExitCode;
@@ -335,6 +345,7 @@ internal static class Prepare
         foreach (var edition in new[] { "classic", "meitou" })
             if (mode == "/" + action + "-" + edition) command = "--" + action + " " + edition;
         if (mode == "/check-classic") command = "--check classic";
+        if(mode=="/update" || mode=="/update-check" || mode=="/client-info" || mode=="/workshop") command="--"+mode.Substring(1);
         if (command == null && mode != "/check" && mode != "/runtime") return 2;
         try { CheckPackage(); }
         catch (Exception ex) { Console.Error.WriteLine(ex.Message); return 10; }
@@ -353,7 +364,8 @@ internal static class Prepare
             }
             var runtime = FindRuntime();
             if (runtime == null) return 11;
-            return command == null ? 0 : RunClient(runtime, command);
+            if(command==null) { ResolveClient(Current()); return 0; }
+            return SessionRun(runtime,command);
         }
         catch (Exception ex) { Console.Error.WriteLine(ex.Message); return 12; }
     }
@@ -397,7 +409,7 @@ internal static class Prepare
             var panel = new DockPanel { Margin = new Thickness(26,20,26,22) };
             panel.Children.Add(new TextBlock
             {
-                Text = "FRONTIER CLIENT     /     RC13", Foreground = Gold, FontSize = 13, FontWeight = FontWeights.SemiBold
+                Text = "FRONTIER CLIENT     /     RC14+", Foreground = Gold, FontSize = 13, FontWeight = FontWeights.SemiBold
             });
             title.Margin = new Thickness(0,8,0,6);
             panel.Children.Add(title);
@@ -492,7 +504,9 @@ internal static class Prepare
                 title.Text = "Открываю Frontier Client";
                 help.Text = "Файлы проверены. В основном окне выбран Meitou.";
                 Append(Launcher, 100);
-                await Task.Run(() => RunClient(runtime, ""));
+                Hide();
+                code=13;
+                await Task.Run(() => SessionRun(runtime, ""));
                 busy = false;
                 Application.Current.Shutdown(0);
             }
@@ -505,6 +519,7 @@ internal static class Prepare
                 help.Text = code == 10
                     ? @"Распакуйте весь ZIP в новую короткую папку, например D:\KSE. Запустите Frontier Client.exe из неё."
                     : "Проверьте файлы и свободное место. Можно установить .NET Desktop 10 x64 с сайта Microsoft и повторить запуск.";
+                if(code==13) { title.Text="Клиент остановлен"; help.Text="См. журнал ниже. После отката откройте Frontier Client.exe снова."; }
                 if (code == 12) Append("https://dotnet.microsoft.com/download/dotnet/10.0", -1);
                 Append(ex.Message, -1);
                 cancel.Content = "Закрыть";
@@ -517,16 +532,20 @@ internal static class Prepare
     [STAThread]
     static int Main(string[] args)
     {
-        if (args.Length != 0) return Command(args);
         try
         {
+            using(var gate=LockUpdates())
+            {
+            if (args.Length != 0) return Command(args);
             var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
             var window = new StartWindow();
             app.Startup += window.Start;
             return app.Run();
+            }
         }
         catch (Exception ex)
         {
+            if(args.Length!=0){Console.Error.WriteLine(ex.Message);return 12;}
             MessageBox.Show(ex.Message, "Frontier Client", MessageBoxButton.OK, MessageBoxImage.Error);
             return 12;
         }

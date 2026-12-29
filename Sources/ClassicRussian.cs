@@ -17,7 +17,7 @@ internal static class ClassicRussian
     {
         token.ThrowIfCancellationRequested();
         string path = Guard.Local(Path.Combine(root, DictionaryPath));
-        if (!File.Exists(path) || Guard.Hash(path) != Result)
+        if (!File.Exists(path) || Guard.Hash(path) != (Compatibility.Installed(root)?.Merged ?? Result))
             throw new InvalidDataException("Словарь Classic RU2 повреждён или отсутствует. Нажмите «Восстановить». " + path);
     }
 
@@ -26,7 +26,7 @@ internal static class ClassicRussian
         token.ThrowIfCancellationRequested();
         progress.Report("Classic RU2 • объединяю штатный перевод и 16 288 полей Kathun по ID…");
         var (result,count) = Compose(root,token);
-        Verify(result, Result, DictionaryPath);
+        Verify(result, Compatibility.Installed(root)?.Merged ?? Result, DictionaryPath);
         token.ThrowIfCancellationRequested();
         var destination = Guard.Local(Path.Combine(root, DictionaryPath));
         Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
@@ -55,10 +55,11 @@ internal static class ClassicRussian
         var stock = Read(vanilla, token, out var header);
         var patch = Read(delta, token, out _);
         // Of the five pinned mods only these two override stock Russian fields or remove their records.
+        var plan = Compatibility.Installed(root);
         var kathun = Read(Input(@"mods\UnknownRegionsAdventures\UnknownRegionsAdventures.mod",
-            "B40A00F00F69D9A0A28CFF2DC30AD51EA5B052B70EF41DE9BC29B46932F624FC"), token, out _);
+            plan?.Kathun.Hash ?? "B40A00F00F69D9A0A28CFF2DC30AD51EA5B052B70EF41DE9BC29B46932F624FC"), token, out _);
         var reworked = Read(Input(@"mods\RecruitPrisonersSW\RecruitPrisonersSW.mod",
-            "7F7CE157273EED6868D06BABBC4DAB761DF11CC0DDAAC4B6C2B7744701080A51"), token, out _);
+            plan?.Reworked.Hash ?? "7F7CE157273EED6868D06BABBC4DAB761DF11CC0DDAAC4B6C2B7744701080A51"), token, out _);
         if (stock.Count != 22322 || patch.Count != 8894 ||
             patch.Values.Sum(row => row.Texts.Count + (row.Renamed ? 1 : 0)) != 16288)
             throw new InvalidDataException("Состав русской локализации не совпадает с RU2.");

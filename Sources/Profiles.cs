@@ -97,6 +97,8 @@ internal sealed class Profiles
         token.ThrowIfCancellationRequested();
         Idle();
         progress.Report(checkSources?"Проверяю источники Classic без установки…":"Проверяю игру, зависимости и свободное место…");
+        var plan=Compatibility.Select(App,Work);
+        progress.Report(plan==null?"Встроенный комплект RC13":$"Подписанный комплект №{plan.Version}");
         var sources=Sources.Find(game,Classic,inputs);
         progress.Report(sources.Platform+" • проверяю файлы "+(Classic?"Classic":"Meitou"));
         const string kep="KenshiExtensionPlugin";
@@ -120,7 +122,7 @@ internal sealed class Profiles
         foreach(var dir in sources.Mods.Values.Append(sources.Game))
             if(Guard.Inside(Work,dir)||Guard.Inside(dir,Work)) throw new IOException("Распакуйте лаунчер отдельно от игры и её модов.");
         using var archives=new ModArchives(sources,token);
-        var resources=Content.Preflight(sources,Classic,archives,pendingKep:checkSources && fetchKep);
+        var resources=Content.Preflight(sources,Classic,archives,plan,pendingKep:checkSources && fetchKep);
         if(Classic) progress.Report("Сверены Steam EXE, локальные моды и русская локаль.");
         if(checkSources)
         {
@@ -129,7 +131,7 @@ internal sealed class Profiles
             return;
         }
         if(Installed) { Own(Root); Guard.PlainTree(Root); }
-        var missing=Installed?Content.Missing(Root,Classic):[];
+        var missing=Installed && Compatibility.Same(plan,Compatibility.Installed(Root))?Content.Missing(Root,Classic):[];
         if(Classic && missing.Length>0)
         {
             try
@@ -153,11 +155,12 @@ internal sealed class Profiles
         File.WriteAllText(Path.Combine(stage,Content.Marker),Signature);
         try
         {
+            plan?.Snapshot(stage);
             // A missing stock resource needs no second copy of the entire game. Never overwrite an existing file.
             if(missing.Length!=0)
             {
                 progress.Report($"Проверяю недостающие файлы ({missing.Length})…");
-                Content.CopyGame(sources,stage,Classic,archives,resources,progress,token,missing);
+                Content.CopyGame(sources,stage,Classic,archives,resources,progress,token,plan,missing);
                 token.ThrowIfCancellationRequested();
                 Idle();
                 Own(Root);
@@ -204,7 +207,7 @@ internal sealed class Profiles
                 await MeitouClient.InstallAsync(stage,cached,progress,token).ConfigureAwait(false);
             }
             progress.Report("Копирую данные Kenshi и моды с проверкой SHA-256…");
-            Content.CopyGame(sources,stage,Classic,archives,resources,progress,token);
+            Content.CopyGame(sources,stage,Classic,archives,resources,progress,token,plan);
             if(Classic)
             {
                 ClassicRussian.Install(stage,progress,token);
@@ -228,13 +231,13 @@ internal sealed class Profiles
                 if(Installed) DisplaySettings.Preserve(Root,stage,token);
             }
             token.ThrowIfCancellationRequested();
-            File.WriteAllText(Path.Combine(stage,"installation.json"),JsonSerializer.Serialize(new{profile=Name,installedUtc=DateTime.UtcNow,
+            File.WriteAllText(Path.Combine(stage,"installation.json"),JsonSerializer.Serialize(new{profile=Name,compatibility=plan?.Version,installedUtc=DateTime.UtcNow,
                 manifest=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Guard.Embedded("Content"))),
                 selection=new Setup(game,inputs),source=sources.Platform,audioFile=Classic?null:sources.AssetExe,offline=inputs.Offline,
-                mods=Sources.Needs(Classic).Select(p=>new{p.Id,p.Name,reference=p.Revision,localZip=Sources.IsZip(sources.Mods[p.Folder])}),client=Classic?"Steam 1.0.65 + RE_Kenshi 0.3.5 + KEP 0.18.0-beta3 + Frontier RU2":"0.47.1 Frontier RU2",
+                mods=Sources.Needs(Classic).Select(p=>new{p.Id,p.Name,reference=plan?.Revision(p.Id,p.Revision)??p.Revision,localZip=Sources.IsZip(sources.Mods[p.Folder])}),client=Classic?"Steam 1.0.65 + RE_Kenshi 0.3.5 + KEP 0.18.0-beta3 + Frontier RU2":"0.47.1 Frontier RU2",
                 classicRelease=Classic?new{url=ClassicRelease.Url,zip=ClassicRelease.ZipHash,profile=Guard.Hash(Path.Combine(stage,"FrontierProfile.dll"))}:null,
                 module=Guard.Hash(Path.Combine(stage,Classic?"RE_Kenshi.dll":@"Play\"+MeitouRelease.BinFolder+@"\Meitou.Core.dll"))}));
-            Commit(stage);
+            Compatibility.Promote(Work,stage,plan,()=>Commit(stage));
         }
         finally
         {

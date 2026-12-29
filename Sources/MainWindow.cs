@@ -41,11 +41,14 @@ internal sealed partial class MainWindow : Window
             zoomIcon.Data=(Geometry)FindResource(full?"RestoreSize":"Maximize");
             zoom.ToolTip=full?"Восстановить размер":"Развернуть";
         };
+        clientUpdate.Click+=(_,_)=>UpdateClient();
         Watch(game);
         pickGame.Click+=(_,_)=>Folder(game,"Папка Kenshi или data");
         detect.Click+=(_,_)=>AutoDetect();
-        refresh.Click+=(_,_)=>{try { if(!Selection().Offline) libraries=Sources.Roots(); Refresh(); } catch(Exception e){Set(e.Message,true);} };
-        offline.Click+=(_,_)=>Refresh();
+        refresh.Click+=(_,_)=>{try { if(!Selection().Offline) libraries=Sources.Roots(); if(failed!=null) WatchWorkshop(null); Refresh(); } catch(Exception e){Set(e.Message,true);} };
+        offline.Click+=(_,_)=>{ if(!Selection().Offline) libraries=Sources.Roots(); Refresh(); };
+        workshopTimer.Tick+=(_,_)=>PollWorkshop();
+        Closed+=(_,_)=>WatchWorkshop(null);
         MakeInputs();
         meitou.Click+=(_,_)=>Switch(false);
         classic.Click+=(_,_)=>Switch(true);
@@ -95,7 +98,7 @@ internal sealed partial class MainWindow : Window
         };
         Log(Brand.Name+"   /   "+Brand.Edition+"   •   "+Environment.Version);
         Log("Папка клиента  —  "+app);
-        libraries=Sources.Roots();
+        if(Environment.GetEnvironmentVariable("KSE_OFFLINE")!="1") libraries=Sources.Roots();
         Switch(false,true);
     }
 
@@ -106,6 +109,7 @@ internal sealed partial class MainWindow : Window
         dashboard.LayoutTransform=scale>1?new ScaleTransform(scale,scale):Transform.Identity;
         width/=scale;
         height=46+(height-46)/scale;
+        channel.Visibility=ShowIf(ActualWidth>=960);
         bool slim=width<976, low=height<660, tiny=height<550;
         topHeight.Height=new(low?41:46);
         footHeight.Height=new(low?44:54);
@@ -172,7 +176,7 @@ internal sealed partial class MainWindow : Window
         if(page==paths) Refresh();
         else if(page==events) panelHint.Text="За этот сеанс. Чтобы скопировать журнал, нажмите Ctrl+A, затем Ctrl+C.";
         else panelHint.Text=screen?"Настройки применятся при следующем запуске.":page==credits?Brand.Client+"   /   "+Brand.Edition:"Изменения профиля требуют подтверждения.";
-        dashboard.IsEnabled=channel.IsEnabled=false;
+        dashboard.IsEnabled=channel.IsEnabled=clientUpdate.IsEnabled=false;
         overlay.Visibility=Visibility.Visible;
         // Wait for WPF to lay out the newly visible fields and release the old focus.
         Dispatcher.InvokeAsync(() => {
@@ -189,7 +193,7 @@ internal sealed partial class MainWindow : Window
         if(overlay.Visibility!=Visibility.Visible)return;
         overlay.Visibility=Visibility.Collapsed;
         graphics.Content=null;
-        dashboard.IsEnabled=channel.IsEnabled=true;
+        dashboard.IsEnabled=channel.IsEnabled=clientUpdate.IsEnabled=true;
         if(previous?.IsVisible!=true || !previous.Focus())files.Focus();
     }
 
@@ -340,7 +344,7 @@ internal sealed partial class MainWindow : Window
         AutomationProperties.SetName(b,p.Name+(found?" найден. ":" не найден. ")+(local?"Указать файлы":kep?"Открыть GitHub":"Открыть Steam Workshop"));
         b.Click+=(_,_)=>{
             if(local) OpenSheet(paths,files,manual[p.Folder]);
-            else OpenLink(kep?ClassicRelease.KepPage:"https://steamcommunity.com/sharedfiles/filedetails/?id="+p.Id);
+            else OpenLink(kep?ClassicRelease.KepPage:Workshop.Page(p.Id));
         };
         links.Children.Add(b);
     }
@@ -418,11 +422,12 @@ internal sealed partial class MainWindow : Window
                 try {if(valid)source=Sources.FindMod(libraries,p,path,inputs);}
                 catch(Exception e) when(e is IOException or InvalidDataException or ArgumentException or UnauthorizedAccessException or NotSupportedException) { }
                 if(source==null) missing.Add(p);
-                ModLink(p,source,inputs.Offline,i++);
+                ModLink(p,source,inputs.Offline || (!hasExe || gog) && p.Folder!="KenshiExtensionPlugin",i++);
             }
             modCount.Text=!valid?"":$"{packages.Length-missing.Count} из {packages.Length}"+(inputs.Offline?"  ·  без сети":"");
             var pfn=new Profiles(app,isClassic);
             bool ready=pfn.Ready();
+            WatchWorkshop(!ready && layout && compatible ? Workshop.Scan(app,path,inputs,libraries):null);
             long space=new DriveInfo(Path.GetPathRoot(pfn.Work)!).AvailableFreeSpace;
             location.Text=pfn.Root;
             detail.Text=ready?$"Свободно {space>>30} ГиБ":$"Нужно 20 ГиБ   ·   Свободно {space>>30} ГиБ";
@@ -469,8 +474,25 @@ internal sealed partial class MainWindow : Window
             else if(missing.Count>0)
             {
                 title=missing.Count==1?"Нужен мод":"Нужны моды";
-                problem=string.Join(", ",missing.Select(m=>m.Name))+". "+(inputs.Offline?"Без сети укажите папки модов или ZIP.":"Нажмите «+» у мода, подпишитесь в Steam и после загрузки нажмите «Обновить». Можно выбрать свои файлы.");
-                link="Указать файлы модов  →";resolveProblem=()=>OpenSheet(paths,files,manual[missing[0].Folder]);
+                if(watched is { Missing.Length:>0 })
+                {
+                    problem="Подпишитесь в Steam. Клиент сам найдёт и проверит загруженные моды. Свои ZIP можно указать в «Файлы и пути».";
+                    link=Workshop.CollectionId==null?"Получить моды в Steam  →":"Открыть коллекцию Steam  →";
+                    resolveProblem=GetMods;
+                    modCount.Text+=$"  ·  жду Steam";
+                }
+                else
+                {
+                    problem=string.Join(", ",missing.Select(m=>m.Name))+". Укажите папки модов или ZIP.";
+                    link="Указать файлы модов  →";resolveProblem=()=>OpenSheet(paths,files,manual[missing[0].Folder]);
+                }
+            }
+            else if(watched!=null && verified==null)
+            {
+                title=failed==null?"Проверяю моды":"Проверьте загрузку";
+                problem=failed==null?"Сверяю SHA-256 файлов трёх модов. Дождитесь окончания проверки.":failed+" Дождитесь Steam и нажмите «Обновить».";
+                modCount.Text+=failed==null?"  ·  проверка":"  ·  не проверены";
+                if(failed!=null){link="Проверить ещё раз  →";resolveProblem=()=>{WatchWorkshop(null);Refresh();};}
             }
             else if(!haveClient)
             {
@@ -478,6 +500,11 @@ internal sealed partial class MainWindow : Window
                 problem="Выберите архив MeitouClient 0.47.1. Для загрузки с GitHub нажмите «Авто» у клиента и снимите «Без сети».";
                 link="Указать ZIP  →";resolveProblem=()=>OpenSheet(paths,files,client);
             }
+            if(verified!=null && watched!=null) {
+                modCount.Text+="  ·  SHA-256 ✓";
+                modCount.ToolTip=verified;
+            }
+            else modCount.ToolTip=null;
             bool available=problem==null;
             install.IsEnabled=available && !ready;
             repair.IsEnabled=ready && available;
@@ -501,6 +528,7 @@ internal sealed partial class MainWindow : Window
         }
         catch(Exception ex)
         {
+            WatchWorkshop(null);
             install.IsEnabled=repair.IsEnabled=play.IsEnabled=display.IsEnabled=verify.IsEnabled=reserve.IsEnabled=restore.IsEnabled=false;
             Set(ex.Message,true);
         }
@@ -516,6 +544,45 @@ internal sealed partial class MainWindow : Window
         catch(Exception ex) when(ex is InvalidDataException or IOException or ArgumentException or UnauthorizedAccessException)
         {
             return ex.Message;
+        }
+    }
+
+    async void UpdateClient()
+    {
+        if(op!=null || overlay.IsVisible)return;
+        var offlineMode=Selection().Offline || Environment.GetEnvironmentVariable("KSE_OFFLINE")=="1";
+        op=new CancellationTokenSource();
+        var token=op.Token;
+        bool restart=false;
+        form.IsEnabled=footer.IsEnabled=clientUpdate.IsEnabled=false;
+        install.Visibility=play.Visibility=storage.Visibility=Visibility.Collapsed;
+        busy.Visibility=cancel.Visibility=Visibility.Visible;
+        busy.IsIndeterminate=cancel.IsEnabled=true;
+        Notice("Обновление клиента","Проверяю версию…");
+        try {
+            restart=await ClientUpdate.Stage(app,offlineMode,(next,data)=>{
+                string text=next.Number==Brand.Build?"":$"Доступен Frontier Client {Ticket.Label(next.Number)}. "+
+                    (offlineMode?"Применить из Downloads":"Скачать с GitHub")+$" пакет размером {next.DeltaLength:N0} байт и перезапустить клиент?\n\n";
+                if(data!=null) text+=$"Получить подписанный список совместимости №{data} для следующих установок?\n\n";
+                return !token.IsCancellationRequested && MessageBox.Show(this,text+
+                    "Игра, моды, настройки и сохранения останутся в прежних папках.",
+                    Brand.Name,MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)==MessageBoxResult.Yes;
+            },
+                s=>Set(s),token);
+        }
+        catch(OperationCanceledException){Set("Проверка отменена.");}
+        catch(Exception ex){Log(ex.ToString());Set(ex.Message,true);}
+        finally {
+            var message=status.Text;
+            var tone=status.Foreground;
+            op.Dispose();op=null;
+            form.IsEnabled=footer.IsEnabled=clientUpdate.IsEnabled=true;
+            busy.IsIndeterminate=false;
+            busy.Visibility=cancel.Visibility=Visibility.Collapsed;
+            storage.Visibility=Visibility.Visible;
+            if(restart) Application.Current.Shutdown(Ticket.Restart);
+            else if(closing) Close();
+            else { Refresh();status.Text=message;status.Foreground=tone; }
         }
     }
 
@@ -537,7 +604,7 @@ internal sealed partial class MainWindow : Window
             CloseSheet();
             op=new CancellationTokenSource();
             var token=op.Token;
-            form.IsEnabled=footer.IsEnabled=false;
+            form.IsEnabled=footer.IsEnabled=clientUpdate.IsEnabled=false;
             install.Visibility=play.Visibility=storage.Visibility=Visibility.Collapsed;
             busy.Visibility=Visibility.Visible;busy.IsIndeterminate=true;
             bool interruptible=action is "install" or "check" or "verify" or "play";
@@ -604,7 +671,7 @@ internal sealed partial class MainWindow : Window
             running=false; busy.IsIndeterminate=false;
             busy.Visibility=cancel.Visibility=Visibility.Collapsed;
             storage.Visibility=Visibility.Visible;
-            form.IsEnabled=footer.IsEnabled=true;
+            form.IsEnabled=footer.IsEnabled=clientUpdate.IsEnabled=true;
             op?.Dispose(); op=null;
             if(closing) Close();
         }
@@ -614,6 +681,38 @@ internal sealed partial class MainWindow : Window
         try
         {
             using var mutex=new Mutex(true,@"Local\KenshiStarWarsEdition_ViewerRC1",out var first);
+            if(args.Length>0) Console.OutputEncoding=new System.Text.UTF8Encoding(false);
+            if(args is ["--workshop"])
+            {
+                if(!first)return 1;
+                string home=Guard.Local(Path.Combine(AppContext.BaseDirectory,".."));
+                var setup=Setup.FromEnvironment(home,false);
+                var selection=Workshop.Scan(home,Sources.GameFolder(setup.Game),setup.Inputs,
+                    setup.Inputs.Offline?[]:Sources.Roots());
+                if(selection==null){Console.WriteLine("Автопоиск Workshop не требуется.");return 0;}
+                if(selection.Missing.Length!=0){Console.WriteLine(string.Join("\n",selection.Links));return 21;}
+                Console.WriteLine(selection.Check(home,CancellationToken.None));
+                return 0;
+            }
+            if(args is ["--update" or "--update-check"])
+            {
+                if(!first)return 1;
+                return ClientUpdate.Stage(Guard.Local(Path.Combine(AppContext.BaseDirectory,"..")),
+                    Environment.GetEnvironmentVariable("KSE_OFFLINE")=="1",
+                    (next,data)=>{Console.WriteLine($"{Ticket.Label(next.Number)} • {next.DeltaLength} B • профиль {data}");return args[0]=="--update";},
+                    Console.WriteLine,CancellationToken.None).GetAwaiter().GetResult()?Ticket.Restart:0;
+            }
+            if(args is ["--client-info"] or ["--probe",_])
+            {
+                if(!first || (args.Length==2 && args[1]!=Brand.Build.ToString())) return 2;
+                var application=new Application();
+                var window=new MainWindow(Path.Combine(AppContext.BaseDirectory,".."));
+                if(window.clientUpdate.Content as string!="Обновить клиент") return 3;
+                Console.WriteLine(Brand.Edition+" • "+window.clientUpdate.Content);
+                window.Close();
+                application.Shutdown();
+                return 0;
+            }
             if(args is [("--install" or "--verify" or "--repair" or "--check") and var action, ("classic" or "meitou") and var edition])
             {
                 Console.OutputEncoding=new System.Text.UTF8Encoding(false);
