@@ -26,7 +26,7 @@
 
 ## Проверить сборку
 
-Используйте [чистую копию исходников RC12](https://github.com/danlee017/Kenshi-Kathun-Frontier/archive/refs/tags/v0.7.0-rc.12.zip) вне папок игры и профилей на Windows x64. Сохраните структуру каталогов и окончания строк. Потребуются PowerShell 7.2+, SDK .NET 11.0.101 и 10.0.404 x64, [официальный ZIP Meitou 0.47.1](https://github.com/VlcekM/MeitouClient/releases/tag/v0.47.1) и [набор для сборки FrontierProfile](Sources/FrontierProfile/README.md). Для компиляции файлы установленной игры не нужны.
+Используйте [чистую копию исходников RC13](https://github.com/danlee017/Kenshi-Kathun-Frontier/archive/refs/tags/v0.7.0-rc.13.zip) вне папок игры и профилей на Windows x64. Сохраните структуру каталогов и окончания строк. Потребуются PowerShell 7.2+, SDK .NET 11.0.101 и 10.0.404 x64, [официальный ZIP Meitou 0.47.1](https://github.com/VlcekM/MeitouClient/releases/tag/v0.47.1) и [набор для сборки FrontierProfile](Sources/FrontierProfile/README.md). Для компиляции файлы установленной игры не нужны.
 
 1. Прочитайте [инструкцию Meitou](Sources/MeitouSource/README.md). Для проверки неизменённых модулей добавьте `-VerifyRelease` к команде сборки Meitou.
 2. Соберите [FrontierProfile](Sources/FrontierProfile/README.md) в каталоге `Sources\FrontierProfile`. Сверьте его SHA-256 с `embedded.FrontierProfile` в манифесте. Оставьте DLL в `Sources\FrontierProfile\build`.
@@ -46,7 +46,7 @@ if ($LASTEXITCODE) { throw 'Не удалось собрать Frontier Client' 
 
 Параметр `-VerifyRelease` сверяет четыре компонента Meitou и RU2Tool. Пять выходных файлов в `out` можно сравнить с таблицей `artifacts` в [MANIFEST.json](MANIFEST.json). Эта таблица описывает содержимое **опубликованного клиентского ZIP**. Исходники `Sources` совпадают с ZIP побайтно. Публичные инструкции, уведомления и манифест в репозитории учитывают позднейшее разрешение на выпуск.
 
-Папка `out` содержит только файлы запуска. Для игры используйте [готовый RC12](https://github.com/danlee017/Kenshi-Kathun-Frontier/releases/tag/v0.7.0-rc.12). Выпущенный клиент проверяет контрольные суммы комплекта и может отклонить изменённую сборку. Не отключайте проверки.
+Папка `out` содержит только файлы запуска. Для игры используйте [готовый RC13](https://github.com/danlee017/Kenshi-Kathun-Frontier/releases/tag/v0.7.0-rc.13). Выпущенный клиент проверяет контрольные суммы комплекта и может отклонить изменённую сборку. Не отключайте проверки.
 
 Не добавляйте игру, моды Workshop, готовые Meitou, RE_Kenshi и KEP, музыку, шрифты, сборки, сохранения, журналы и личные настройки. Перед отправкой проверьте список файлов в **Files changed**.
 

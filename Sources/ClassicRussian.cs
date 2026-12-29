@@ -10,7 +10,7 @@ internal static class ClassicRussian
     // A mod locale replaces the core translation and loads after the last mod.
     // Keep the original ru_RU files intact and use our existing last mod.
     internal const string DictionaryPath = @"mods\LocalTurretNormal\locale\ru_RU\ru_RU.translation";
-    const string Result = "2E7909EE3300493A6C3329BF171E0469D6C3469E85D0F28160511C47EBC7B518";
+    const string Result = "1331F7195B9A9C978D639CE08B33670A4E775E9C0EC8495F5A2EC957FA9CE8A5";
     static readonly UTF8Encoding Utf8 = new(false, true);
 
     internal static void Check(string root, CancellationToken token)
@@ -24,7 +24,19 @@ internal static class ClassicRussian
     internal static void Install(string root, IProgress<string> progress, CancellationToken token)
     {
         token.ThrowIfCancellationRequested();
-        progress.Report("Classic RU2 • объединяю штатный перевод и 16 177 полей Kathun по ID…");
+        progress.Report("Classic RU2 • объединяю штатный перевод и 16 288 полей Kathun по ID…");
+        var (result,count) = Compose(root,token);
+        Verify(result, Result, DictionaryPath);
+        token.ThrowIfCancellationRequested();
+        var destination = Guard.Local(Path.Combine(root, DictionaryPath));
+        Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
+        using var output = new FileStream(destination, FileMode.CreateNew, FileAccess.Write);
+        output.Write(result);
+        progress.Report($"Classic RU2 • {count:N0} записей, включая имена и 9 689 реплик RU2.");
+    }
+
+    internal static (byte[] Bytes,int Records) Compose(string root, CancellationToken token)
+    {
         byte[] Input(string relative, string hash)
         {
             string path = Guard.Local(Path.Combine(root, relative));
@@ -39,16 +51,16 @@ internal static class ClassicRussian
 
         var vanilla = Input(@"locale\ru_RU\ru_RU.translation", "917C905FCB6ED2160AA686DD9B8CA194A8CE2DC9BA646BD92ACDD70B2B10DA84");
         var delta = Guard.Embedded("RU2Dictionary");
-        Verify(delta, "A17A49DBCB98F1A262BD7C795A33CD56F3A34E90384F9361F04C2028447462E0", "RU2Dictionary");
+        Verify(delta, "5BE083FCEBBC46E674DD140DEBE8DF2D1F7A6C78825A7177BE427170BAE298D5", "RU2Dictionary");
         var stock = Read(vanilla, token, out var header);
         var patch = Read(delta, token, out _);
         // Of the five pinned mods only these two override stock Russian fields or remove their records.
         var kathun = Read(Input(@"mods\UnknownRegionsAdventures\UnknownRegionsAdventures.mod",
             "B40A00F00F69D9A0A28CFF2DC30AD51EA5B052B70EF41DE9BC29B46932F624FC"), token, out _);
         var reworked = Read(Input(@"mods\RecruitPrisonersSW\RecruitPrisonersSW.mod",
-            "1A2FD72124101B3E7C699E665F23A6401DF6CEC35EA85C6C0A3C82C6173BF3BE"), token, out _);
-        if (stock.Count != 22322 || patch.Count != 8841 ||
-            patch.Values.Sum(row => row.Texts.Count + (row.Renamed ? 1 : 0)) != 16177)
+            "7F7CE157273EED6868D06BABBC4DAB761DF11CC0DDAAC4B6C2B7744701080A51"), token, out _);
+        if (stock.Count != 22322 || patch.Count != 8894 ||
+            patch.Values.Sum(row => row.Texts.Count + (row.Renamed ? 1 : 0)) != 16288)
             throw new InvalidDataException("Состав русской локализации не совпадает с RU2.");
 
         using var buffer = new MemoryStream(vanilla.Length + delta.Length);
@@ -93,13 +105,7 @@ internal static class ClassicRussian
         buffer.Position = header.Length;
         writer.Write(count);
         var result = buffer.ToArray();
-        Verify(result, Result, DictionaryPath);
-        token.ThrowIfCancellationRequested();
-        var destination = Guard.Local(Path.Combine(root, DictionaryPath));
-        Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
-        using var output = new FileStream(destination, FileMode.CreateNew, FileAccess.Write);
-        output.Write(result);
-        progress.Report($"Classic RU2 • {count:N0} записей, включая имена и 9 627 реплик RU2.");
+        return (result, count);
 
         void Write(string id, Row row, string name, bool rename, Dictionary<string, string> fields)
         {

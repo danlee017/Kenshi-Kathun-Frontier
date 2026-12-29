@@ -5,7 +5,7 @@
     <RootNamespace>Meitou.Core</RootNamespace>
     <Version>0.47.1</Version>
     <FileVersion>0.47.1.5</FileVersion>
-    <InformationalVersion>0.47.1-frontier.ru2.rc9+8b7f38c</InformationalVersion>
+    <InformationalVersion>0.47.1-frontier.ru2.rc13+8b7f38c</InformationalVersion>
     <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
     <EnableDefaultItems>false</EnableDefaultItems>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>

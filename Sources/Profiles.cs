@@ -11,7 +11,7 @@ internal sealed class Profiles
     internal bool Installed=>Directory.Exists(Root);
     readonly string App;
     string Name=>Classic?"Classic035":"Reworked05";
-    string Signature=>(Classic?"Kathun Frontier RC12":Content.Owner)+" / "+Name;
+    string Signature=>(Classic?"Kathun Frontier RC13":Content.Owner)+" / "+Name;
     public Profiles(string app,bool classic)
     {
         Classic=classic;
@@ -99,12 +99,29 @@ internal sealed class Profiles
         progress.Report(checkSources?"Проверяю источники Classic без установки…":"Проверяю игру, зависимости и свободное место…");
         var sources=Sources.Find(game,Classic,inputs);
         progress.Report(sources.Platform+" • проверяю файлы "+(Classic?"Classic":"Meitou"));
+        const string kep="KenshiExtensionPlugin";
+        bool fetchKep=Classic && sources.Mods[kep]==ClassicRelease.KepUrl;
+        if(fetchKep)
+        {
+            if(inputs.Offline) throw new InvalidDataException("Укажите ZIP KEP "+ClassicRelease.KepTag);
+            if(checkSources)
+            {
+                sources.Mods.Remove(kep);
+                progress.Report("KEP "+ClassicRelease.KepTag+" • будет загружен и проверен при установке.");
+            }
+            else
+            {
+                if(confirmDownload!=null && !confirmDownload()) throw new OperationCanceledException();
+                sources.Mods[kep]=await ClassicRelease.FetchKep(App,progress,token).ConfigureAwait(false);
+            }
+        }
+        if(Classic && sources.Mods.TryGetValue(kep,out var kepPath)) ClassicRelease.CheckKep(kepPath);
         foreach(var mod in sources.Mods) progress.Report(mod.Key+"  —  "+mod.Value);
         foreach(var dir in sources.Mods.Values.Append(sources.Game))
             if(Guard.Inside(Work,dir)||Guard.Inside(dir,Work)) throw new IOException("Распакуйте лаунчер отдельно от игры и её модов.");
         using var archives=new ModArchives(sources,token);
-        var resources=Content.Preflight(sources,Classic,archives);
-        if(Classic) progress.Report("Сверены Steam EXE, KEP 0.17.3, моды и русская локаль.");
+        var resources=Content.Preflight(sources,Classic,archives,pendingKep:checkSources && fetchKep);
+        if(Classic) progress.Report("Сверены Steam EXE, локальные моды и русская локаль.");
         if(checkSources)
         {
             string? zip=ClassicRelease.SelectArchive(App,inputs,true);
@@ -161,7 +178,7 @@ internal sealed class Profiles
                 if(zip==null)
                 {
                     token.ThrowIfCancellationRequested();
-                    if(confirmDownload!=null && !confirmDownload()) throw new OperationCanceledException();
+                    if(!fetchKep && confirmDownload!=null && !confirmDownload()) throw new OperationCanceledException();
                     progress.Report("Загрузка с GitHub • BFrizzleFoShizzle/RE_Kenshi v0.3.5 • "+ClassicRelease.ZipName);
                 }
                 else progress.Report("Локальный архив RE_Kenshi 0.3.5 • "+zip);
@@ -214,7 +231,7 @@ internal sealed class Profiles
             File.WriteAllText(Path.Combine(stage,"installation.json"),JsonSerializer.Serialize(new{profile=Name,installedUtc=DateTime.UtcNow,
                 manifest=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Guard.Embedded("Content"))),
                 selection=new Setup(game,inputs),source=sources.Platform,audioFile=Classic?null:sources.AssetExe,offline=inputs.Offline,
-                mods=Sources.Needs(Classic).Select(p=>new{p.Id,p.Name,reference=p.Revision,localZip=Sources.IsZip(sources.Mods[p.Folder])}),client=Classic?"Steam 1.0.65 + RE_Kenshi 0.3.5 + KEP 0.17.3 + Frontier RU2":"0.47.1 Frontier RU2",
+                mods=Sources.Needs(Classic).Select(p=>new{p.Id,p.Name,reference=p.Revision,localZip=Sources.IsZip(sources.Mods[p.Folder])}),client=Classic?"Steam 1.0.65 + RE_Kenshi 0.3.5 + KEP 0.18.0-beta3 + Frontier RU2":"0.47.1 Frontier RU2",
                 classicRelease=Classic?new{url=ClassicRelease.Url,zip=ClassicRelease.ZipHash,profile=Guard.Hash(Path.Combine(stage,"FrontierProfile.dll"))}:null,
                 module=Guard.Hash(Path.Combine(stage,Classic?"RE_Kenshi.dll":@"Play\"+MeitouRelease.BinFolder+@"\Meitou.Core.dll"))}));
             Commit(stage);
@@ -312,7 +329,7 @@ internal sealed class Profiles
                     string name=Path.GetFileNameWithoutExtension(mods[active++]);
                     if(line!=$"{pid} active {name} mods/{name}") return false;
                 }
-                if(line.Equals(prefix+@"plugin\KenshiExtensionPlugin.dll 74c028ae13c1d9584857e1f5c0945782c5c40989f9bbb4caa07541a1724c2e59",StringComparison.OrdinalIgnoreCase))
+                if(line.Equals(prefix+@"plugin\KenshiExtensionPlugin.dll 30d4aa00c35dbf6dd621fba4abf8c34081316481b1c9c7ffe549a079d75a8d5f",StringComparison.OrdinalIgnoreCase))
                     return verified && preload && saves && fcs && active==mods.Length;
             }
         }

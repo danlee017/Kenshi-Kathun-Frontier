@@ -1,6 +1,6 @@
 {
   "package": "Kenshi Kathun Frontier RU2",
-  "revision": 2,
+  "revision": 3,
   "locale": "ru_RU",
   "format": "FCS 17 translation + interface localization data",
   "testedClient": "Meitou 0.47.1",
@@ -33,7 +33,7 @@
     },
     {
       "file": "RecruitPrisonersSW.mod",
-      "sha256": "1A2FD72124101B3E7C699E665F23A6401DF6CEC35EA85C6C0A3C82C6173BF3BE"
+      "sha256": "7F7CE157273EED6868D06BABBC4DAB761DF11CC0DDAAC4B6C2B7744701080A51"
     },
     {
       "file": "LocalTurretNormal.mod",
@@ -48,14 +48,14 @@
       "sha256": "917C905FCB6ED2160AA686DD9B8CA194A8CE2DC9BA646BD92ACDD70B2B10DA84"
     }
   ],
-  "records": 8841,
-  "fields": 16177,
-  "lines": 9627,
-  "measure": "7684 fields in original personal translation, 15916 in Frontier RU1, 16177 here",
+  "records": 8894,
+  "fields": 16288,
+  "lines": 9689,
+  "measure": "Frontier RU2 / Reworked 124. Text fields include translated names, dialogue, swaps and descriptions.",
   "files": {
     "Kathun.ru_RU.translation": {
-      "bytes": 2365517,
-      "sha256": "A17A49DBCB98F1A262BD7C795A33CD56F3A34E90384F9361F04C2028447462E0"
+      "bytes": 2388632,
+      "sha256": "5BE083FCEBBC46E674DD140DEBE8DF2D1F7A6C78825A7177BE427170BAE298D5"
     },
     "Names/display.json": {
       "bytes": 57711,
@@ -94,8 +94,8 @@
       "sha256": "1E6217C1B1B27D9DCD1A4FB2D72EDCA28C73A492D8BC27036C10D4FD6ED95A1C"
     },
     "README.md": {
-      "bytes": 3934,
-      "sha256": "1DB0E19F7649391F64D79E7F659A13372AD47085A8183C96E5FC60B1BCCC96C6"
+      "bytes": 4484,
+      "sha256": "EA28FB853C849D956E5CEDAED64DD491D638E44D4766CC5CCCE0BF239362960D"
     }
   }
 }

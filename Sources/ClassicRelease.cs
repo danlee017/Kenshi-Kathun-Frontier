@@ -10,6 +10,12 @@ namespace Viewer;
 
 internal static class ClassicRelease
 {
+    internal const string KepName = "KenshiExtensionPlugin.zip";
+    internal const string KepTag = "0.18.0-beta3";
+    internal const string KepPage = "https://github.com/Lucius64/KenshiExtensionPlugin/releases/tag/v"+KepTag;
+    internal const string KepUrl = "https://github.com/Lucius64/KenshiExtensionPlugin/releases/download/v"+KepTag+"/"+KepName;
+    internal const string KepHash = "2CB1D8E44B052F148557512A6DC5BC2EFF0AD973E6287E4E3FBD9D11D162698B";
+    const int KepBytes = 1312405;
     internal const string ZipName = "RE_Kenshi_v0.3.5_loose.zip";
     internal const string ZipHash = "02245EC39C3A33872579E5D48067619223DFAA63D12B5329AA92D97532A46D6B";
     internal const string Url = "https://github.com/BFrizzleFoShizzle/RE_Kenshi/releases/download/v0.3.5/" + ZipName;
@@ -216,31 +222,56 @@ internal static class ClassicRelease
         }
     }
 
-    static async Task<byte[]> ReadAsync(Stream source,IProgress<string> progress,CancellationToken token)
+    internal static async Task<string> FetchKep(string app,IProgress<string> progress,CancellationToken token)
     {
-        var bytes = new byte[ZipBytes];
+        var path = Guard.Local(Path.Combine(app,"Downloads",KepName));
+        var bytes = await DownloadAsync(progress,token,true).ConfigureAwait(false);
+        if(Convert.ToHexString(SHA256.HashData(bytes))!=KepHash)
+            throw new InvalidDataException("KEP • SHA-256 не совпадает с выпуском "+KepTag);
+        token.ThrowIfCancellationRequested();
+        Directory.CreateDirectory(Guard.Local(Path.GetDirectoryName(path)!));
+        var temp = Guard.Local(path+"."+Guid.NewGuid().ToString("N")+".tmp");
+        using(var file = new FileStream(temp,FileMode.CreateNew,FileAccess.Write,FileShare.None))
+            file.Write(bytes);
+        try { File.Move(temp,path,overwrite:false); }
+        finally { if(File.Exists(temp)) File.Delete(temp); }
+        return path;
+    }
+
+    internal static void CheckKep(string path)
+    {
+        if(Directory.Exists(path)) return; // Individual files still go through the full index.
+        if(!File.Exists(path) || new FileInfo(path).Length!=KepBytes || Guard.Hash(path)!=KepHash)
+            throw new InvalidDataException("Нужен оригинальный ZIP KEP "+KepTag+" от Lucius64. Сбросьте путь к KEP кнопкой «Авто».");
+    }
+
+    static async Task<byte[]> ReadAsync(Stream source,IProgress<string> progress,CancellationToken token,bool kep=false)
+    {
+        var bytes = new byte[kep?KepBytes:ZipBytes];
+        string name=kep?"KEP "+KepTag:"RE_Kenshi 0.3.5";
         int offset = 0, last = -1;
-        while(offset<ZipBytes)
+        while(offset<bytes.Length)
         {
-            int read = await source.ReadAsync(bytes.AsMemory(offset,Math.Min(131072,ZipBytes-offset)),token).ConfigureAwait(false);
-            if(read==0) throw new InvalidDataException("Архив RE_Kenshi получен не полностью.");
+            int read = await source.ReadAsync(bytes.AsMemory(offset,Math.Min(131072,bytes.Length-offset)),token).ConfigureAwait(false);
+            if(read==0) throw new InvalidDataException("Архив "+name+" получен не полностью.");
             offset += read;
-            int percent = (int)(100L*offset/ZipBytes);
+            int percent = (int)(100L*offset/bytes.Length);
             if(percent==last) continue;
-            progress.Report($"RE_Kenshi 0.3.5   {percent}%");
+            progress.Report($"{name}   {percent}%");
             last = percent;
         }
         if(await source.ReadAsync(new byte[1],token).ConfigureAwait(false)!=0)
-            throw new InvalidDataException("Превышен размер "+ZipName);
+            throw new InvalidDataException("Превышен размер "+name);
         return bytes;
     }
 
-    static async Task<byte[]> DownloadAsync(IProgress<string> progress,CancellationToken token)
+    static async Task<byte[]> DownloadAsync(IProgress<string> progress,CancellationToken token,bool kep=false)
     {
         using var http = new HttpClient(new HttpClientHandler
             { AllowAutoRedirect=false, UseCookies=false, UseDefaultCredentials=false });
         http.DefaultRequestHeaders.UserAgent.ParseAdd("KathunViewer/1.0");
-        var url = new Uri(Url);
+        var url = new Uri(kep?KepUrl:Url);
+        var name=kep?KepName:ZipName;
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token);
         deadline.CancelAfter(TimeSpan.FromMinutes(10));
         try
@@ -250,26 +281,26 @@ internal static class ClassicRelease
                 using var response = await http.GetAsync(url,HttpCompletionOption.ResponseHeadersRead,deadline.Token).ConfigureAwait(false);
                 if((int)response.StatusCode is 301 or 302 or 303 or 307 or 308)
                 {
-                    url = response.Headers.Location ?? throw new InvalidDataException("GitHub не указал адрес архива RE_Kenshi.");
+                    url = response.Headers.Location ?? throw new InvalidDataException("GitHub не указал адрес архива.");
                     if(!url.IsAbsoluteUri || url.Scheme!="https" || !url.IsDefaultPort ||
                         url.Host!="release-assets.githubusercontent.com" || url.UserInfo.Length!=0)
-                        throw new InvalidDataException("Недопустимый адрес загрузки RE_Kenshi.");
+                        throw new InvalidDataException("Недопустимый адрес загрузки архива.");
                     continue;
                 }
-                if(response.StatusCode!=HttpStatusCode.OK || response.Content.Headers.ContentLength is long n && n!=ZipBytes)
-                    throw new InvalidDataException($"GitHub вернул HTTP {(int)response.StatusCode} или неверный размер. Выберите локальный {ZipName}.");
+                if(response.StatusCode!=HttpStatusCode.OK || response.Content.Headers.ContentLength is long n && n!=(kep?KepBytes:ZipBytes))
+                    throw new InvalidDataException($"GitHub вернул HTTP {(int)response.StatusCode} или неверный размер. Выберите локальный {name}.");
                 await using var stream = await response.Content.ReadAsStreamAsync(deadline.Token).ConfigureAwait(false);
-                return await ReadAsync(stream,progress,deadline.Token).ConfigureAwait(false);
+                return await ReadAsync(stream,progress,deadline.Token,kep).ConfigureAwait(false);
             }
-            throw new InvalidDataException("Слишком много перенаправлений GitHub при загрузке RE_Kenshi.");
+            throw new InvalidDataException("Слишком много перенаправлений GitHub при загрузке архива.");
         }
         catch(OperationCanceledException ex) when(!token.IsCancellationRequested)
         {
-            throw new TimeoutException("Время загрузки RE_Kenshi истекло. Выберите локальный "+ZipName,ex);
+            throw new TimeoutException("Время загрузки архива истекло. Выберите локальный "+name,ex);
         }
         catch(HttpRequestException ex)
         {
-            throw new IOException("Не удалось загрузить RE_Kenshi с GitHub. Выберите локальный "+ZipName,ex);
+            throw new IOException("Не удалось загрузить архив с GitHub. Выберите локальный "+name,ex);
         }
     }
 }

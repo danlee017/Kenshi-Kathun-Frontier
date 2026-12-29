@@ -13,8 +13,8 @@ internal sealed record Sources(string Game,Dictionary<string,string> Mods,string
     internal static readonly Package[] Packages = [
         new("Project Kathun","2840444811","UnknownRegionsAdventures","7917638167739710456"),
         new("Commando Droid","3009349156","ComDroid","3094976932470278881"),
-        new("Project Kathun Reworked","3027579385","RecruitPrisonersSW","5779507352207285685"),
-        new("Kenshi Extension Plugin","3638161797","KenshiExtensionPlugin","315586619670972065")];
+        new("Project Kathun Reworked","3027579385","RecruitPrisonersSW","3750860104312403296"),
+        new("Kenshi Extension Plugin","3638161797","KenshiExtensionPlugin",ClassicRelease.KepTag)];
     internal static IEnumerable<Package> Needs(bool classic) => Packages.Take(classic?4:3);
 
     internal static string[] Roots()
@@ -125,6 +125,15 @@ internal sealed record Sources(string Game,Dictionary<string,string> Mods,string
         {
             specific=Guard.Local(specific.Trim());
             return Check(specific) ?? Check(Path.Combine(specific,p.Folder)) ?? Check(Path.Combine(specific,p.Id));
+        }
+        if(p.Folder=="KenshiExtensionPlugin")
+        {
+            // Workshop currently supplies 0.17.3. The two dialogue settings require beta3.
+            foreach(var path in new[]{Path.Combine(options.LocalMods,ClassicRelease.KepName),
+                Path.Combine(Path.GetDirectoryName(options.LocalMods)!,"Downloads",ClassicRelease.KepName),
+                Path.Combine(options.LocalMods,p.Folder)})
+                if(Check(path) is string found) return found;
+            return options.Offline?null:ClassicRelease.KepUrl;
         }
         foreach(var name in new[]{p.Folder,p.Id,p.Folder+".zip",p.Id+".zip"})
             if(Check(Path.Combine(options.LocalMods,name)) is string local) return local;
