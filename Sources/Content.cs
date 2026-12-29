@@ -27,7 +27,17 @@ internal static class Content
         if(Path.IsPathRooted(a[1]) || a[1].Contains(':') || a[1].Split('\\').Any(n=>n is "" or "." or "..")) throw new InvalidDataException("Путь индекса");
         return new Entry(a[0],a[1],long.Parse(a[2]),a[3],b.Length==2?long.Parse(b[0]):-1,b.Length==2?b[1]:null);
     }).ToArray());
-    static Entry[] Entries(bool classic)=>Index.Value.Where(i=>i.Modes.Contains(classic?'C':'M')).ToArray();
+    static Entry[] Entries(bool classic,Compatibility? plan=null)=>Index.Value.Where(i=>i.Modes.Contains(classic?'C':'M')).Select(e=>
+    {
+        if(plan==null) return e;
+        var pin=e.Name switch {
+            @"mods\UnknownRegionsAdventures\UnknownRegionsAdventures.mod"=>plan.Kathun,
+            @"mods\RecruitPrisonersSW\RecruitPrisonersSW.mod"=>plan.Reworked,
+            @"mods\RecruitPrisonersSW\editor\editor_data_clone.xml"=>plan.Editor,
+            _=>null
+        };
+        return pin==null?e:e with { Size=pin.Length,Hash=pin.Hash,Size2=-1,Alt=null };
+    }).ToArray();
     static string Hash(byte[] bytes)=>Convert.ToHexString(SHA256.HashData(bytes));
     static void Assert(bool value,string path)
     {
@@ -37,11 +47,11 @@ internal static class Content
     static bool Derived(Entry e,bool classic)=>classic?e.Name==Droid:e.Name==Layout;
 
     const string ResourceHash="65DD803D64A18958EA30DDB7EC5F0512B6EF15971A5801F1B446B07B3494028A";
-    internal static string Preflight(Sources src,bool classic,ModArchives archives,bool pendingKep=false)
+    internal static string Preflight(Sources src,bool classic,ModArchives archives,Compatibility? plan,bool pendingKep=false)
     {
         if(archives.Contains(@"mods\UnknownRegionsAdventures\Weapons\ranged\BlasterRifles_normal2.dds"))
             throw new InvalidDataException("В Kathun появилась новая текстура турели. Требуется проверка совместимости.");
-        foreach(var e in Entries(classic).Where(e=>e.Name is @"data\gamedata.base" or @"data\Newwworld.mod" or @"data\Dialogue.mod" or @"data\rebirth.mod" or Layout
+        foreach(var e in Entries(classic,plan).Where(e=>e.Name is @"data\gamedata.base" or @"data\Newwworld.mod" or @"data\Dialogue.mod" or @"data\rebirth.mod" or Layout
             or @"locale\en_GB\LC_MESSAGES\main.pot" ||
             classic && (
                 e.Name is @"locale\ru_RU\ru_RU.translation" or @"locale\ru_RU\LC_MESSAGES\main.mo" or "steam_api64.dll" or "steam_appid.txt") ||
@@ -70,8 +80,10 @@ internal static class Content
             {
                 if(e.Name.StartsWith(@"mods\KenshiExtensionPlugin\",StringComparison.Ordinal))
                     throw new InvalidDataException("Нужен KEP "+ClassicRelease.KepTag+". Стандартная версия Workshop 0.17.3 не подходит. Нажмите «Авто» у KEP.");
+                if(plan!=null && e.Name.StartsWith(@"mods\",StringComparison.Ordinal))
+                    throw new InvalidDataException($"Файл {e.Name} не совпадает с комплектом Frontier.fcp №{plan.Version}.");
                 if(e.Name.StartsWith(@"mods\RecruitPrisonersSW\",StringComparison.Ordinal))
-                    throw new InvalidDataException("Не совпадает "+file.Name+". Для RC13 нужен Project Kathun Reworked v124. Дождитесь загрузки в Steam и нажмите «Обновить».");
+                    throw new InvalidDataException("Не совпадает "+file.Name+". Для встроенного комплекта нужен Project Kathun Reworked v124. Дождитесь загрузки в Steam и нажмите «Обновить».");
                 Assert(false,file.FullName);
             }
         }
@@ -85,16 +97,45 @@ internal static class Content
         Assert(Hash(Encoding.UTF8.GetBytes(result))==ResourceHash,resources);
         return result;
     }
+    // Only the three common mods. No Steam calls, game copies, KEP downloads or writes.
+    internal static int VerifyWorkshop(Sources src,Compatibility? plan,CancellationToken cancel)
+    {
+        using var archives=new ModArchives(src,cancel);
+        if(archives.Contains(@"mods\UnknownRegionsAdventures\Weapons\ranged\BlasterRifles_normal2.dds"))
+            throw new InvalidDataException("Изменились ресурсы Kathun. Нужна проверка совместимости.");
+        var prefixes=Sources.Needs(false).Select(p=>@"mods\"+p.Folder+@"\").ToArray();
+        var files=Entries(false,plan).Where(e=>prefixes.Any(prefix=>e.Name.StartsWith(prefix,StringComparison.Ordinal))).ToArray();
+        Assert(files.Length==3471,"Индекс модов");
+        byte[] chunk=new byte[512*1024];
+        using var digest=IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+        foreach(var e in files)
+        {
+            cancel.ThrowIfCancellationRequested();
+            using var input=archives.Open(e.Name,e.Size,e.Size2) ?? File.OpenRead(Guard.Local(src.Resolve(e.Name)));
+            long size=0;
+            int n;
+            while((n=input.Read(chunk))!=0)
+            {
+                cancel.ThrowIfCancellationRequested();
+                size+=n;
+                Assert(size<=Math.Max(e.Size,e.Size2),e.Name);
+                digest.AppendData(chunk,0,n);
+            }
+            Assert(e.Accept(size,Convert.ToHexString(digest.GetHashAndReset())),e.Name);
+        }
+        return files.Length;
+    }
+
     internal static string[] Missing(string root,bool classic)
     {
         var game=Game(root,classic);
         return Entries(classic).Where(e=>!Derived(e,classic) && !File.Exists(Path.Combine(game,e.Name)))
             .Select(e=>e.Name).ToArray();
     }
-    internal static void CopyGame(Sources src,string root,bool classic,ModArchives archives,string resources,IProgress<string> progress,CancellationToken cancel,string[]? missing=null)
+    internal static void CopyGame(Sources src,string root,bool classic,ModArchives archives,string resources,IProgress<string> progress,CancellationToken cancel,Compatibility? plan,string[]? missing=null)
     {
         string game=Game(root,classic);
-        var all=Entries(classic);
+        var all=Entries(classic,plan);
         Assert(all.Length==(classic?18827:18673),"Content.tsv");
         if(missing!=null)
         {
@@ -208,6 +249,9 @@ internal static class Content
             ("Plugins_x64.cfg",Encoding.ASCII.GetBytes(Plugins)), (".frontier-classic","frontier-classic-035-v1"u8.ToArray())})
         {
             string path=Guard.Local(Path.Combine(root,name));
+            // Keep a verified RC13 installation playable without replacing its native module.
+            if(name=="FrontierProfile.dll" && Compatibility.Installed(root)==null && File.Exists(path) &&
+                Guard.Hash(path)=="A6FCD00E28BCBC20AF647BD57AD162DE7DA35A2C61C63DD7E11E177955F074FD") continue;
             Assert(File.Exists(path) && Guard.Hash(path)==Hash(expected),name);
         }
         ClassicRussian.Check(root,token);
@@ -227,7 +271,7 @@ internal static class Content
             Assert(File.Exists(path) && Guard.Hash(path)==pin,path);
             known.Add(rel);
         }
-        var entries=Entries(classic);
+        var entries=Entries(classic,Compatibility.Installed(root));
         int checkedCount=0;
         foreach(var e in entries)
         {

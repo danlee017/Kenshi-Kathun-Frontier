@@ -11,14 +11,14 @@
     <UseWPF>true</UseWPF>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>0.7.0-rc.13</Version>
+    <Version>0.7.0-rc.14</Version>
     <DebugType>none</DebugType>
     <Product>Frontier Client</Product>
     <AssemblyTitle>Frontier Client</AssemblyTitle>
     <Authors>Dantos50</Authors>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="*.cs;Mods\*.cs;Meitou\*.cs"/>
+    <Compile Include="Bootstrap\Ticket.cs;Bootstrap\ClientIssuer.cs;*.cs;Mods\*.cs;Meitou\*.cs"/>
     <Page Include="*.xaml" />
     <Resource Include="Assets\Frontier.png;Assets\Frontier.ico;Assets\Mark.png" />
     <EmbeddedResource Include="FrontierProfile\build\FrontierProfile.dll" LogicalName="FrontierProfile"/>

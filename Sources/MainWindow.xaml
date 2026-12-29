@@ -24,6 +24,9 @@
        <Button Style="{StaticResource ChromeButton}" Click="CloseWindow" AutomationProperties.AutomationId="Close" ToolTip="Закрыть" AutomationProperties.Name="Закрыть"><Path Style="{StaticResource LineIcon}" Width="14" Data="{StaticResource Cross}"/></Button>
      </StackPanel>
      <Border DockPanel.Dock="Right" Width="1" Background="#304046" Margin="12,11,0,11"/>
+     <Button x:Name="clientUpdate" DockPanel.Dock="Right" Style="{StaticResource Flat}" WindowChrome.IsHitTestVisibleInChrome="True"
+        Content="Обновить клиент" Foreground="{StaticResource Gold}" VerticalAlignment="Center" Margin="9,0,0,0"
+        AutomationProperties.AutomationId="ClientUpdate" ToolTip="Проверить обновления Frontier Client. Настройки, профили и сейвы останутся на месте."/>
      <Button x:Name="channel" DockPanel.Dock="Right" Style="{StaticResource Flat}" WindowChrome.IsHitTestVisibleInChrome="True"
         ToolTip="{x:Static v:Brand.Channel}" Click="Channel" AutomationProperties.AutomationId="YouTube"
         AutomationProperties.Name="Сборка и клиент от Dantos50. Открыть канал на YouTube" VerticalAlignment="Center">
